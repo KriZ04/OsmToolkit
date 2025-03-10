@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OsmToolkit
 {
-    internal class Way
+    public class Way : OsmEntity
     {
     }
 }
