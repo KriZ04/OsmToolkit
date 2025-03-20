@@ -14,7 +14,7 @@ namespace OsmToolkit.Models
         /// <summary>
         /// Unique identifier for <see cref="User"/>.
         /// </summary>
-        public int Id { get; }
+        public long Id { get; }
         /// <summary>
         /// Name of the <see cref="User"/>.
         /// </summary>
@@ -28,7 +28,7 @@ namespace OsmToolkit.Models
         /// <exception cref="ArgumentOutOfRangeException">Throws if <see cref="Id"/> is equal to or lower than zero.</exception>
         /// <exception cref="ArgumentNullException">Throws if <see cref="Name"/> is <c>null</c>.</exception>
         /// <exception cref="ArgumentException">Throw if <see cref="Name"/> is an empty string.</exception>
-        public User(int id, string name)
+        public User(long id, string name)
         {
             if (id < 1)
             {

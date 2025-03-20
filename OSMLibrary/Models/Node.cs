@@ -37,7 +37,7 @@ namespace OsmToolkit.Models
         /// <exception cref="ArgumentNullException">Throws if <see cref="User"/> or tags are null.</exception>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <see cref="Latitude"/> is out of the range -90 to 90 or 
         /// <see cref="Longitude"/> is out of the range -180 to 180.</exception>
-        public Node(int id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags, decimal latitude, decimal longitude) 
+        public Node(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags, decimal latitude, decimal longitude) 
             : base (id, visible, version, changeSet, timestamp, user, tags)
         {
             if (latitude < -90 || latitude > 90)

@@ -38,7 +38,7 @@ namespace OsmToolkit.Models
                 throw new ArgumentOutOfRangeException(nameof(referenceId), $"{referenceId} cannot be less than 0.");
             }
 
-            ReferenceType = type;
+            ReferenceType Type = type;
             ReferenceId = referenceId;
             Role = role;
         }

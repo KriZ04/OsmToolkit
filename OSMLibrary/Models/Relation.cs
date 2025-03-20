@@ -32,7 +32,7 @@ namespace OsmToolkit.Models
         /// <exception cref="ArgumentNullException">Throws if <see cref="User"/> or tags are null.</exception>
         /// <exception cref="ArgumentNullException">Throws if members is null.</exception>
         /// <exception cref="InvalidOperationException">Throws if members contains less than one element.</exception>
-        public Relation(int id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags, ICollection<Member> members)
+        public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags, ICollection<Member> members)
             : base(id, visible, version, changeSet, timestamp, user, tags)
         {
             if (members is null)

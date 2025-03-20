@@ -33,7 +33,7 @@ namespace OsmToolkit.Models
         /// <exception cref="ArgumentNullException">Throws if <see cref="User"/> or tags are null.</exception>
         /// <exception cref="ArgumentNullException">Throws if nodes is null.</exception>
         /// <exception cref="InvalidOperationException">Throws if nodes contains less than two elements.</exception>
-        public Way(int id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags, List<Node> nodes)
+        public Way(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags, List<Node> nodes)
             : base(id, visible, version, changeSet, timestamp, user, tags)
         {
             if (nodes is null)

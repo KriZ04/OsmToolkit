@@ -16,7 +16,7 @@ namespace OsmToolkit.Models
         /// <summary>
         /// Unique identifier for <see cref="OsmEntity"/>.
         /// </summary>
-        public int Id { get; }
+        public long Id { get; }
         /// <summary>
         /// 
         /// </summary>
@@ -54,7 +54,7 @@ namespace OsmToolkit.Models
         /// <param name="tags">Collection of <see cref="Tags"/>.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <see cref="Id"/>, <see cref="Version"/> or <see cref="ChangeSet"/> is equal to or below zero.</exception>
         /// <exception cref="ArgumentNullException">Throws if <see cref="User"/> or <see cref="Tags"/> are null.</exception>
-        protected OsmEntity(int id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags)
+        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags)
         {
             if (id < 1)
             {
