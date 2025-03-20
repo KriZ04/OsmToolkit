@@ -14,7 +14,7 @@ namespace OsmToolkit.Models
         /// <summary>
         /// Unique identifier for <see cref="User"/>.
         /// </summary>
-        public int Id { get; private set; }
+        public int Id { get; }
         /// <summary>
         /// Name of the <see cref="User"/>.
         /// </summary>

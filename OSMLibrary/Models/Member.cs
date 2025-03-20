@@ -14,11 +14,11 @@ namespace OsmToolkit.Models
         /// <summary>
         /// <see cref="OsmEntity"/> type.
         /// </summary>
-        public Type Type { get; set; }
+        public ReferenceType Type { get; set; }
         /// <summary>
         /// Object-reference to <see cref="OsmEntity"/>.
         /// </summary>
-        public OsmEntity Reference { get; set; }
+        public long ReferenceId { get; }
         /// <summary>
         /// <see cref="Member"/> role.
         /// </summary>
@@ -31,15 +31,15 @@ namespace OsmToolkit.Models
         /// <param name="reference">Object-reference to <see cref="OsmEntity"/>.</param>
         /// <param name="role"><see cref="Member"/> role.</param>
         /// <exception cref="ArgumentNullException">Throws if <see cref="Reference"/> is null.</exception>
-        public Member(Type type, OsmEntity reference, Role role)
+        public Member(ReferenceType type, long referenceId, Role role)
         {
-            if (reference is null)
+            if (referenceId < 1)
             {
-                throw new ArgumentNullException(nameof(reference), $"{reference} cannot be null.");
+                throw new ArgumentOutOfRangeException(nameof(referenceId), $"{referenceId} cannot be less than 0.");
             }
 
-            Type = type;
-            Reference = reference;
+            ReferenceType = type;
+            ReferenceId = referenceId;
             Role = role;
         }
     }

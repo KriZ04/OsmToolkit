@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.AccessControl;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -11,10 +12,11 @@ namespace OsmToolkit.Models
     /// </summary>
     public class Way : OsmEntity
     {
+        private List<Node> _nodes;
         /// <summary>
         /// Collection of nodes.
         /// </summary>
-        public ICollection<Node> Nodes { get; set; }
+        public IReadOnlyList<Node> Nodes => _nodes;
 
         /// <summary>
         /// Initializes a new <see cref="Way"/> object.
@@ -31,7 +33,7 @@ namespace OsmToolkit.Models
         /// <exception cref="ArgumentNullException">Throws if <see cref="User"/> or tags are null.</exception>
         /// <exception cref="ArgumentNullException">Throws if nodes is null.</exception>
         /// <exception cref="InvalidOperationException">Throws if nodes contains less than two elements.</exception>
-        public Way(int id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags, ICollection<Node> nodes)
+        public Way(int id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags, List<Node> nodes)
             : base(id, visible, version, changeSet, timestamp, user, tags)
         {
             if (nodes is null)
@@ -43,7 +45,7 @@ namespace OsmToolkit.Models
                 throw new InvalidOperationException($"{nodes} cannot have less than two elements, must have at least two.");
             }
 
-            Nodes = nodes;
+            _nodes = nodes;
         }
     }
 }

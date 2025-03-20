@@ -9,7 +9,7 @@ namespace OsmToolkit.Models
     /// <summary>
     /// Contains <see cref="OsmEntity"/> types.
     /// </summary>
-    public enum Type
+    public enum ReferenceType
     {
         node,
         way,

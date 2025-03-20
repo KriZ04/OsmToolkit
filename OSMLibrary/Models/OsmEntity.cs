@@ -16,7 +16,7 @@ namespace OsmToolkit.Models
         /// <summary>
         /// Unique identifier for <see cref="OsmEntity"/>.
         /// </summary>
-        public int Id { get; set; }
+        public int Id { get; }
         /// <summary>
         /// 
         /// </summary>

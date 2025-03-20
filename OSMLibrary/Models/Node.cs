@@ -15,11 +15,11 @@ namespace OsmToolkit.Models
         /// <summary>
         /// Distance north or south of equator.
         /// </summary>
-        public decimal Latitude { get; set; }
+        public decimal Latitude { get; }
         /// <summary>
         /// Distance east or west of prime meridian.
         /// </summary>
-        public decimal Longitude { get; set; }
+        public decimal Longitude { get; }
 
         /// <summary>
         /// Initializes a new <see cref="Node"/> object.
