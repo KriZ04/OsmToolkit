@@ -26,14 +26,14 @@ namespace OsmToolkit.Models
         /// <param name="changeSet"></param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
-        /// <param name="tags">Collection of <see cref="Tags"/>.</param>
+        /// <param name="tags"> </param>
         /// <param name="members">Collection of members.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if id, version or changeSet is equal to or below zero.</exception>
         /// <exception cref="ArgumentNullException">Throws if <see cref="User"/> or tags are null.</exception>
         /// <exception cref="ArgumentNullException">Throws if members is null.</exception>
         /// <exception cref="InvalidOperationException">Throws if members contains less than one element.</exception>
-        public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags, ICollection<Member> members)
-            : base(id, visible, version, changeSet, timestamp, user, tags)
+        public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, ICollection<Member> members)
+            : base(id, visible, version, changeSet, timestamp, user, tags ?? new Dictionary<string, string>())
         {
             if (members is null)
             {

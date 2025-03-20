@@ -30,15 +30,15 @@ namespace OsmToolkit.Models
         /// <param name="changeSet"></param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
-        /// <param name="tags">Collection of <see cref="Tags"/>.</param>
+        /// <param name="tags"> </param>
         /// <param name="latitude">Distance north or south of equator.</param>
         /// <param name="longitude">Distance east or west of prime meridian.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if id, version or changeSet is equal to or below zero.</exception>
         /// <exception cref="ArgumentNullException">Throws if <see cref="User"/> or tags are null.</exception>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <see cref="Latitude"/> is out of the range -90 to 90 or 
         /// <see cref="Longitude"/> is out of the range -180 to 180.</exception>
-        public Node(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, ICollection<Tag> tags, decimal latitude, decimal longitude) 
-            : base (id, visible, version, changeSet, timestamp, user, tags)
+        public Node(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, decimal latitude, decimal longitude) 
+            : base (id, visible, version, changeSet, timestamp, user, tags ?? new Dictionary<string, string>())
         {
             if (latitude < -90 || latitude > 90)
             {
