@@ -14,7 +14,7 @@ namespace OsmToolkit.Models
     {
         private List<Node> _nodes;
         /// <summary>
-        /// Collection of nodes.
+        /// A read-only collection of the <see cref="Way"/> instance's nodes.
         /// </summary>
         public IReadOnlyList<Node> Nodes => _nodes;
 
@@ -22,17 +22,17 @@ namespace OsmToolkit.Models
         /// Initializes a new <see cref="Way"/> object.
         /// </summary>
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>.</param>
-        /// <param name="visible"></param>
-        /// <param name="version">Current version number of <see cref="OsmEntity"/>.</param>
-        /// <param name="changeSet"></param>
+        /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
+        /// <c>true</c> if it is still part of the active map data, or <c>false</c> if otherwise.</param>
+        /// <param name="version">Current version number of <see cref="OsmEntity"/>, must be of values above 0.</param>
+        /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
-        /// <param name="tags"></param>
-        /// <param name="nodes">Collection of nodes.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if id, version or changeSet is equal to or below zero.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <see cref="User"/> or tags are null.</exception>
-        /// <exception cref="ArgumentNullException">Throws if nodes is null.</exception>
-        /// <exception cref="InvalidOperationException">Throws if nodes contains less than two elements.</exception>
+        /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
+        /// <param name="nodes">Collection of the <see cref="Way"/>'s nodes.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if id, version or changeSet is equal to or below zero,
+        /// or if nodes contains less than two elements.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <see cref="User"/>, tags or nodes are <c>null</c>.</exception>
         public Way(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, List<Node> nodes)
             : base(id, visible, version, changeSet, timestamp, user, tags ?? new Dictionary<string, string>())
         {

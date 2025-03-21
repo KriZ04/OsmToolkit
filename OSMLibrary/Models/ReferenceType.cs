@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace OsmToolkit.Models
 {
     /// <summary>
-    /// Contains <see cref="OsmEntity"/> types.
+    /// Contains <see cref="OsmEntity"/> reference types.
     /// </summary>
     public enum ReferenceType
     {
