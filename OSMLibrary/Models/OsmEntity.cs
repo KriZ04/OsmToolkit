@@ -103,7 +103,7 @@ namespace OsmToolkit.Models
         /// Removes a single key-value pair containing metadata for <see cref="OsmEntity"/>.
         /// </summary>
         /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c> or an empty string.</param>
-        /// <returns><c>True</c> if removal is successful; otherwise, <c>false</c>.</returns>
+        /// <returns></returns>
         public bool RemoveTag(string key)
         {
             return _tags.Remove(key);
