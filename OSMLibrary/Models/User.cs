@@ -25,9 +25,9 @@ namespace OsmToolkit.Models
         /// </summary>
         /// <param name="id">Unique identifier for <see cref="User"/>.</param>
         /// <param name="name">Name of the <see cref="User"/>.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <see cref="Id"/> is equal to or lower than zero.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <see cref="Name"/> is <c>null</c>.</exception>
-        /// <exception cref="ArgumentException">Throw if <see cref="Name"/> is an empty string.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c> is equal to or lower than zero.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <c>name</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentException">Throw if <c>name</c> is an empty string.</exception>
         public User(long id, string name)
         {
             if (id < 1)

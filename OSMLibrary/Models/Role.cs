@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace OsmToolkit.Models
 {
     /// <summary>
-    /// Contains <see cref="Member"/> roles.
+    /// A set of <see cref="Member"/> roles describing their role inside a <see cref="Relation"/>.
     /// </summary>
     public enum Role
     {
