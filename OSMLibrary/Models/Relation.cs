@@ -41,7 +41,7 @@ namespace OsmToolkit.Models
             }
             if (members.Count < 1)
             {
-                throw new InvalidOperationException($"{members} cannot have less than one element, must have at least one.");
+                throw new ArgumentOutOfRangeException($"{members} cannot have less than one element, must have at least one.");
             }
 
             Members = members;

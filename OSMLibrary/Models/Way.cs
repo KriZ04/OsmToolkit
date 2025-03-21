@@ -42,7 +42,7 @@ namespace OsmToolkit.Models
             }
             if (nodes.Count < 2)
             {
-                throw new InvalidOperationException($"{nodes} cannot have less than two elements, must have at least two.");
+                throw new ArgumentOutOfRangeException($"{nodes} cannot have less than two elements, must have at least two.");
             }
 
             _nodes = nodes;
