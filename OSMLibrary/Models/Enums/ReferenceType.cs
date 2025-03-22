@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Models
+namespace OsmToolkit.Models.Enums
 {
     /// <summary>
     /// Contains <see cref="OsmEntity"/> reference types.
