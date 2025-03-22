@@ -6,9 +6,17 @@ using System.Threading.Tasks;
 
 namespace OsmToolkit.Serialization.Xml
 {
-    public class OsmXmlDeserializer : IOsmDeserializer
+    internal class OsmXmlDeserializer : IOsmDeserializer
     {
         public OsmData Deserialize(string input)
+        {
+            throw new NotImplementedException();
+        }
+        public OsmData DeserializeFile(string path)
+        {
+            throw new NotImplementedException();
+        }
+        public OsmData Deserialize(Stream stream)
         {
             throw new NotImplementedException();
         }
