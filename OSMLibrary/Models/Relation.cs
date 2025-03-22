@@ -15,7 +15,7 @@ namespace OsmToolkit.Models
         /// <summary>
         /// Collection of the <see cref="Relation"/> instance's members.
         /// </summary>
-        public ICollection<Member> Members { get; set; }
+        public List<Member> Members { get; set; }
 
         /// <summary>
         /// Initializes a new <see cref="Relation"/> object.
@@ -32,7 +32,7 @@ namespace OsmToolkit.Models
         /// <exception cref="ArgumentOutOfRangeException">Throws if id, version or changeSet is equal to or below zero,
         /// or if members contain less than one element.</exception>
         /// <exception cref="ArgumentNullException">Throws if <see cref="User"/>, tags or members are <c>null</c>.</exception>
-        public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, ICollection<Member> members)
+        public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, List<Member> members)
             : base(id, visible, version, changeSet, timestamp, user, tags ?? new Dictionary<string, string>())
         {
             if (members is null)
