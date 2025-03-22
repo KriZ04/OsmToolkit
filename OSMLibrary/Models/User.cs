@@ -26,21 +26,16 @@ namespace OsmToolkit.Models
         /// <param name="id">Unique identifier for <see cref="User"/>.</param>
         /// <param name="name">Name of the <see cref="User"/>.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c> is equal to or lower than zero.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>name</c> is <c>null</c>.</exception>
-        /// <exception cref="ArgumentException">Throw if <c>name</c> is an empty string.</exception>
+        /// <exception cref="ArgumentException">Throw if <c>name</c> is <c>null</c> or an empty string.</exception>
         public User(long id, string name)
         {
             if (id < 1)
             {
                 throw new ArgumentOutOfRangeException(nameof(id), $"{id} cannot be zero or below, it must be greater.");
             }
-            if (name is null)
+            if (string.IsNullOrWhiteSpace(name))
             {
-                throw new ArgumentNullException(nameof(name), $"{name} cannot be null.");
-            }
-            if (name.Trim().Length == 0)
-            {
-                throw new ArgumentException($"{name} cannot be empty, it must have a value.", nameof(name));
+                throw new ArgumentException("", nameof(name));
             }
 
             Id = id;

@@ -13,6 +13,8 @@ namespace OsmToolkit.Models
     /// </summary>
     public abstract class OsmEntity
     {
+        private Dictionary<string, string> _tags = new();
+
         /// <summary>
         /// Unique identifier for <see cref="OsmEntity"/>.
         /// </summary>
@@ -41,9 +43,8 @@ namespace OsmToolkit.Models
         /// <summary>
         /// A read-only collection of key-value string pairs representing metadata for this entity.
         /// </summary>
-        public IReadOnlyDictionary<string, string> Tags { get; }
-        private Dictionary<string, string> _tags = new();
-
+        public IReadOnlyDictionary<string, string> Tags => _tags;
+        
         /// <summary>
         /// Initializes a new <see cref="OsmEntity"/> object.
         /// </summary>
@@ -77,7 +78,7 @@ namespace OsmToolkit.Models
             }
 
             _tags = tags ?? new Dictionary<string, string>();
-            Tags = new Dictionary<string, string>(_tags);
+            // Tags = new Dictionary<string, string>(_tags);
 
             Id = id;
             Visible = visible;
@@ -87,7 +88,7 @@ namespace OsmToolkit.Models
             User = user;
         }
         /// <summary>
-        /// Adds a single key-value pair containing metadata for <see cref="OsmEntity"/>.
+        /// Adds or updates a single key-value pair containing metadata for <see cref="OsmEntity"/>.
         /// </summary>
         /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c>  or an empty string.</param>
         /// <param name="value">The value describing the corresponding metadata, if <c>null</c> it will be set as an empty string.</param>

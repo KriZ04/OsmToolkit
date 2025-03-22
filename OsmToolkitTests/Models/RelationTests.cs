@@ -1,0 +1,67 @@
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OsmToolkit.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OsmToolkit.Models.Tests
+{
+    [TestClass()]
+    public class RelationTests
+    {
+        private User GetTestUser() => new User(1, "username");
+
+        [TestMethod()]
+        public void Relation_ValidArguments_Success()
+        {
+            // Arrange
+            User user = GetTestUser();
+            List<Member> members = new List<Member>();
+            members.Add(new Member(Enums.ReferenceType.node, 1, Enums.Role.from));
+
+            // Act
+            try
+            {
+                Relation relation = new Relation(1, true, 1, 1, DateTime.Now, user, null, members);
+            }
+            // Assert
+            catch (ArgumentOutOfRangeException)
+            {
+                Assert.Fail();
+            }
+            catch (ArgumentNullException)
+            {
+                Assert.Fail();
+            }
+        }
+
+        [TestMethod()]
+        public void Relation_MemberListIsNull_ThrowsArgumentNullException()
+        {
+            // Arrange
+            User user = GetTestUser();
+
+            // Act
+            Action actual = () => new Relation(1, true, 1, 1, DateTime.Now, user, null, null);
+
+            // Assert
+            Assert.ThrowsException<ArgumentNullException>(actual);
+        }
+
+        [TestMethod()]
+        public void Relation_LessThanOneElementInMemberList_ThrowsArgumentOutOfRangeException()
+        {
+            // Arrange
+            User user = GetTestUser();
+            List<Member> members = new List<Member>();
+
+            // Act
+            Action actual = () => new Relation(1, true, 1, 1, DateTime.Now, user, null, members);
+
+            // Assert
+            Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
+        }
+    }
+}
