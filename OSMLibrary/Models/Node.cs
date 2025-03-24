@@ -22,7 +22,7 @@ namespace OsmToolkit.Models
         public decimal Longitude { get; }
 
         /// <summary>
-        /// Initializes a new <see cref="Node"/> object with tags.
+        /// Initializes a new <see cref="Node"/> object with specified tags.
         /// </summary>
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>.</param>
         /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
@@ -54,7 +54,7 @@ namespace OsmToolkit.Models
         }
 
         /// <summary>
-        /// Initializes a new <see cref="Node"/> object without tags.
+        /// Initializes a new <see cref="Node"/> object without specified tags.
         /// </summary>
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>.</param>
         /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,

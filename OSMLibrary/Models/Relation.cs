@@ -18,7 +18,7 @@ namespace OsmToolkit.Models
         public List<Member> Members { get; set; }
 
         /// <summary>
-        /// Initializes a new <see cref="Relation"/> object with tags.
+        /// Initializes a new <see cref="Relation"/> object with specified tags.
         /// </summary>
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>.</param>
         /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
@@ -48,7 +48,7 @@ namespace OsmToolkit.Models
         }
 
         /// <summary>
-        /// Initializes a new <see cref="Relation"/> object without tags.
+        /// Initializes a new <see cref="Relation"/> object without specified tags.
         /// </summary>
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>.</param>
         /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,

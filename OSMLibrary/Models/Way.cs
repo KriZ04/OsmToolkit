@@ -19,7 +19,7 @@ namespace OsmToolkit.Models
         public IReadOnlyList<Node> Nodes => _nodes;
 
         /// <summary>
-        /// Initializes a new <see cref="Way"/> object with tags.
+        /// Initializes a new <see cref="Way"/> object with specified tags.
         /// </summary>
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>.</param>
         /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
@@ -49,7 +49,7 @@ namespace OsmToolkit.Models
         }
 
         /// <summary>
-        /// Initializes a new <see cref="Way"/> object without tags.
+        /// Initializes a new <see cref="Way"/> object without specified tags.
         /// </summary>
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>.</param>
         /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
