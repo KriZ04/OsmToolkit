@@ -14,7 +14,30 @@ namespace OsmToolkit.Models.Tests
         private User GetTestUser() => new User(1, "username");
 
         [TestMethod()]
-        public void Node_ValidArguments_Success()
+        public void Node_ValidArgumentsWithTags_Success()
+        {
+            // Arrange
+            User user = GetTestUser();
+            var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
+
+            // Act
+            try
+            {
+                Node node = new Node(1, true, 1, 1, DateTime.Now, user, tags, 0, 0);
+            }
+            // Assert
+            catch (ArgumentOutOfRangeException)
+            {
+                Assert.Fail();
+            }
+            catch (ArgumentNullException)
+            {
+                Assert.Fail();
+            }
+        }
+
+        [TestMethod()]
+        public void Node_ValidArgumentsWithoutTags_Success()
         {
             // Arrange
             User user = GetTestUser();
@@ -22,7 +45,7 @@ namespace OsmToolkit.Models.Tests
             // Act
             try
             {
-                Node node = new Node(1, true, 1, 1, DateTime.Now, user, null, 0, 0);
+                Node node = new Node(1, true, 1, 1, DateTime.Now, user, 0, 0);
             }
             // Assert
             catch (ArgumentOutOfRangeException)

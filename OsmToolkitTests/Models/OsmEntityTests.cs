@@ -20,7 +20,30 @@ namespace OsmToolkit.Models.Tests
         private User GetTestUser() => new User(1, "username");
 
         [TestMethod()]
-        public void OsmEntity_ValidArguments_Success()
+        public void OsmEntity_ValidArgumentsWithTags_Success()
+        {
+            // Arrange
+            User user = GetTestUser();
+            var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
+
+            // Act
+            try
+            {
+                TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user, tags);
+            }
+            // Assert
+            catch (ArgumentOutOfRangeException)
+            {
+                Assert.Fail();
+            }
+            catch (ArgumentNullException)
+            {
+                Assert.Fail();
+            }
+        }
+
+        [TestMethod()]
+        public void OsmEntity_ValidArgumentsWithTagsAsNull_Success()
         {
             // Arrange
             User user = GetTestUser();
@@ -42,13 +65,35 @@ namespace OsmToolkit.Models.Tests
         }
 
         [TestMethod()]
+        public void OsmEntity_ValidArgumentsWithoutTags_Success()
+        {
+            // Arrange
+            User user = GetTestUser();
+
+            // Act
+            try
+            {
+                TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user);
+            }
+            // Assert
+            catch (ArgumentOutOfRangeException)
+            {
+                Assert.Fail();
+            }
+            catch (ArgumentNullException)
+            {
+                Assert.Fail();
+            }
+        }
+
+        [TestMethod()]
         public void OsmEntity_IdEqualToZero_ThrowsArgumentOutOfRangeException()
         {
             // Arrange
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(0, true, 1, 1, DateTime.Now, user, null);
+            Action actual = () => new TestOsmEntity(0, true, 1, 1, DateTime.Now, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -61,7 +106,7 @@ namespace OsmToolkit.Models.Tests
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(-1, true, 1, 1, DateTime.Now, user, null);
+            Action actual = () => new TestOsmEntity(-1, true, 1, 1, DateTime.Now, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -74,7 +119,7 @@ namespace OsmToolkit.Models.Tests
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(1, true, 0, 1, DateTime.Now, user, null);
+            Action actual = () => new TestOsmEntity(1, true, 0, 1, DateTime.Now, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -87,7 +132,7 @@ namespace OsmToolkit.Models.Tests
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(1, true, -1, 1, DateTime.Now, user, null);
+            Action actual = () => new TestOsmEntity(1, true, -1, 1, DateTime.Now, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -100,7 +145,7 @@ namespace OsmToolkit.Models.Tests
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(1, true, 1, 0, DateTime.Now, user, null);
+            Action actual = () => new TestOsmEntity(1, true, 1, 0, DateTime.Now, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -113,7 +158,7 @@ namespace OsmToolkit.Models.Tests
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(1, true, 1, -1, DateTime.Now, user, null);
+            Action actual = () => new TestOsmEntity(1, true, 1, -1, DateTime.Now, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -123,7 +168,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmEntity_UserIsNull_ThrowsArgumentNullException()
         {
             // Arrange & Act
-            Action actual = () => new TestOsmEntity(1, true, 1, 1, DateTime.Now, null, null);
+            Action actual = () => new TestOsmEntity(1, true, 1, 1, DateTime.Now, null);
 
             // Assert
             Assert.ThrowsException<ArgumentNullException>(actual);
@@ -134,7 +179,7 @@ namespace OsmToolkit.Models.Tests
         {
             // Arrange
             User user = GetTestUser();
-            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user, null);
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user);
 
             // Act
             osmEntity.AddTag("amenity", "restaurant");
@@ -163,7 +208,7 @@ namespace OsmToolkit.Models.Tests
         {
             // Arrange
             User user = GetTestUser();
-            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user, null);
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user);
 
             // Act
             Action actual = () => osmEntity.AddTag(null, "restaurant");
@@ -177,7 +222,7 @@ namespace OsmToolkit.Models.Tests
         {
             // Arrange
             User user = GetTestUser();
-            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user, null);
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user);
 
             // Act
             Action actual = () => osmEntity.AddTag("", "restaurant");
@@ -206,7 +251,7 @@ namespace OsmToolkit.Models.Tests
         {
             // Arrange
             User user = GetTestUser();
-            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user, null);
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user);
 
             // Act
             bool actual = osmEntity.RemoveTag("amenity");

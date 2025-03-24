@@ -14,7 +14,32 @@ namespace OsmToolkit.Models.Tests
         private User GetTestUser() => new User(1, "username");
 
         [TestMethod()]
-        public void Relation_ValidArguments_Success()
+        public void Relation_ValidArgumentsWithTags_Success()
+        {
+            // Arrange
+            User user = GetTestUser();
+            var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
+            List<Member> members = new List<Member>();
+            members.Add(new Member(Enums.ReferenceType.node, 1, "from"));
+
+            // Act
+            try
+            {
+                Relation relation = new Relation(1, true, 1, 1, DateTime.Now, user, tags, members);
+            }
+            // Assert
+            catch (ArgumentOutOfRangeException)
+            {
+                Assert.Fail();
+            }
+            catch (ArgumentNullException)
+            {
+                Assert.Fail();
+            }
+        }
+
+        [TestMethod()]
+        public void Relation_ValidArgumentsWithoutTags_Success()
         {
             // Arrange
             User user = GetTestUser();
@@ -24,7 +49,7 @@ namespace OsmToolkit.Models.Tests
             // Act
             try
             {
-                Relation relation = new Relation(1, true, 1, 1, DateTime.Now, user, null, members);
+                Relation relation = new Relation(1, true, 1, 1, DateTime.Now, user, members);
             }
             // Assert
             catch (ArgumentOutOfRangeException)
@@ -44,7 +69,7 @@ namespace OsmToolkit.Models.Tests
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new Relation(1, true, 1, 1, DateTime.Now, user, null, null);
+            Action actual = () => new Relation(1, true, 1, 1, DateTime.Now, user, null);
 
             // Assert
             Assert.ThrowsException<ArgumentNullException>(actual);
@@ -58,7 +83,7 @@ namespace OsmToolkit.Models.Tests
             List<Member> members = new List<Member>();
 
             // Act
-            Action actual = () => new Relation(1, true, 1, 1, DateTime.Now, user, null, members);
+            Action actual = () => new Relation(1, true, 1, 1, DateTime.Now, user, members);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);

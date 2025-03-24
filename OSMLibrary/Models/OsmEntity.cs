@@ -46,7 +46,7 @@ namespace OsmToolkit.Models
         public IReadOnlyDictionary<string, string> Tags => _tags;
         
         /// <summary>
-        /// Initializes a new <see cref="OsmEntity"/> object.
+        /// Initializes a new <see cref="OsmEntity"/> object with tags.
         /// </summary>
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>, must be of values above 0.</param>
         /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
@@ -56,9 +56,9 @@ namespace OsmToolkit.Models
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>, cannot be <c>null</c>.</param>
         /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <see cref="Id"/>, <see cref="Version"/> or <see cref="ChangeSet"/> is equal to or below zero.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <see cref="User"/> or <see cref="Tags"/> are <c>null</c>.</exception>
-        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags = null)
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <c>user</c> is <c>null</c>.</exception>
+        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags)
         {
             if (id < 1)
             {
@@ -86,6 +86,22 @@ namespace OsmToolkit.Models
             Timestamp = timestamp;
             User = user;
         }
+
+        /// <summary>
+        /// Initializes a new <see cref="OsmEntity"/> object with no tags.
+        /// </summary>
+        /// <param name="id">Unique identifier for <see cref="OsmEntity"/>, must be of values above 0.</param>
+        /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
+        /// <c>true</c> if it is still part of the active map data, or <c>false</c> if otherwise.</param>
+        /// <param name="version">Current version number of <see cref="OsmEntity"/>, must be of values above 0.</param>
+        /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
+        /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
+        /// <param name="user">Creator of <see cref="OsmEntity"/>, cannot be <c>null</c>.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <c>user</c> is <c>null</c>.</exception>
+        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user)
+            : this(id, visible, version, changeSet, timestamp, user, null) { }
+
         /// <summary>
         /// Adds or updates a single key-value pair containing metadata for <see cref="OsmEntity"/>.
         /// </summary>
