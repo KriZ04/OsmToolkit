@@ -32,7 +32,7 @@ namespace OsmToolkit.Models
         /// <param name="nodes">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
         /// or if nodes contains less than two elements.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>nodes</c> are <c>null</c>.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>nodes</c> is <c>null</c>.</exception>
         public Way(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, List<long> nodes)
             : base(id, visible, version, changeSet, timestamp, user, tags)
         {
@@ -61,7 +61,7 @@ namespace OsmToolkit.Models
         /// <param name="nodeIdReferences">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
         /// or if nodes contains less than two elements.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>nodes</c> are <c>null</c>.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>nodes</c> is <c>null</c>.</exception>
         public Way(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, List<long> nodeIdReferences)
             : this(id, visible, version, changeSet, timestamp, user, null, nodeIdReferences) { }
     }

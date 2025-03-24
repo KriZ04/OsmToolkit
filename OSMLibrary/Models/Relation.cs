@@ -31,7 +31,7 @@ namespace OsmToolkit.Models
         /// <param name="members">Collection of the <see cref="Relation"/>'s members.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
         /// or if members contain less than one element.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>members</c> are <c>null</c>.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>members</c> is <c>null</c>.</exception>
         public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, List<Member> members)
             : base(id, visible, version, changeSet, timestamp, user, tags)
         {
@@ -60,7 +60,7 @@ namespace OsmToolkit.Models
         /// <param name="members">Collection of the <see cref="Relation"/>'s members.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
         /// or if members contain less than one element.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>members</c> are <c>null</c>.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>members</c> is <c>null</c>.</exception>
         public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, List<Member> members)
             : this(id, visible, version, changeSet, timestamp, user, null, members) { }
     }

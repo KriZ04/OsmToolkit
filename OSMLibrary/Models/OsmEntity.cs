@@ -14,6 +14,10 @@ namespace OsmToolkit.Models
     public abstract class OsmEntity
     {
         private Dictionary<string, string> _tags = new();
+        /// <summary>
+        /// A read-only collection of key-value string pairs representing metadata for <see cref="OsmEntity"/>.
+        /// </summary>
+        public IReadOnlyDictionary<string, string> Tags => _tags;
 
         /// <summary>
         /// Unique identifier for <see cref="OsmEntity"/>.
@@ -40,10 +44,6 @@ namespace OsmToolkit.Models
         /// Creator of <see cref="OsmEntity"/>.
         /// </summary>
         public User User { get; set; }
-        /// <summary>
-        /// A read-only collection of key-value string pairs representing metadata for <see cref="OsmEntity"/>.
-        /// </summary>
-        public IReadOnlyDictionary<string, string> Tags => _tags;
         
         /// <summary>
         /// Initializes a new <see cref="OsmEntity"/> object with tags.

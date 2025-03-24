@@ -12,7 +12,13 @@ namespace OsmToolkit
     /// </summary>
     public class OsmData
     {
+        /// <summary>
+        /// The <see cref="OsmHeader"/> describing header details for OSM-data.
+        /// </summary>
         public OsmHeader Header { get; set; }
+        /// <summary>
+        /// The <see cref="OsmFileCoordinateBounds"/> set for OSM-data.
+        /// </summary>
         public OsmFileCoordinateBounds Bounds { get; set; }
         /// <summary>
         /// List of registered <see cref="Node"/> instances.
@@ -28,10 +34,11 @@ namespace OsmToolkit
         public List<Relation> Relations { get; set; } = new();
 
         /// <summary>
-        /// Initializes a new <see cref="OsmData"/> object without any registered instances.
+        /// Initializes a new <see cref="OsmData"/> object without any registered instances of <see cref="OsmEntity"/>.
         /// </summary>
-        /// <param name="header"></param>
-        /// <param name="bounds"></param>
+        /// <param name="header">The <see cref="OsmHeader"/> describing the header details for the OSM-data.</param>
+        /// <param name="bounds">The <see cref="OsmFileCoordinateBounds"/> set for the OSM-data.</param>
+        /// <exception cref="ArgumentNullException">Throws if <c>header</c> or <c>bounds</c> is <c>null</c>.</exception>
         public OsmData(OsmHeader header, OsmFileCoordinateBounds bounds) 
         {
             if (header is null)
@@ -46,11 +53,12 @@ namespace OsmToolkit
         /// <summary>
         /// Initializes a new <see cref="OsmData"/> object with registered instances of class types <see cref="Node"/>, <see cref="Way"/> and <see cref="Relation"/>.
         /// </summary>
-        /// <param name="header"></param>
-        /// <param name="bounds"></param>
+        /// <param name="header">The <see cref="OsmHeader"/> describing the header details for the OSM-data.</param>
+        /// <param name="bounds">The <see cref="OsmFileCoordinateBounds"/> set for the OSM-data.</param>
         /// <param name="nodes">List of <see cref="Node"/> instances, can be <c>null</c>.</param>
         /// <param name="ways">List of <see cref="Way"/> instances, can be <c>null</c>.</param>
         /// <param name="relations">List of <see cref="Relation"/> instances, can be <c>null</c>.</param>
+        /// <exception cref="ArgumentNullException">Throws if <c>header</c> or <c>bounds</c> is <c>null</c>.</exception>
         public OsmData(OsmHeader header, OsmFileCoordinateBounds bounds, IEnumerable<Node>? nodes, IEnumerable<Way>? ways, IEnumerable<Relation>? relations)
             : this(header, bounds)
         {  

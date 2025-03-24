@@ -12,12 +12,42 @@ namespace OsmToolkit.Models.Tests
     public class MemberTests
     {
         [TestMethod()]
-        public void Member_ValidArguments_Success()
+        public void Member_ValidArgumentsWithRole_Success()
         {
             // Arrange & Act
             try
             {
                 Member member = new Member(Enums.ReferenceType.node, 1, "from");
+            }
+            // Assert
+            catch (ArgumentOutOfRangeException)
+            {
+                Assert.Fail();
+            }
+        }
+
+        [TestMethod()]
+        public void Member_ValidArgumentsWithRoleAsNull_Success()
+        {
+            // Arrange & Act
+            try
+            {
+                Member member = new Member(Enums.ReferenceType.node, 1, null);
+            }
+            // Assert
+            catch (ArgumentOutOfRangeException)
+            {
+                Assert.Fail();
+            }
+        }
+
+        [TestMethod()]
+        public void Member_ValidArgumentsWithoutRole_Success()
+        {
+            // Arrange & Act
+            try
+            {
+                Member member = new Member(Enums.ReferenceType.node, 1);
             }
             // Assert
             catch (ArgumentOutOfRangeException)

@@ -18,7 +18,7 @@ namespace OsmToolkit.Models.Tests
         {
             // Arrange
             User user = GetTestUser();
-            var tags = new Dictionary<string, string> { { "road", "highway" } };
+            var tags = new Dictionary<string, string> { { "highway", "tertiary" } };
             List<long> nodeIdReferences = new List<long>();
             nodeIdReferences.Add(1);
             nodeIdReferences.Add(2);
