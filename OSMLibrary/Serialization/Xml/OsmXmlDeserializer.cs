@@ -12,11 +12,12 @@ namespace OsmToolkit.Serialization.Xml
         {
             throw new NotImplementedException();
         }
-        public OsmData DeserializeFile(string path)
+        public OsmData DeserializeFromStream(Stream stream)
         {
             throw new NotImplementedException();
         }
-        public OsmData Deserialize(Stream stream)
+
+        public OsmData DeserializeFromFile(string path)
         {
             throw new NotImplementedException();
         }

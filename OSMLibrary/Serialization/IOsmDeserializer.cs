@@ -9,8 +9,8 @@ namespace OsmToolkit.Serialization
     public interface IOsmDeserializer
     {
         OsmData Deserialize(string input);
-        OsmData Deserialize(Stream stream);
-        OsmData DeserializeFile(string path);
+        OsmData DeserializeFromStream(Stream stream);
+        OsmData DeserializeFromFile(string path);
     }
     public interface IOsmXmlDeserializer : IOsmDeserializer;
 }

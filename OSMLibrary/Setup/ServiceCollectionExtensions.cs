@@ -20,18 +20,4 @@ namespace OsmToolkit.Setup
             return services;
         }
     }
-    public class T
-    {
-        private readonly IOsmXmlSerializer _xmlSerializer;
-
-        public T(IOsmXmlSerializer xmlSerializer)
-        {
-            _xmlSerializer = xmlSerializer;
-        }
-        public void Ta()
-        {
-            OsmData data = new();
-            _xmlSerializer.Serialize(data);
-        }
-    }
 }
