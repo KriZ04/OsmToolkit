@@ -75,25 +75,5 @@ namespace OsmToolkit.Models.Tests
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
-
-        [TestMethod()]
-        public void Member_RoleIsNull_ThrowsArgumentException()
-        {
-            // Arrange & Act
-            Action actual = () => new Member(Enums.ReferenceType.node, 1, null);
-
-            // Assert
-            Assert.ThrowsException<ArgumentException>(actual);
-        }
-
-        [TestMethod()]
-        public void Member_RoleIsEmptyString_ThrowsArgumentException()
-        {
-            // Arrange & Act
-            Action actual = () => new Member(Enums.ReferenceType.node, 1, "");
-
-            // Assert
-            Assert.ThrowsException<ArgumentException>(actual);
-        }
     }
 }

@@ -45,8 +45,8 @@ namespace OsmToolkit.Models.Tests
             // Arrange
             User user = GetTestUser();
             List<long> nodeIdReferences = new List<long>();
-            nodeIdReferences.Add(1);
             nodeIdReferences.Add(2);
+            nodeIdReferences.Add(3);
 
             // Act
             try

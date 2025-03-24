@@ -20,7 +20,7 @@ namespace OsmToolkit.Models.Tests
             User user = GetTestUser();
             var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
             List<Member> members = new List<Member>();
-            members.Add(new Member(Enums.ReferenceType.node, 1, "from"));
+            members.Add(new Member(Enums.ReferenceType.node, 2, "from"));
 
             // Act
             try
@@ -44,7 +44,7 @@ namespace OsmToolkit.Models.Tests
             // Arrange
             User user = GetTestUser();
             List<Member> members = new List<Member>();
-            members.Add(new Member(Enums.ReferenceType.node, 1, "from"));
+            members.Add(new Member(Enums.ReferenceType.node, 2, "from"));
 
             // Act
             try
