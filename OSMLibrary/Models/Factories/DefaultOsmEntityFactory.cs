@@ -12,7 +12,7 @@ namespace OsmToolkit.Models.Factories
     public class DefaultOsmEntityFactory : IOsmEntityFactory
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DefaultOsmEntityFactory"/>.
+        /// Initializes a new instance of the <see cref="DefaultOsmEntityFactory"/> class.
         /// </summary>
         public DefaultOsmEntityFactory() { }
 
