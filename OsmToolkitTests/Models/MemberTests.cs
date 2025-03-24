@@ -17,7 +17,7 @@ namespace OsmToolkit.Models.Tests
             // Arrange & Act
             try
             {
-                Member member = new Member(Enums.ReferenceType.node, 1, Enums.Role.from);
+                Member member = new Member(Enums.ReferenceType.node, 1, "from");
             }
             // Assert
             catch (ArgumentOutOfRangeException)
@@ -30,7 +30,7 @@ namespace OsmToolkit.Models.Tests
         public void Member_ReferenceIdEqualToZero_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new Member(Enums.ReferenceType.node, 0, Enums.Role.from);
+            Action actual = () => new Member(Enums.ReferenceType.node, 0, "from");
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -40,10 +40,30 @@ namespace OsmToolkit.Models.Tests
         public void Member_ReferenceIdBelowZero_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new Member(Enums.ReferenceType.node, -1, Enums.Role.from);
+            Action actual = () => new Member(Enums.ReferenceType.node, -1, "from");
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
+        }
+
+        [TestMethod()]
+        public void Member_RoleIsNull_ThrowsArgumentException()
+        {
+            // Arrange & Act
+            Action actual = () => new Member(Enums.ReferenceType.node, 1, null);
+
+            // Assert
+            Assert.ThrowsException<ArgumentException>(actual);
+        }
+
+        [TestMethod()]
+        public void Member_RoleIsEmptyString_ThrowsArgumentException()
+        {
+            // Arrange & Act
+            Action actual = () => new Member(Enums.ReferenceType.node, 1, "");
+
+            // Assert
+            Assert.ThrowsException<ArgumentException>(actual);
         }
     }
 }

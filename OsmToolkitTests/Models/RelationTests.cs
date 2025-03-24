@@ -19,7 +19,7 @@ namespace OsmToolkit.Models.Tests
             // Arrange
             User user = GetTestUser();
             List<Member> members = new List<Member>();
-            members.Add(new Member(Enums.ReferenceType.node, 1, Enums.Role.from));
+            members.Add(new Member(Enums.ReferenceType.node, 1, "from"));
 
             // Act
             try

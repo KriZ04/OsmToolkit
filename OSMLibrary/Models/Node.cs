@@ -13,11 +13,11 @@ namespace OsmToolkit.Models
     public class Node : OsmEntity
     {
         /// <summary>
-        /// Distance north or south of equator.
+        /// Distance north or south of equator, within the range of -90 to 90.
         /// </summary>
         public decimal Latitude { get; }
         /// <summary>
-        /// Distance east or west of prime meridian.
+        /// Distance east or west of prime meridian, within the range of -180 to 180.
         /// </summary>
         public decimal Longitude { get; }
 
@@ -35,7 +35,7 @@ namespace OsmToolkit.Models
         /// <param name="latitude">Distance north or south of equator, must be within the range of -90 to 90.</param>
         /// <param name="longitude">Distance east or west of prime meridian, must be within the range of -180 to 180.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if id, version or changeSet is equal to or below zero,
-        /// or if <see cref="Latitude"/> is out of the range -90 to 90 or <see cref="Longitude"/> is out of the range -180 to 180.</exception>
+        /// or if <c>latitude</c> is out of the range -90 to 90 or <c>longitude</c> is out of the range -180 to 180.</exception>
         /// <exception cref="ArgumentNullException">Throws if <see cref="User"/> or tags are <c>null</c>.</exception>
         public Node(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, decimal latitude, decimal longitude) 
             : base (id, visible, version, changeSet, timestamp, user, tags ?? new Dictionary<string, string>())

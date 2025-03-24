@@ -29,7 +29,7 @@ namespace OsmToolkit.Models
         /// </summary>
         public int Version { get; set; }
         /// <summary>
-        /// The id of the set of changes the <see cref="OsmEntity"/> was last modified in.
+        /// Id of the set of changes the <see cref="OsmEntity"/> was last modified in.
         /// </summary>
         public long ChangeSet { get; set; }
         /// <summary>
@@ -41,7 +41,7 @@ namespace OsmToolkit.Models
         /// </summary>
         public User User { get; set; }
         /// <summary>
-        /// A read-only collection of key-value string pairs representing metadata for this entity.
+        /// A read-only collection of key-value string pairs representing metadata for <see cref="OsmEntity"/>.
         /// </summary>
         public IReadOnlyDictionary<string, string> Tags => _tags;
         
@@ -78,7 +78,6 @@ namespace OsmToolkit.Models
             }
 
             _tags = tags ?? new Dictionary<string, string>();
-            // Tags = new Dictionary<string, string>(_tags);
 
             Id = id;
             Visible = visible;
