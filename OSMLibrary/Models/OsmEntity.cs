@@ -95,7 +95,7 @@ namespace OsmToolkit.Models
         public void AddTag(string key, string value)
         {
             if(string.IsNullOrWhiteSpace(key))
-                throw new ArgumentException("", nameof(key));
+                throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
 
             _tags[key] = value ?? string.Empty;
         }
