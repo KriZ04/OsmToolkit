@@ -19,14 +19,14 @@ namespace OsmToolkit.Models.Tests
             // Arrange
             User user = GetTestUser();
             var tags = new Dictionary<string, string> { { "road", "highway" } };
-            List<Node> nodes = new List<Node>();
-            nodes.Add(new Node(1, true, 1, 1, DateTime.Now, user, 0, 0));
-            nodes.Add(new Node(2, true, 1, 1, DateTime.Now, user, 10, -10));
+            List<long> nodeIdReferences = new List<long>();
+            nodeIdReferences.Add(1);
+            nodeIdReferences.Add(2);
 
             // Act
             try
             {
-                Way way = new Way(1, true, 1, 1, DateTime.Now, user, tags, nodes);
+                Way way = new Way(1, true, 1, 1, DateTime.Now, user, tags, nodeIdReferences);
             }
             // Assert
             catch (ArgumentOutOfRangeException)
@@ -44,14 +44,14 @@ namespace OsmToolkit.Models.Tests
         {
             // Arrange
             User user = GetTestUser();
-            List<Node> nodes = new List<Node>();
-            nodes.Add(new Node(1, true, 1, 1, DateTime.Now, user, 0, 0));
-            nodes.Add(new Node(2, true, 1, 1, DateTime.Now, user, 10, -10));
+            List<long> nodeIdReferences = new List<long>();
+            nodeIdReferences.Add(1);
+            nodeIdReferences.Add(2);
 
             // Act
             try
             {
-                Way way = new Way(1, true, 1, 1, DateTime.Now, user, nodes);
+                Way way = new Way(1, true, 1, 1, DateTime.Now, user, nodeIdReferences);
             }
             // Assert
             catch (ArgumentOutOfRangeException)
@@ -82,11 +82,11 @@ namespace OsmToolkit.Models.Tests
         {
             // Arrange
             User user = GetTestUser();
-            List<Node> nodes = new List<Node>();
-            nodes.Add(new Node(1, true, 1, 1, DateTime.Now, user, 0, 0));
+            List<long> nodeIdReferences = new List<long>();
+            nodeIdReferences.Add(1);
 
             // Act
-            Action actual = () => new Way(1, true, 1, 1, DateTime.Now, user, nodes);
+            Action actual = () => new Way(1, true, 1, 1, DateTime.Now, user, nodeIdReferences);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);

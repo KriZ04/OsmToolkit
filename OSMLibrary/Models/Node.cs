@@ -25,7 +25,7 @@ namespace OsmToolkit.Models
         /// Initializes a new <see cref="Node"/> object with specified tags.
         /// </summary>
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>.</param>
-        /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
+        /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active.
         /// <c>true</c> if it is still part of the active map data, or <c>false</c> if otherwise.</param>
         /// <param name="version">Current version number of <see cref="OsmEntity"/>, must be of values above 0.</param>
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
@@ -57,7 +57,7 @@ namespace OsmToolkit.Models
         /// Initializes a new <see cref="Node"/> object without specified tags.
         /// </summary>
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>.</param>
-        /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
+        /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active.
         /// <c>true</c> if it is still part of the active map data, or <c>false</c> if otherwise.</param>
         /// <param name="version">Current version number of <see cref="OsmEntity"/>, must be of values above 0.</param>
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
