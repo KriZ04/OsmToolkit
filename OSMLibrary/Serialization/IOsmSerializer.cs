@@ -8,9 +8,9 @@ namespace OsmToolkit.Serialization
 {
     public interface IOsmSerializer
     {
-        Task<string> SerializeAsync(OsmData data);
-        Task<bool> SerializeToFileAsync(OsmData data, string path);
-        Task<bool> SerializeToStreamAsync(OsmData data, Stream stream);
+        Task<string> SerializeAsync(OsmData data, CancellationToken cancellationToken = default);
+        Task<bool> SerializeToFileAsync(OsmData data, string path, CancellationToken cancellationToken = default);
+        Task<bool> SerializeToStreamAsync(OsmData data, Stream stream, CancellationToken cancellationToken = default);
     }
 
     public interface IOsmXmlSerializer : IOsmSerializer;

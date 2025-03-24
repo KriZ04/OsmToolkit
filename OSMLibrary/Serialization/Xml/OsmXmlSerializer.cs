@@ -7,29 +7,32 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
+using System.Xml.Linq;
 
 namespace OsmToolkit.Serialization.Xml
 {
     internal class OsmXmlSerializer : IOsmXmlSerializer
     {
-        public async Task<string> SerializeAsync(OsmData data)
+        public async Task<string> SerializeAsync(OsmData data, CancellationToken cancellationToken = default)
         {
             using var stringWriter = new StringWriter();
-            SerializeWithWriterAsync(data, stringWriter);
+            await SerializeWithWriterAsync(data, stringWriter, cancellationToken);
             return stringWriter.ToString();
-          
         }
-        public async Task<bool> SerializeToFileAsync(OsmData data, string path) 
+
+        public async Task<bool> SerializeToFileAsync(OsmData data, string path, CancellationToken cancellationToken = default) 
         {
             using var fileStream = new FileStream(path, FileMode.Open, FileAccess.Write);
             using var writer = new StreamWriter(fileStream);
-            return SerializeWithWriterAsync(data, writer);
+            return await SerializeWithWriterAsync(data, writer, cancellationToken);
         }
-        public async Task<bool> SerializeToStreamAsync(OsmData data, Stream stream)
+
+        public async Task<bool> SerializeToStreamAsync(OsmData data, Stream stream, CancellationToken cancellationToken = default)
         {
             using var writer = new StreamWriter(stream, leaveOpen: true);
-            return SerializeWithWriterAsync(data, writer);
+            return await SerializeWithWriterAsync(data, writer, cancellationToken);
         }
+
         private async Task<bool> SerializeWithWriterAsync(OsmData data, TextWriter writer, CancellationToken cancellationToken)
         {
             data = SortOsmData(data);
@@ -44,14 +47,25 @@ namespace OsmToolkit.Serialization.Xml
 
             await xmlWriter.WriteStartDocumentAsync();
 
-            await WriteOsmHeadear(data, xmlWriter);
+            await WriteOsmHeader(data, xmlWriter);
             await WriteOsmFileBounds(data, xmlWriter);
 
             foreach(var node in data.Nodes)
             {
                 cancellationToken.ThrowIfCancellationRequested();
-
                 await WriteNode(node, xmlWriter);
+            }
+
+            foreach(var way in data.Ways)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                await WriteWay(way, xmlWriter);
+            }
+
+            foreach(var relation in data.Relations)
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                await WriteRelation(relation, xmlWriter);
             }
 
 
@@ -64,14 +78,13 @@ namespace OsmToolkit.Serialization.Xml
             return true;
 
         }
+
+
         private OsmData SortOsmData(OsmData data)
         {
-
-
-
             return data;
         }
-        private static async Task<XmlWriter> WriteOsmHeadear(OsmData data, XmlWriter xmlWriter)
+        private static async Task WriteOsmHeader(OsmData data, XmlWriter xmlWriter)
         {
             await xmlWriter.WriteStartElementAsync(null, "osm", null);
             await xmlWriter.WriteAttributeStringAsync(null, "version", null, data.Header.Version.ToString());
@@ -79,9 +92,8 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteAttributeStringAsync(null, "copyright", null, data.Header.Copyright);
             await xmlWriter.WriteAttributeStringAsync(null, "attribution", null, data.Header.Attribution);
             await xmlWriter.WriteAttributeStringAsync(null, "license", null, data.Header.License);
-            return xmlWriter;
         }
-        private static async Task<XmlWriter> WriteOsmFileBounds(OsmData data, XmlWriter xmlWriter)
+        private static async Task WriteOsmFileBounds(OsmData data, XmlWriter xmlWriter)
         {
             await xmlWriter.WriteStartElementAsync(null, "bounds", null);
             await xmlWriter.WriteAttributeStringAsync(null, "minlat", null, data.Bounds.MinimumLatitude.ToString());
@@ -89,31 +101,93 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteAttributeStringAsync(null, "maxlat", null, data.Bounds.MinimumLongitude.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "maxlon", null, data.Bounds.MaximumLongitude.ToString());
             await xmlWriter.WriteEndElementAsync();
-            return xmlWriter;
         }
-        private static async Task<XmlWriter> WriteNode(Node node, XmlWriter xmlWriter)
+        private static async Task WriteNode(Node node, XmlWriter xmlWriter)
         {
             await xmlWriter.WriteStartElementAsync(null, "node", null);
-            //Write the node attrbts
+            await xmlWriter.WriteAttributeStringAsync(null, "id", null, node.Id.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "visible", null, node.Visible.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "version", null, node.Version.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, node.ChangeSet.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, node.Timestamp.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "user", null, node.User.Name.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "uid", null, node.User.Id.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "lat", null, node.Latitude.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "lon", null, node.Longitude.ToString());
+                
 
+            //Husk å sjekk at ingen error hvis tag er empty!!!!------
+            foreach (var tag in node.Tags)  
+            {
+                await WriteTag(tag, xmlWriter);  
+            }
 
+            await xmlWriter.WriteEndElementAsync();
+        }
+        private static async Task WriteWay(Way way, XmlWriter xmlWriter)
+        {
+            await xmlWriter.WriteStartElementAsync(null, "way", null);
+            await xmlWriter.WriteAttributeStringAsync(null, "id", null, way.Id.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "visible", null, way.Visible.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "version", null, way.Version.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, way.ChangeSet.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, way.Timestamp.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "user", null, way.User.Name.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "uid", null, way.User.Id.ToString());
 
-            foreach(var tag in node.Tags)
+            foreach (var nodeIdRef in way.NodeIdReferences)
+            {
+                await xmlWriter.WriteStartElementAsync(null, "nd", null);
+                await xmlWriter.WriteAttributeStringAsync(null, "ref", null, nodeIdRef.ToString());
+                await xmlWriter.WriteEndElementAsync();
+            }
+
+            foreach (var tag in way.Tags)
             {
                 await WriteTag(tag, xmlWriter);
             }
 
             await xmlWriter.WriteEndElementAsync();
-            throw new NotImplementedException();
-            return xmlWriter;
         }
-        private static async Task<XmlWriter> WriteTag(KeyValuePair<string, string> tag, XmlWriter xmlWriter)
+        
+        private static async Task WriteRelation(Relation relation,  XmlWriter xmlWriter)
+        {
+            await xmlWriter.WriteStartElementAsync(null, "relation", null);
+            await xmlWriter.WriteAttributeStringAsync(null, "id", null, relation.Id.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "visible", null, relation.Visible.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "version", null, relation.Version.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, relation.ChangeSet.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, relation.Timestamp.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "user", null, relation.User.Name.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "uid", null, relation.User.Id.ToString());
+
+            foreach(var member in relation.Members)
+            {
+                await WriteRelationMember(member, xmlWriter);
+            }
+
+            foreach(var tag in relation.Tags)
+            {
+                await WriteTag(tag, xmlWriter);
+            }
+
+            await xmlWriter.WriteEndElementAsync();
+        }
+
+        private static async Task WriteTag(KeyValuePair<string, string> tag, XmlWriter xmlWriter)
         {
             await xmlWriter.WriteStartElementAsync(null, "tag", null);
             await xmlWriter.WriteAttributeStringAsync(null, "k", null, tag.Key);
             await xmlWriter.WriteAttributeStringAsync(null, "v", null, tag.Value);
             await xmlWriter.WriteEndElementAsync();
-            return xmlWriter;
+        }
+        private static async Task WriteRelationMember(Member member, XmlWriter xmlWriter)
+        {
+            await xmlWriter.WriteStartElementAsync(null, "member", null);
+            await xmlWriter.WriteAttributeStringAsync(null, "type", null, member.Type.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "ref", null, member.ReferenceId.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "role", null, member.Role);
+            await xmlWriter.WriteEndElementAsync();
         }
     }
 }
