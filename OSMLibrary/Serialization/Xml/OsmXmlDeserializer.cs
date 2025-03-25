@@ -1,4 +1,5 @@
 ﻿using OsmToolkit.Models;
+using OsmToolkit.Models.Enums;
 using System;
 using System.Collections.Generic;
 using System.Formats.Asn1;
@@ -84,7 +85,7 @@ namespace OsmToolkit.Serialization.Xml
 
                         case "relation":
                             cancellationToken.ThrowIfCancellationRequested();
-                            var relation = ParseRelation(xmlReader);
+                            var relation = await ParseRelationAsync(xmlReader, cancellationToken);
                             relations.Add(relation);
                             break;
                     }
@@ -104,9 +105,43 @@ namespace OsmToolkit.Serialization.Xml
             return new OsmData(header, bounds, nodes, ways, relations);
         }
 
-        private Relation ParseRelation(XmlReader xmlReader)
+        private async Task<Relation> ParseRelationAsync(XmlReader xmlReader, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            var (id, visible, version, changeset, timestamp, user) = ParseCommonEntityValues(xmlReader);
+
+            var members = new List<Member>();
+            var tags = new Dictionary<string, string>();
+
+            if (!xmlReader.IsEmptyElement)
+            {
+                while (await xmlReader.ReadAsync().ConfigureAwait(false))
+                {
+                    if (xmlReader.NodeType == XmlNodeType.EndElement && xmlReader.Name == "relation")
+                        break;
+
+                    if (xmlReader.NodeType == XmlNodeType.Element)
+                    {
+                        switch (xmlReader.Name)
+                        {
+                            case "member":
+                                cancellationToken.ThrowIfCancellationRequested();
+                                var member = ParseMember(xmlReader);
+                                members.Add(member);
+                                break;
+
+                            case "tag":
+                                cancellationToken.ThrowIfCancellationRequested();
+                                var tag = ParseTag(xmlReader);
+                                tags.Add(tag.Key, tag.Value);
+                                break;
+                        }
+                    }
+                }
+            }
+
+            var relation = new Relation(id, visible, version, changeset, timestamp, user, tags, members);
+
+            return relation;
         }
 
         private async Task<Way> ParseWayAsync(XmlReader xmlReader, CancellationToken cancellationToken)
@@ -197,6 +232,15 @@ namespace OsmToolkit.Serialization.Xml
             return new KeyValuePair<string, string>(key, value);
         }
 
+        private static Member ParseMember(XmlReader xmlReader)
+        {
+            ReferenceType type = ParseRequiredAttribute<ReferenceType>(xmlReader, "type");
+            var refId = ParseRequiredAttribute<long>(xmlReader, "ref");
+            var role = xmlReader.GetAttribute("role");
+
+            return new Member(type, refId, role);
+        }
+
         private static OsmHeader ParseOsmHeader(XmlReader xmlReader)
         {
             var version = double.TryParse(xmlReader.GetAttribute("version"), CultureInfo.InvariantCulture, out var v) ? v : 0;
@@ -217,7 +261,7 @@ namespace OsmToolkit.Serialization.Xml
 
             return new OsmCoordinateBounds(minLat, minLon, maxLat, maxLon);
         }
-        private static T ParseRequiredAttribute<T>(XmlReader xmlReader, string attributeName)
+        private static T    ParseRequiredAttribute<T>(XmlReader xmlReader, string attributeName)
         {
 
             var raw = xmlReader.GetAttribute(attributeName);
@@ -250,6 +294,9 @@ namespace OsmToolkit.Serialization.Xml
 
                 if (typeof(T) == typeof(DateTime))
                     return (T)(object)DateTime.Parse(raw, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
+                if (typeof(T) == typeof(ReferenceType))
+                    return (T)(object)Enum.Parse<ReferenceType>(raw, true);
+                    
 
                 throw new NotSupportedException($"Type '{typeof(T).Name}' is not supported.");
             }
