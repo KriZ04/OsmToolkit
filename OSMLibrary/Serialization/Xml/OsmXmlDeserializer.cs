@@ -111,7 +111,47 @@ namespace OsmToolkit.Serialization.Xml
 
         private Way ParseWay(XmlReader xmlReader)
         {
-            throw new NotImplementedException();
+            var (id, visible, version, changeset, timestamp, user) = ParseCommonEntityValues(xmlReader);
+
+            var nodeRefs = new List<long>();
+            var tags = new Dictionary<string, string>();
+
+            if (!xmlReader.IsEmptyElement)
+            {
+                while (xmlReader.Read())
+                {
+                    if (xmlReader.NodeType == XmlNodeType.EndElement && xmlReader.Name == "Way")
+                        break;
+
+                    if (xmlReader.NodeType == XmlNodeType.Element)
+                    {
+                        if (xmlReader.Name == "nd")
+                        {
+                            var refStr = xmlReader.GetAttribute("ref");
+                            if (!long.TryParse(refStr, out var refId))
+                                throw new InvalidDataException("Missing or invalid 'ref' attribute in <nd> inside <way>.");
+
+                            nodeRefs.Add(refId);
+                        }
+
+                        else if (xmlReader.Name == "tag")
+                        {
+                            var key = xmlReader.GetAttribute("k");
+                            var value = xmlReader.GetAttribute("v");
+
+                            if (!string.IsNullOrEmpty(key))
+                                tags[key] = value ?? string.Empty;
+                        }
+                    }
+                }
+            }
+
+            var Way = new Way(id, visible, version, changeset, timestamp, user, nodeRefs);
+            foreach (var (k, v) in tags)
+                Way.AddTag(k, v);
+
+            return Way;
+
         }
 
         private static Node ParseNode(XmlReader xmlReader)
