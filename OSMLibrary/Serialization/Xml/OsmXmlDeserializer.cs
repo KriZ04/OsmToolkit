@@ -78,7 +78,7 @@ namespace OsmToolkit.Serialization.Xml
 
                         case "way":
                             cancellationToken.ThrowIfCancellationRequested();
-                            var way = ParseWay(xmlReader);
+                            var way = await ParseWayAsync(xmlReader, cancellationToken);
                             ways.Add(way);
                             break;
 
@@ -109,7 +109,7 @@ namespace OsmToolkit.Serialization.Xml
             throw new NotImplementedException();
         }
 
-        private Way ParseWay(XmlReader xmlReader)
+        private async Task<Way> ParseWayAsync(XmlReader xmlReader, CancellationToken cancellationToken)
         {
             var (id, visible, version, changeset, timestamp, user) = ParseCommonEntityValues(xmlReader);
 
@@ -118,40 +118,41 @@ namespace OsmToolkit.Serialization.Xml
 
             if (!xmlReader.IsEmptyElement)
             {
-                while (xmlReader.Read())
+                while (await xmlReader.ReadAsync().ConfigureAwait(false))
                 {
                     if (xmlReader.NodeType == XmlNodeType.EndElement && xmlReader.Name == "Way")
                         break;
 
                     if (xmlReader.NodeType == XmlNodeType.Element)
                     {
-                        if (xmlReader.Name == "nd")
+                        switch (xmlReader.Name)
                         {
-                            var refStr = xmlReader.GetAttribute("ref");
-                            if (!long.TryParse(refStr, out var refId))
-                                throw new InvalidDataException("Missing or invalid 'ref' attribute in <nd> inside <way>.");
+                            case "nd":
+                                cancellationToken.ThrowIfCancellationRequested();
+                                var nodeRef = ParseNodeRef(xmlReader);
+                                nodeRefs.Add(nodeRef);
+                                break;
 
-                            nodeRefs.Add(refId);
-                        }
-
-                        else if (xmlReader.Name == "tag")
-                        {
-                            var key = xmlReader.GetAttribute("k");
-                            var value = xmlReader.GetAttribute("v");
-
-                            if (!string.IsNullOrEmpty(key))
-                                tags[key] = value ?? string.Empty;
+                            case "tag":
+                                cancellationToken.ThrowIfCancellationRequested();
+                                var tag = ParseTag(xmlReader);
+                                tags.Add(tag.Key, tag.Value);
+                                break;
                         }
                     }
                 }
             }
 
-            var Way = new Way(id, visible, version, changeset, timestamp, user, nodeRefs);
-            foreach (var (k, v) in tags)
-                Way.AddTag(k, v);
+            var Way = new Way(id, visible, version, changeset, timestamp, user, tags, nodeRefs);
 
             return Way;
+        }
 
+        private static long ParseNodeRef(XmlReader xmlReader)
+        {
+            var refId = ParseRequiredAttribute<long>(xmlReader, "ref");
+
+            return refId;
         }
 
         private static Node ParseNode(XmlReader xmlReader)
@@ -187,7 +188,13 @@ namespace OsmToolkit.Serialization.Xml
         }
         private static KeyValuePair<string, string> ParseTag(XmlReader xmlReader)
         {
-            throw new NotImplementedException();
+            var key = xmlReader.GetAttribute("k");
+            var value = xmlReader.GetAttribute("v") ?? string.Empty;
+
+            if (string.IsNullOrEmpty(key))
+                throw new InvalidDataException();
+
+            return new KeyValuePair<string, string>(key, value);
         }
 
         private static OsmHeader ParseOsmHeader(XmlReader xmlReader)
