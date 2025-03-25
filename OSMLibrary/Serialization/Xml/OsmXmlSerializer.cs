@@ -86,8 +86,8 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteAttributeStringAsync(null, "version", null, data.Header.Version.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "generator", null, data.Header.Generator);
             await xmlWriter.WriteAttributeStringAsync(null, "copyright", null, data.Header.Copyright);
-            await xmlWriter.WriteAttributeStringAsync(null, "attribution", null, data.Header.Attribution);
-            await xmlWriter.WriteAttributeStringAsync(null, "license", null, data.Header.License);
+            await xmlWriter.WriteAttributeStringAsync(null, "attribution", null, data.Header.AttributionUrl);
+            await xmlWriter.WriteAttributeStringAsync(null, "license", null, data.Header.LicenseUrl);
         }
         private static async Task WriteOsmFileBounds(OsmData data, XmlWriter xmlWriter)
         {
