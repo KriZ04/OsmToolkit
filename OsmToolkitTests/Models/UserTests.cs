@@ -13,22 +13,14 @@ namespace OsmToolkit.Models.Tests
     public class UserTests
     {
         [TestMethod()]
-        public void User_ValidArguments_Success()
+        public void Constructor_ValidArguments_ShouldCreateUser()
         {
             // Arrange & Act
-            try
-            {
-                User user = new User(1, "username");
-            }
+            User user = new User(1, "username");
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
-            catch (ArgumentException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(user.Name, "username");
+            Assert.AreEqual(user.Id, 1);
         }
 
         [TestMethod()]
