@@ -83,6 +83,7 @@ namespace OsmToolkitTests.SerializationTests
                     <tag k="some_key" v="a_value"/>
                     <tag k="some_other_key" v="other_value"/>
                   </relation>
+                </osm>
                 """;
             OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
 
@@ -120,6 +121,7 @@ namespace OsmToolkitTests.SerializationTests
                   <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
                     <tag k="some_key" v="a_value"/>
                   </node>
+                </osm>
                 """;
             OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
 

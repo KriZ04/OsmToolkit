@@ -73,7 +73,7 @@ namespace OsmToolkit.Serialization.Xml
 
                         case "node":
                             cancellationToken.ThrowIfCancellationRequested();
-                            var node = ParseNode(xmlReader);
+                            var node = await ParseNodeAsync(xmlReader, cancellationToken);
                             nodes.Add(node);
                             break;
 
@@ -190,19 +190,35 @@ namespace OsmToolkit.Serialization.Xml
             return refId;
         }
 
-        private static Node ParseNode(XmlReader xmlReader)
+        private async Task<Node> ParseNodeAsync(XmlReader xmlReader, CancellationToken cancellationToken)
         {
             var (id, visible, version, changeset, timestamp, user) = ParseCommonEntityValues(xmlReader);
 
-            if (!double.TryParse(xmlReader.GetAttribute("lat"), CultureInfo.InvariantCulture, out var lat))
-                throw new InvalidDataException("Missing or invalid 'lat' attribute in <node>.");
+            var lon = ParseRequiredAttribute<double>(xmlReader, "lon");
+            var lat = ParseRequiredAttribute<double>(xmlReader, "lat");
+            var tags = new Dictionary<string, string>();
 
-            if (!double.TryParse(xmlReader.GetAttribute("lon"), CultureInfo.InvariantCulture, out var lon))
-                throw new InvalidDataException("Missing or invalid 'lon' attribute in <node>.");
+            if (!xmlReader.IsEmptyElement)
+            {
+                while (await xmlReader.ReadAsync().ConfigureAwait(false))
+                {
+                    if (xmlReader.NodeType == XmlNodeType.EndElement && xmlReader.Name == "node")
+                        break;
 
+                    if (xmlReader.NodeType == XmlNodeType.Element)
+                    {
+                        if (xmlReader.Name == "tag")
+                        {
+                            cancellationToken.ThrowIfCancellationRequested();
+                            var tag = ParseTag(xmlReader);
+                            tags.Add(tag.Key, tag.Value);
 
+                        }
+                    }
+                }
+            }
 
-            var node = new Node(id, visible, version, changeset, timestamp, user, lat, lon);
+            var node = new Node(id, visible, version, changeset, timestamp, user, tags, lat, lon);
             return node;
         }
         private static (long id, bool visible, int version, long changeset, DateTime timestamp, User user) ParseCommonEntityValues(XmlReader xmlReader)
