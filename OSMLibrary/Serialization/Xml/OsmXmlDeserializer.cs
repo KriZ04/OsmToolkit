@@ -41,7 +41,7 @@ namespace OsmToolkit.Serialization.Xml
             var relations = new List<Relation>();
 
             OsmHeader? header = null;
-            OsmFileCoordinateBounds? bounds = null;
+            OsmCoordinateBounds? bounds = null;
 
             XmlReaderSettings xmlReaderSettings = new XmlReaderSettings 
             {
@@ -112,10 +112,10 @@ namespace OsmToolkit.Serialization.Xml
         {
             var (id, visible, version, changeset, timestamp, user) = ParseCommonEntityValues(xmlReader);
 
-            if (!decimal.TryParse(xmlReader.GetAttribute("lat"), CultureInfo.InvariantCulture, out var lat))
+            if (!double.TryParse(xmlReader.GetAttribute("lat"), CultureInfo.InvariantCulture, out var lat))
                 throw new InvalidDataException("Missing or invalid 'lat' attribute in <node>.");
 
-            if (!decimal.TryParse(xmlReader.GetAttribute("lon"), CultureInfo.InvariantCulture, out var lon))
+            if (!double.TryParse(xmlReader.GetAttribute("lon"), CultureInfo.InvariantCulture, out var lon))
                 throw new InvalidDataException("Missing or invalid 'lon' attribute in <node>.");
 
 
@@ -159,7 +159,7 @@ namespace OsmToolkit.Serialization.Xml
 
             return new OsmHeader(version, generator, copyright, attribution, license);
         }
-        private static OsmFileCoordinateBounds ParseBounds(XmlReader xmlReader)
+        private static OsmCoordinateBounds ParseBounds(XmlReader xmlReader)
         {
             if (!double.TryParse(xmlReader.GetAttribute("minlat"), CultureInfo.InvariantCulture, out var minLat))
                 throw new InvalidDataException("Missing or invalid 'minlat' attribute in <bounds>.");
@@ -173,7 +173,7 @@ namespace OsmToolkit.Serialization.Xml
             if (!double.TryParse(xmlReader.GetAttribute("maxlon"), CultureInfo.InvariantCulture, out var maxLon))
                 throw new InvalidDataException("Missing or invalid 'maxlon' attribute in <bounds>.");
 
-            return new OsmFileCoordinateBounds(minLat, minLon, maxLat, maxLon);
+            return new OsmCoordinateBounds(minLat, minLon, maxLat, maxLon);
         }
     }
 }

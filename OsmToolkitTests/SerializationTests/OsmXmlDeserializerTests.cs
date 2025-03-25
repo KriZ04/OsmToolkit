@@ -33,8 +33,8 @@ namespace OsmToolkitTests.SerializationTests
             Assert.AreEqual(0.6, result.Header.Version);
             Assert.AreEqual("TestGen", result.Header.Generator);
             Assert.AreEqual("© OSM", result.Header.Copyright);
-            Assert.AreEqual("OSM Attribution", result.Header.Attribution);
-            Assert.AreEqual("ODbL", result.Header.License);
+            Assert.AreEqual("OSM Attribution", result.Header.AttributionUrl);
+            Assert.AreEqual("ODbL", result.Header.LicenseUrl);
         }
     }
 }
