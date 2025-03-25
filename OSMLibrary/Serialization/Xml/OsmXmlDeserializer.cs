@@ -145,7 +145,7 @@ namespace OsmToolkit.Serialization.Xml
         }
         private static KeyValuePair<string, string> ParseTag(XmlReader xmlReader)
         {
-
+            throw new NotImplementedException();
         }
 
         private static OsmHeader ParseOsmHeader(XmlReader xmlReader)
