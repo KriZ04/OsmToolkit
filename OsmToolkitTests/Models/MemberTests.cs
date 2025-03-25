@@ -12,12 +12,51 @@ namespace OsmToolkit.Models.Tests
     public class MemberTests
     {
         [TestMethod()]
-        public void Member_ValidArguments_Success()
+        public void Member_ValidArgumentsWithRole_Success()
         {
             // Arrange & Act
             try
             {
                 Member member = new Member(Enums.ReferenceType.node, 1, "from");
+            }
+            // Assert
+            catch (ArgumentOutOfRangeException)
+            {
+                Assert.Fail();
+            }
+        }
+
+        [TestMethod()]
+        public void Member_ValidArgumentsWithRoleAsNull_Success()
+        {
+            // Arrange & Act
+            try
+            {
+                Member member = new Member(Enums.ReferenceType.node, 1, null);
+            }
+            // Assert
+            catch (ArgumentOutOfRangeException)
+            {
+                Assert.Fail();
+            }
+        }
+        [TestMethod()]
+        public void Member_RoleAsNull_SetsToEmptyString()
+        {
+            // Arrange & Act
+            Member member = new Member(Enums.ReferenceType.node, 1, null);
+
+            // Assert
+            Assert.Equals(string.Empty, member.Role);
+        }
+
+        [TestMethod()]
+        public void Member_ValidArgumentsWithoutRole_Success()
+        {
+            // Arrange & Act
+            try
+            {
+                Member member = new Member(Enums.ReferenceType.node, 1);
             }
             // Assert
             catch (ArgumentOutOfRangeException)
@@ -36,6 +75,7 @@ namespace OsmToolkit.Models.Tests
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
 
+
         [TestMethod()]
         public void Member_ReferenceIdBelowZero_ThrowsArgumentOutOfRangeException()
         {
@@ -44,26 +84,6 @@ namespace OsmToolkit.Models.Tests
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
-        }
-
-        [TestMethod()]
-        public void Member_RoleIsNull_ThrowsArgumentException()
-        {
-            // Arrange & Act
-            Action actual = () => new Member(Enums.ReferenceType.node, 1, null);
-
-            // Assert
-            Assert.ThrowsException<ArgumentException>(actual);
-        }
-
-        [TestMethod()]
-        public void Member_RoleIsEmptyString_ThrowsArgumentException()
-        {
-            // Arrange & Act
-            Action actual = () => new Member(Enums.ReferenceType.node, 1, "");
-
-            // Assert
-            Assert.ThrowsException<ArgumentException>(actual);
         }
     }
 }

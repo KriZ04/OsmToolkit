@@ -36,7 +36,7 @@ namespace OsmToolkit.Models
         /// <param name="minimumLongitude">Minimum distance east or west of prime meridian, within the range of -180 to 180.</param>
         /// <param name="maximumLongitude">Maximum distance east or west of prime meridian, within the range of -180 to 180.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <c>minimumLatitude</c> or <c>maximumLatitude</c> is out of the range -90 to 90, <c>minimumLongitude</c> or <c>maximumLongitude</c> is out of the range -180 to 180,
-        /// <c>minimumLatitude</c> is greater than <c>maximumLatitude</c> or <c>minimumLongitude</c> is greater than <c>maximumLongitude</c>.</exception>
+        /// <c>minimumLatitude</c> is equal to or greater than <c>maximumLatitude</c> or <c>minimumLongitude</c> is equal to or greater than <c>maximumLongitude</c>.</exception>
         public OsmFileCoordinateBounds(double minimumLatitude, double maximumLatitude, double minimumLongitude, double maximumLongitude) 
         {
             if (minimumLatitude < -90 || minimumLatitude > 90)

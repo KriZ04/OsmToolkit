@@ -36,7 +36,7 @@ namespace OsmToolkit.Models
         /// <param name="longitude">Distance east or west of prime meridian, must be within the range of -180 to 180.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
         /// or if <c>latitude</c> is out of the range -90 to 90 or <c>longitude</c> is out of the range -180 to 180.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> are <c>null</c>.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <c>user</c> is <c>null</c>.</exception>
         public Node(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, decimal latitude, decimal longitude) 
             : base (id, visible, version, changeSet, timestamp, user, tags)
         {
@@ -67,7 +67,7 @@ namespace OsmToolkit.Models
         /// <param name="longitude">Distance east or west of prime meridian, must be within the range of -180 to 180.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
         /// or if <c>latitude</c> is out of the range -90 to 90 or <c>longitude</c> is out of the range -180 to 180.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> are <c>null</c>.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <c>user</c> is <c>null</c>.</exception>
         public Node(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, decimal latitude, decimal longitude)
             : this(id, visible, version, changeSet, timestamp, user, null, latitude, longitude) { }
     }

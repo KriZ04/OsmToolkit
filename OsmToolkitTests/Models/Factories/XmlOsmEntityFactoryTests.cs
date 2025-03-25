@@ -41,10 +41,10 @@ namespace OsmToolkit.Models.Factories.Tests
         {
             DefaultOsmEntityFactory factory = new DefaultOsmEntityFactory();
             User user = GetTestUser();
-            var tags = new Dictionary<string, string> { { "road", "highway" } };
+            var tags = new Dictionary<string, string> { { "highway", "tertiary" } };
             List<long> nodeIdReferences = new List<long>();
-            nodeIdReferences.Add(1);
             nodeIdReferences.Add(2);
+            nodeIdReferences.Add(3);
 
             var actual = factory.CreateWay(1, true, 1, 1, DateTime.UtcNow, user, tags, nodeIdReferences);
 
@@ -57,8 +57,8 @@ namespace OsmToolkit.Models.Factories.Tests
             DefaultOsmEntityFactory factory = new DefaultOsmEntityFactory();
             User user = GetTestUser();
             List<long> nodeIdReferences = new List<long>();
-            nodeIdReferences.Add(1);
             nodeIdReferences.Add(2);
+            nodeIdReferences.Add(3);
 
             var actual = factory.CreateWay(1, true, 1, 1, DateTime.UtcNow, user, nodeIdReferences);
 
@@ -72,7 +72,7 @@ namespace OsmToolkit.Models.Factories.Tests
             User user = GetTestUser();
             var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
             List<Member> members = new List<Member>();
-            members.Add(new Member(Enums.ReferenceType.node, 1, "from"));
+            members.Add(new Member(Enums.ReferenceType.node, 2, "from"));
 
             var actual = factory.CreateRelation(1, true, 1, 1, DateTime.UtcNow, user, tags, members);
 
@@ -85,7 +85,7 @@ namespace OsmToolkit.Models.Factories.Tests
             DefaultOsmEntityFactory factory = new DefaultOsmEntityFactory();
             User user = GetTestUser();
             List<Member> members = new List<Member>();
-            members.Add(new Member(Enums.ReferenceType.node, 1, "from"));
+            members.Add(new Member(Enums.ReferenceType.node, 2, "from"));
 
             var actual = factory.CreateRelation(1, true, 1, 1, DateTime.UtcNow, user, members);
 
