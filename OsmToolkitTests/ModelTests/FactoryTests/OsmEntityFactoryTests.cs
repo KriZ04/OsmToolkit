@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.ModelTests.Factories
+namespace OsmToolkit.ModelTests.FactoryTests
 {
     [TestClass()]
     public class OsmEntityFactoryTests
