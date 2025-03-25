@@ -19,12 +19,25 @@ namespace OsmToolkit.Finders
         }
         public IEnumerable<OsmEntity> FindByTag(string key)
         {
-            throw new NotImplementedException();
+            return FindByTag(key, null);
         }
 
         public IEnumerable<OsmEntity> FindByTag(string key, string? value = null)
         {
-            throw new NotImplementedException();
+            List<OsmEntity> entities = new List<OsmEntity>();
+            entities.AddRange(data.Nodes);
+            entities.AddRange(data.Ways);
+            entities.AddRange(data.Relations);
+
+            List<OsmEntity> foundEntities = new List<OsmEntity>();
+
+            foreach (OsmEntity entity in entities)
+            {
+                if (entity.Tags.ContainsKey(key) && (value == null || entity.Tags[key] == value))
+                    foundEntities.Add(entity);
+            }
+
+            return foundEntities;
         }
 
         public IEnumerable<OsmEntity> FindNearByPathDistance(double lat, double lon, double distanceMeters)
