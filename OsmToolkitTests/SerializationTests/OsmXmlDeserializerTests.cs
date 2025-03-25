@@ -21,7 +21,7 @@ namespace OsmToolkitTests.SerializationTests
             </osm>
             """;
 
-            IOsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+            OsmXmlDeserializer deserializer = new();
 
             // Act
             var result = await deserializer.DeserializeAsync(osmXml);
