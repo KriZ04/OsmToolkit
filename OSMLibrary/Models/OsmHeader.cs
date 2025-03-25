@@ -50,10 +50,10 @@ namespace OsmToolkit.Models
             }
 
             Version = version;
-            Generator = generator ?? "Unknown";
-            Copyright = copyright ?? "Unknown";
-            AttributionUrl = attributionUrl ?? "Unknown";
-            LicenseUrl = licenseUrl ?? "Unknown";
+            Generator = generator ?? "unknown";
+            Copyright = copyright ?? "unknown";
+            AttributionUrl = attributionUrl ?? "unknown";
+            LicenseUrl = licenseUrl ?? "unknown";
         }
     }
 }
