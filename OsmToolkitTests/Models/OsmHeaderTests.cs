@@ -53,48 +53,48 @@ namespace OsmToolkit.Models.Tests
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
 
-        [TestMethod()]
-        public void OsmHeader_GeneratorIsNull_ThrowsArgumentNullException()
-        {
-            // Arrange & Act
-            Action actual = () => new OsmHeader(0.4, null, "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", 
-                "http://opendatacommons.org/licenses/odbl/1-0/");
+        //[TestMethod()]
+        //public void OsmHeader_GeneratorIsNull_ThrowsArgumentNullException()
+        //{
+        //    // Arrange & Act
+        //    Action actual = () => new OsmHeader(0.4, null, "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", 
+        //        "http://opendatacommons.org/licenses/odbl/1-0/");
 
-            // Assert
-            Assert.ThrowsException<ArgumentNullException>(actual);
-        }
+        //    // Assert
+        //    Assert.ThrowsException<ArgumentNullException>(actual);
+        //}
 
-        [TestMethod()]
-        public void OsmHeader_CopyrightIsNull_ThrowsArgumentNullException()
-        {
-            // Arrange & Act
-            Action actual = () => new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
-                   null, "http://www.openstreetmap.org/copyright", "http://opendatacommons.org/licenses/odbl/1-0/");
+        //[TestMethod()]
+        //public void OsmHeader_CopyrightIsNull_ThrowsArgumentNullException()
+        //{
+        //    // Arrange & Act
+        //    Action actual = () => new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
+        //           null, "http://www.openstreetmap.org/copyright", "http://opendatacommons.org/licenses/odbl/1-0/");
 
-            // Assert
-            Assert.ThrowsException<ArgumentNullException>(actual);
-        }
+        //    // Assert
+        //    Assert.ThrowsException<ArgumentNullException>(actual);
+        //}
 
-        [TestMethod()]
-        public void OsmHeader_AttributionIsNull_ThrowsArgumentNullException()
-        {
-            // Arrange & Act
-            Action actual = () => new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
-                   "OpenStreetMap and contributors", null, "http://opendatacommons.org/licenses/odbl/1-0/");
+        //[TestMethod()]
+        //public void OsmHeader_AttributionIsNull_ThrowsArgumentNullException()
+        //{
+        //    // Arrange & Act
+        //    Action actual = () => new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
+        //           "OpenStreetMap and contributors", null, "http://opendatacommons.org/licenses/odbl/1-0/");
 
-            // Assert
-            Assert.ThrowsException<ArgumentNullException>(actual);
-        }
+        //    // Assert
+        //    Assert.ThrowsException<ArgumentNullException>(actual);
+        //}
 
-        [TestMethod()]
-        public void OsmHeader_LicenseIsNull_ThrowsArgumentNullException()
-        {
-            // Arrange & Act
-            Action actual = () => new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
-                   "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", null);
+        //[TestMethod()]
+        //public void OsmHeader_LicenseIsNull_ThrowsArgumentNullException()
+        //{
+        //    // Arrange & Act
+        //    Action actual = () => new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
+        //           "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", null);
 
-            // Assert
-            Assert.ThrowsException<ArgumentNullException>(actual);
-        }
+        //    // Assert
+        //    Assert.ThrowsException<ArgumentNullException>(actual);
+        //}
     }
 }

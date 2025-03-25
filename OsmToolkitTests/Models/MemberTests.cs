@@ -40,6 +40,15 @@ namespace OsmToolkit.Models.Tests
                 Assert.Fail();
             }
         }
+        [TestMethod()]
+        public void Member_RoleAsNull_SetsToEmptyString()
+        {
+            // Arrange & Act
+            Member member = new Member(Enums.ReferenceType.node, 1, null);
+
+            // Assert
+            Assert.Equals(string.Empty, member.Role);
+        }
 
         [TestMethod()]
         public void Member_ValidArgumentsWithoutRole_Success()
@@ -65,6 +74,7 @@ namespace OsmToolkit.Models.Tests
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
+
 
         [TestMethod()]
         public void Member_ReferenceIdBelowZero_ThrowsArgumentOutOfRangeException()

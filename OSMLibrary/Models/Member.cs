@@ -42,7 +42,7 @@ namespace OsmToolkit.Models
 
             Type = type;
             ReferenceId = referenceId;
-            Role = "";
+            Role = string.Empty;
         }
 
         /// <summary>
@@ -54,12 +54,7 @@ namespace OsmToolkit.Models
         /// <exception cref="ArgumentOutOfRangeException">Throws if <c>referenceId</c> is equal to or below 0.</exception>
         public Member(ReferenceType type, long referenceId, string? role) : this(type, referenceId)
         {
-            if (role is null)
-            {
-                role = String.Empty;
-            }
-
-            Role = role;
+            Role = role ?? string.Empty;
         }
     }
 }

@@ -42,8 +42,7 @@ namespace OsmToolkit.Models
         /// <param name="attribution">URL to the copyright owners' copyright page.</param>
         /// <param name="license">URL to the copyright owners' license of use.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <c>version</c> is equal to or less than 0.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>generator</c>, <c>copyright</c>, <c>attribution</c> or <c>license</c> is <c>null</c>.</exception>
-        public OsmHeader(double version, string generator, string copyright, string attribution, string license) 
+        public OsmHeader(double version, string? generator, string? copyright, string? attribution, string? license) 
         {
             if (version <= 0)
             {
@@ -51,19 +50,19 @@ namespace OsmToolkit.Models
             }
             if (generator is null)
             {
-                throw new ArgumentNullException(nameof(generator), $"{nameof(generator)} cannot be null.");
+                generator = "unknown";
             }
             if (copyright is null)
             {
-                throw new ArgumentNullException(nameof(copyright), $"{nameof(copyright)} cannot be null.");
+                copyright = "unknown";
             }
             if (attribution is null)
             {
-                throw new ArgumentNullException(nameof(copyright), $"{nameof(copyright)} cannot be null.");
+                attribution = "unknown";
             }
             if (license is null)
             {
-                throw new ArgumentNullException(nameof(copyright), $"{nameof(copyright)} cannot be null.");
+                license = "unknown";
             }
 
             Version = version;
