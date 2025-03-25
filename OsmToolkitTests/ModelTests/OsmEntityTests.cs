@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Models.Tests
+namespace OsmToolkit.ModelTests
 {
     public class TestOsmEntity : OsmEntity
     {

@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OsmToolkit.Models;
 using OsmToolkit.Models.Factories;
 using System;
 using System.Collections.Generic;
@@ -6,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Models.Factories.Tests
+namespace OsmToolkit.ModelTests.FactoryTests
 {
     [TestClass()]
     public class OsmEntityFactoryTests
@@ -72,7 +73,7 @@ namespace OsmToolkit.Models.Factories.Tests
             User user = GetTestUser();
             var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
             List<Member> members = new List<Member>();
-            members.Add(new Member(Enums.ReferenceType.node, 2, "from"));
+            members.Add(new Member(Models.Enums.ReferenceType.node, 2, "from"));
 
             var actual = factory.CreateRelation(1, true, 1, 1, DateTime.UtcNow, user, tags, members);
 
@@ -85,7 +86,7 @@ namespace OsmToolkit.Models.Factories.Tests
             OsmEntityFactory factory = new OsmEntityFactory();
             User user = GetTestUser();
             List<Member> members = new List<Member>();
-            members.Add(new Member(Enums.ReferenceType.node, 2, "from"));
+            members.Add(new Member(Models.Enums.ReferenceType.node, 2, "from"));
 
             var actual = factory.CreateRelation(1, true, 1, 1, DateTime.UtcNow, user, members);
 
