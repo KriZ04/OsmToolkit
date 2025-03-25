@@ -7,14 +7,14 @@ using System.Threading.Tasks;
 namespace OsmToolkit.Models.Factories
 {
     /// <summary>
-    /// Factory class responsible for creating instances of <see cref="OsmEntity"/> such as <see cref="Node"/>, <see cref="Way"/> and <see cref="Relation"/>.
+    /// Factory class responsible for creating instances of <see cref="OsmEntity"/>, such as <see cref="Node"/>, <see cref="Way"/> and <see cref="Relation"/>.
     /// </summary>
-    public class DefaultOsmEntityFactory : IOsmEntityFactory
+    public class OsmEntityFactory : IOsmEntityFactory
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DefaultOsmEntityFactory"/> class.
+        /// Initializes a new instance of the <see cref="OsmEntityFactory"/> class.
         /// </summary>
-        public DefaultOsmEntityFactory() { }
+        public OsmEntityFactory() { }
 
         /// <summary>
         /// Initializes a new <see cref="Node"/> object without specified tags.
@@ -33,7 +33,7 @@ namespace OsmToolkit.Models.Factories
         /// or if <paramref name="latitude"/> is out of the range -90 to 90 or <paramref name="longitude"/> is out of the range -180 to 180.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
         public Node CreateNode(long id, bool visible, int version, long changeSet, DateTime timestamp, User user,
-            decimal latitude, decimal longitude)
+            double latitude, double longitude)
             => new Node(id, visible, version, changeSet, timestamp, user, latitude, longitude);
 
         /// <summary>
@@ -54,7 +54,7 @@ namespace OsmToolkit.Models.Factories
         /// or if <paramref name="latitude"/> is out of the range -90 to 90 or <paramref name="longitude"/> is out of the range -180 to 180.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
         public Node CreateNode(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, 
-            decimal latitude, decimal longitude)
+            double latitude, double longitude)
             => new Node(id, visible, version, changeSet, timestamp, user, tags, latitude, longitude);
 
         /// <summary>

@@ -30,7 +30,7 @@ namespace OsmToolkit.Models
         public string AttributionUrl { get; }
         /// <summary>
         /// Contains an URL to the copyright owners' license of use.
-        /// </summary>
+        /// </summary>5
         public string LicenseUrl { get; }
 
         /// <summary>

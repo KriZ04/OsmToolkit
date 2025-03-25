@@ -9,7 +9,7 @@ namespace OsmToolkit.Models
     /// <summary>
     /// Represents the latitude and longitude bounds for OSM-data.
     /// </summary>
-    public class OsmFileCoordinateBounds
+    public class OsmCoordinateBounds
     {
         /// <summary>
         /// Minimum distance north or south of equator, within the range of -90 to 90.
@@ -29,7 +29,7 @@ namespace OsmToolkit.Models
         public double MaximumLongitude { get; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OsmFileCoordinateBounds"/> class.
+        /// Initializes a new instance of the <see cref="OsmCoordinateBounds"/> class.
         /// </summary>
         /// <param name="minimumLatitude">Minimum distance north or south of equator, within the range of -90 to 90.</param>
         /// <param name="maximumLatitude">Maximum distance north or south of equator, within the range of -90 to 90.</param>
@@ -37,7 +37,7 @@ namespace OsmToolkit.Models
         /// <param name="maximumLongitude">Maximum distance east or west of prime meridian, within the range of -180 to 180.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="minimumLatitude"/> or <paramref name="minimumLatitude"/> is out of the range -90 to 90, <paramref name="minimumLongitude"/> or <paramref name="maximumLongitude"/> is out of the range -180 to 180,
         /// <paramref name="minimumLatitude"/> is equal to or greater than <paramref name="maximumLatitude"/> or <paramref name="minimumLongitude"/> is equal to or greater than <paramref name="maximumLongitude"/>.</exception>
-        public OsmFileCoordinateBounds(double minimumLatitude, double maximumLatitude, double minimumLongitude, double maximumLongitude) 
+        public OsmCoordinateBounds(double minimumLatitude, double maximumLatitude, double minimumLongitude, double maximumLongitude) 
         {
             if (minimumLatitude < -90 || minimumLatitude > 90)
             {

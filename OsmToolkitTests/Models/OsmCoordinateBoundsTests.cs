@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace OsmToolkit.Models.Tests
 {
     [TestClass()]
-    public class OsmFileCoordinateBoundsTests
+    public class OsmCoordinateBoundsTests
     {
         [TestMethod()]
         public void OsmFileCoordinateBounds_ValidArguments_Success()
@@ -17,7 +17,7 @@ namespace OsmToolkit.Models.Tests
             // Arrange & Act
             try
             {
-                OsmFileCoordinateBounds bounds = new OsmFileCoordinateBounds(0, 1, 0, 1);
+                OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 1, 0, 1);
             }
             // Assert
             catch (ArgumentOutOfRangeException)
@@ -30,7 +30,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MinimumLatitudeBelowNegative90_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(-91, 1, 0, 1);
+            Action actual = () => new OsmCoordinateBounds(-91, 1, 0, 1);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -40,7 +40,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MinimumLatitudeAbovePositive90_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(91, 1, 0, 1);
+            Action actual = () => new OsmCoordinateBounds(91, 1, 0, 1);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -50,7 +50,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MaximumLatitudeBelowNegative90_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(0, -91, 0, 1);
+            Action actual = () => new OsmCoordinateBounds(0, -91, 0, 1);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -60,7 +60,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MaximumLatitudeAbovePositive90_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(0, 91, 0, 1);
+            Action actual = () => new OsmCoordinateBounds(0, 91, 0, 1);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -70,7 +70,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MinimumLongitudeBelowNegative180_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(0, 1, -181, 1);
+            Action actual = () => new OsmCoordinateBounds(0, 1, -181, 1);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -80,7 +80,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MinimumLongitudeAbovePositive180_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(0, 1, 181, 1);
+            Action actual = () => new OsmCoordinateBounds(0, 1, 181, 1);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -90,7 +90,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MaximumLongitudeBelowNegative180_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(0, 1, 0, -181);
+            Action actual = () => new OsmCoordinateBounds(0, 1, 0, -181);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -100,7 +100,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MaximumLongitudeAbovePositive180_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(0, 1, 0, 181);
+            Action actual = () => new OsmCoordinateBounds(0, 1, 0, 181);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -110,7 +110,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MinimumLatitudeEqualsMaximumLatitude_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(0, 0, 0, 1);
+            Action actual = () => new OsmCoordinateBounds(0, 0, 0, 1);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -120,7 +120,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MinimumLatitudeAboveMaximumLatitude_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(1, 0, 0, 1);
+            Action actual = () => new OsmCoordinateBounds(1, 0, 0, 1);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -130,7 +130,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MinimumLongitudeEqualsMaximumLongitude_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(0, 1, 0, 0);
+            Action actual = () => new OsmCoordinateBounds(0, 1, 0, 0);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -140,7 +140,7 @@ namespace OsmToolkit.Models.Tests
         public void OsmFileCoordinateBounds_MinimumLongitudeAboveMaximumLongitude_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmFileCoordinateBounds(0, 1, 1, 0);
+            Action actual = () => new OsmCoordinateBounds(0, 1, 1, 0);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
