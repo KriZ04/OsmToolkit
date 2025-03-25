@@ -20,20 +20,20 @@ namespace OsmToolkit.Serialization.Xml
             return stringWriter.ToString();
         }
 
-        public async Task<bool> SerializeToFileAsync(OsmData data, string path, CancellationToken cancellationToken = default) 
+        public async Task SerializeToFileAsync(OsmData data, string path, CancellationToken cancellationToken = default) 
         {
             using var fileStream = new FileStream(path, FileMode.Open, FileAccess.Write);
             using var writer = new StreamWriter(fileStream);
-            return await SerializeWithWriterAsync(data, writer, cancellationToken);
+            await SerializeWithWriterAsync(data, writer, cancellationToken);
         }
 
-        public async Task<bool> SerializeToStreamAsync(OsmData data, Stream stream, CancellationToken cancellationToken = default)
+        public async Task SerializeToStreamAsync(OsmData data, Stream stream, CancellationToken cancellationToken = default)
         {
             using var writer = new StreamWriter(stream, leaveOpen: true);
-            return await SerializeWithWriterAsync(data, writer, cancellationToken);
+            await SerializeWithWriterAsync(data, writer, cancellationToken);
         }
 
-        private async Task<bool> SerializeWithWriterAsync(OsmData data, TextWriter writer, CancellationToken cancellationToken)
+        private async Task SerializeWithWriterAsync(OsmData data, TextWriter writer, CancellationToken cancellationToken)
         {
             data = SortOsmData(data);
             var settings = new XmlWriterSettings
@@ -69,19 +69,15 @@ namespace OsmToolkit.Serialization.Xml
             }
 
 
-
             await xmlWriter.WriteEndElementAsync(); //osmHeader
             await xmlWriter.WriteEndDocumentAsync();
 
             await writer.FlushAsync();
-
-            return true;
-
         }
-
 
         private OsmData SortOsmData(OsmData data)
         {
+            //To be made, for validating data sorting to match required.
             return data;
         }
         private static async Task WriteOsmHeader(OsmData data, XmlWriter xmlWriter)

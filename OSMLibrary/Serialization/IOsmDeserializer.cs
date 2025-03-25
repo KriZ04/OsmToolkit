@@ -8,9 +8,9 @@ namespace OsmToolkit.Serialization
 {
     public interface IOsmDeserializer
     {
-        OsmData Deserialize(string input);
-        OsmData DeserializeFromStream(Stream stream);
-        OsmData DeserializeFromFile(string path);
+        Task<OsmData> DeserializeAsync(string input, CancellationToken cancellationToken = default);
+        Task<OsmData> DeserializeFromStreamAsync(Stream stream, CancellationToken cancellationToken = default);
+        Task<OsmData> DeserializeFromFileAsync(string path, CancellationToken cancellationToken = default);
     }
     public interface IOsmXmlDeserializer : IOsmDeserializer;
 }

@@ -1,25 +1,104 @@
-﻿using System;
+﻿using OsmToolkit.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml;
 
 namespace OsmToolkit.Serialization.Xml
 {
     internal class OsmXmlDeserializer : IOsmXmlDeserializer
     {
-        public OsmData Deserialize(string input)
+        public async Task<OsmData> DeserializeAsync(string input, CancellationToken cancellationToken = default)
         {
-            throw new NotImplementedException();
-        }
-        public OsmData DeserializeFromStream(Stream stream)
-        {
-            throw new NotImplementedException();
+            using var stringReader = new StringReader(input);
+            return await DeserializeWithReaderAsync(stringReader, cancellationToken);
         }
 
-        public OsmData DeserializeFromFile(string path)
+        public async Task<OsmData> DeserializeFromFileAsync(string path, CancellationToken cancellationToken = default)
         {
-            throw new NotImplementedException();
+            await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 4096, useAsync: true);
+            using var reader = new StreamReader(stream);
+            return await DeserializeWithReaderAsync(reader, cancellationToken);
+        }
+
+        public async Task<OsmData> DeserializeFromStreamAsync(Stream stream, CancellationToken cancellationToken = default)
+        {
+            using var reader = new StreamReader(stream, leaveOpen: true);
+            return await DeserializeWithReaderAsync(reader, cancellationToken);
+        }
+
+        private async Task<OsmData> DeserializeWithReaderAsync(TextReader reader, CancellationToken cancellationToken = default)
+        {
+            var nodes = new List<Node>();
+            var ways = new List<Way>();
+            var relations = new List<Relation>();
+
+            OsmHeader? header = null;
+            OsmFileCoordinateBounds? bounds = null;
+
+            XmlReaderSettings xmlReaderSettings = new XmlReaderSettings 
+            {
+                Async = true
+            };
+
+            using var xmlReader = XmlReader.Create(reader, xmlReaderSettings);
+
+            while (await xmlReader.ReadAsync().ConfigureAwait(false))
+            {
+                if(xmlReader.NodeType == XmlNodeType.Element)
+                {
+                    switch(xmlReader.Name)
+                    {
+                        case "osm":
+                            cancellationToken.ThrowIfCancellationRequested();
+                            header = ParseOsmHeader(xmlReader);
+                            break;
+
+                        case "bounds":
+                            cancellationToken.ThrowIfCancellationRequested();
+                            bounds = ParseBounds(xmlReader);
+                            break;
+
+                        case "node":
+                            break;
+                    }
+                }
+            }
+
+            if(header is null)
+            {
+                throw new InvalidOperationException("<osm> header element not found.");
+            }
+            return new OsmData(header, bounds, nodes, ways, relations);
+        }
+        private static OsmHeader ParseOsmHeader(XmlReader xmlReader)
+        {
+            var version = decimal.TryParse(xmlReader.GetAttribute("version"), out var v) ? v : 0;
+
+            var generator = xmlReader.GetAttribute("generator") ?? "unknown";
+            var copyright = xmlReader.GetAttribute("copyright") ?? "";
+            var attribution = xmlReader.GetAttribute("attribution") ?? "";
+            var license = xmlReader.GetAttribute("license") ?? "";
+
+            return new OsmHeader(version, generator, copyright, attribution, license);
+        }
+        private static OsmFileCoordinateBounds ParseBounds(XmlReader xmlReader)
+        {
+            if (!double.TryParse(xmlReader.GetAttribute("minlat"), out var minLat))
+                throw new InvalidDataException("Missing or invalid 'minlat' attribute in <bounds>.");
+
+            if (!double.TryParse(xmlReader.GetAttribute("maxlat"), out var maxLat))
+                throw new InvalidDataException("Missing or invalid 'maxlat' attribute in <bounds>.");
+
+            if (!double.TryParse(xmlReader.GetAttribute("minlon"), out var minLon))
+                throw new InvalidDataException("Missing or invalid 'minlon' attribute in <bounds>.");
+
+            if (!double.TryParse(xmlReader.GetAttribute("maxlon"), out var maxLon))
+                throw new InvalidDataException("Missing or invalid 'maxlon' attribute in <bounds>.");
+
+            return new OsmFileCoordinateBounds(minLat, minLon, maxLat, maxLon);
         }
     }
 }
