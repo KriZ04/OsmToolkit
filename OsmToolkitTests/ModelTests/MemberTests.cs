@@ -47,7 +47,7 @@ namespace OsmToolkit.Models.Tests
             Member member = new Member(Enums.ReferenceType.node, 1, null);
 
             // Assert
-            Assert.Equals(string.Empty, member.Role);
+            Assert.AreEqual(string.Empty, member.Role);
         }
 
         [TestMethod()]

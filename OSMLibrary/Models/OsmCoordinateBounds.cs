@@ -9,7 +9,7 @@ namespace OsmToolkit.Models
     /// <summary>
     /// Represents the latitude and longitude bounds for OSM-data.
     /// </summary>
-    public class OsmFileCoordinateBounds
+    public class OsmCoordinateBounds
     {
         /// <summary>
         /// Minimum distance north or south of equator, within the range of -90 to 90.
@@ -29,39 +29,39 @@ namespace OsmToolkit.Models
         public double MaximumLongitude { get; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OsmFileCoordinateBounds"/> class.
+        /// Initializes a new instance of the <see cref="OsmCoordinateBounds"/> class.
         /// </summary>
         /// <param name="minimumLatitude">Minimum distance north or south of equator, within the range of -90 to 90.</param>
         /// <param name="maximumLatitude">Maximum distance north or south of equator, within the range of -90 to 90.</param>
         /// <param name="minimumLongitude">Minimum distance east or west of prime meridian, within the range of -180 to 180.</param>
         /// <param name="maximumLongitude">Maximum distance east or west of prime meridian, within the range of -180 to 180.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>minimumLatitude</c> or <c>maximumLatitude</c> is out of the range -90 to 90, <c>minimumLongitude</c> or <c>maximumLongitude</c> is out of the range -180 to 180,
-        /// <c>minimumLatitude</c> is equal to or greater than <c>maximumLatitude</c> or <c>minimumLongitude</c> is equal to or greater than <c>maximumLongitude</c>.</exception>
-        public OsmFileCoordinateBounds(double minimumLatitude, double maximumLatitude, double minimumLongitude, double maximumLongitude) 
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="minimumLatitude"/> or <paramref name="minimumLatitude"/> is out of the range -90 to 90, <paramref name="minimumLongitude"/> or <paramref name="maximumLongitude"/> is out of the range -180 to 180,
+        /// <paramref name="minimumLatitude"/> is equal to or greater than <paramref name="maximumLatitude"/> or <paramref name="minimumLongitude"/> is equal to or greater than <paramref name="maximumLongitude"/>.</exception>
+        public OsmCoordinateBounds(double minimumLatitude, double maximumLatitude, double minimumLongitude, double maximumLongitude) 
         {
             if (minimumLatitude < -90 || minimumLatitude > 90)
             {
-                throw new ArgumentOutOfRangeException(nameof(minimumLatitude), $"{minimumLatitude} cannot be out of the range -90 to 90, must be within.");
+                throw new ArgumentOutOfRangeException(nameof(minimumLatitude), $"MinimumLatitude must be within the range -90 to 90.");
             }
             if (maximumLatitude < -90 || maximumLatitude > 90)
             {
-                throw new ArgumentOutOfRangeException(nameof(maximumLatitude), $"{maximumLatitude} cannot be out of the range -90 to 90, must be within.");
+                throw new ArgumentOutOfRangeException(nameof(maximumLatitude), $"MaximumLatitude must be within the range -90 to 90.");
             }
             if (minimumLongitude < -180 || minimumLongitude > 180)
             {
-                throw new ArgumentOutOfRangeException(nameof(minimumLongitude), $"{minimumLongitude} cannot be out of the range -180 to 180, must be within.");
+                throw new ArgumentOutOfRangeException(nameof(minimumLongitude), $"MinimumLongitude must be within the range -180 to 180.");
             }
             if (maximumLongitude < -180 || maximumLongitude > 180)
             {
-                throw new ArgumentOutOfRangeException(nameof(maximumLongitude), $"{maximumLongitude} cannot be out of the range -180 to 180, must be within.");
+                throw new ArgumentOutOfRangeException(nameof(maximumLongitude), $"MaximumLongitude must be within the range -180 to 180.");
             }
             if (minimumLatitude >= maximumLatitude)
             {
-                throw new ArgumentOutOfRangeException(nameof(minimumLatitude), $"{minimumLatitude} cannot be greater than {nameof(maximumLatitude)}: {maximumLatitude}.");
+                throw new ArgumentOutOfRangeException(nameof(minimumLatitude), $"MinimumLatitude cannot be greater than MaximumLatitude: {maximumLatitude}.");
             }
             if (minimumLongitude >= maximumLongitude)
             {
-                throw new ArgumentOutOfRangeException(nameof(minimumLongitude), $"{minimumLongitude}  cannot be greater than {nameof(maximumLongitude)}: {maximumLongitude}.");
+                throw new ArgumentOutOfRangeException(nameof(minimumLongitude), $"MinimumLongitude cannot be greater than MaximumLongitude: {maximumLongitude}.");
             }
 
             MinimumLatitude = minimumLatitude;

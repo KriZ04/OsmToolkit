@@ -44,48 +44,6 @@ namespace OsmToolkit.Models
         /// Creator of <see cref="OsmEntity"/>.
         /// </summary>
         public User User { get; set; }
-        
-        /// <summary>
-        /// Initializes a new <see cref="OsmEntity"/> object with tags.
-        /// </summary>
-        /// <param name="id">Unique identifier for <see cref="OsmEntity"/>, must be of values above 0.</param>
-        /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
-        /// <c>true</c> if it is still part of the active map data, or <c>false</c> if otherwise.</param>
-        /// <param name="version">Current version number of <see cref="OsmEntity"/>, must be of values above 0.</param>
-        /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
-        /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
-        /// <param name="user">Creator of <see cref="OsmEntity"/>, cannot be <c>null</c>.</param>
-        /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> is <c>null</c>.</exception>
-        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags)
-        {
-            if (id < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(id), $"{id} cannot be zero or below, it must be greater.");
-            }
-            if (version < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(version), $"{version} cannot be zero or below, it must be greater.");
-            }
-            if (changeSet < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(changeSet), $"{changeSet} cannot be zero or below, it must be greater.");
-            }
-            if (user is null)
-            {
-                throw new ArgumentNullException(nameof(user), $"{user} cannot be null.");
-            }
-
-            _tags = tags ?? new Dictionary<string, string>();
-
-            Id = id;
-            Visible = visible;
-            Version = version;
-            ChangeSet = changeSet;
-            Timestamp = timestamp;
-            User = user;
-        }
 
         /// <summary>
         /// Initializes a new <see cref="OsmEntity"/> object with no tags.
@@ -97,17 +55,61 @@ namespace OsmToolkit.Models
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>, cannot be <c>null</c>.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
         protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user)
-            : this(id, visible, version, changeSet, timestamp, user, null) { }
+        {
+            if (id < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(id), $"Id must be greater than 0.");
+            }
+            if (version < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(version), $"Version must be greater than 0.");
+            }
+            if (changeSet < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(changeSet), $"ChangeSet must be greater than 0.");
+            }
+            if (user is null)
+            {
+                throw new ArgumentNullException(nameof(user), $"User cannot be null, must be defined.");
+            }
+
+            Id = id;
+            Visible = visible;
+            Version = version;
+            ChangeSet = changeSet;
+            Timestamp = timestamp;
+            User = user;
+            _tags = new Dictionary<string, string>();
+        }
+
+        /// <summary>
+        /// Initializes a new <see cref="OsmEntity"/> object with tags.
+        /// </summary>
+        /// <param name="id">Unique identifier for <see cref="OsmEntity"/>, must be of values above 0.</param>
+        /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active.
+        /// <c>true</c> if it is still part of the active map data, or <c>false</c> if otherwise.</param>
+        /// <param name="version">Current version number of <see cref="OsmEntity"/>, must be of values above 0.</param>
+        /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
+        /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
+        /// <param name="user">Creator of <see cref="OsmEntity"/>, cannot be <c>null</c>.</param>
+        /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
+        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags)
+            : this(id, visible, version, changeSet, timestamp, user)
+        {
+            _tags = tags ?? new Dictionary<string, string>();
+        }
 
         /// <summary>
         /// Adds or updates a single key-value pair containing metadata for <see cref="OsmEntity"/>.
         /// </summary>
         /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c>  or an empty string.</param>
         /// <param name="value">The value describing the corresponding metadata, if <c>null</c> it will be set as an empty string.</param>
-        /// <exception cref="ArgumentException">Throws if <c>key</c> is <c>null</c> or an empty string.</exception>
+        /// <exception cref="ArgumentException">Throws if <paramref name="key"/> is <c>null</c> or an empty string.</exception>
         public void AddTag(string key, string value)
         {
             if(string.IsNullOrWhiteSpace(key))
