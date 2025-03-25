@@ -6,27 +6,26 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Models.Tests
+namespace OsmToolkit.ModelTests
 {
     [TestClass()]
-    public class WayTests
+    public class RelationTests
     {
         private User GetTestUser() => new User(1, "username");
 
         [TestMethod()]
-        public void Way_ValidArgumentsWithTags_Success()
+        public void Relation_ValidArgumentsWithTags_Success()
         {
             // Arrange
             User user = GetTestUser();
-            var tags = new Dictionary<string, string> { { "highway", "tertiary" } };
-            List<long> nodeIdReferences = new List<long>();
-            nodeIdReferences.Add(1);
-            nodeIdReferences.Add(2);
+            var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
+            List<Member> members = new List<Member>();
+            members.Add(new Member(Models.Enums.ReferenceType.node, 2, "from"));
 
             // Act
             try
             {
-                Way way = new Way(1, true, 1, 1, DateTime.Now, user, tags, nodeIdReferences);
+                Relation relation = new Relation(1, true, 1, 1, DateTime.Now, user, tags, members);
             }
             // Assert
             catch (ArgumentOutOfRangeException)
@@ -40,18 +39,17 @@ namespace OsmToolkit.Models.Tests
         }
 
         [TestMethod()]
-        public void Way_ValidArgumentsWithoutTags_Success()
+        public void Relation_ValidArgumentsWithoutTags_Success()
         {
             // Arrange
             User user = GetTestUser();
-            List<long> nodeIdReferences = new List<long>();
-            nodeIdReferences.Add(2);
-            nodeIdReferences.Add(3);
+            List<Member> members = new List<Member>();
+            members.Add(new Member(Models.Enums.ReferenceType.node, 2, "from"));
 
             // Act
             try
             {
-                Way way = new Way(1, true, 1, 1, DateTime.Now, user, nodeIdReferences);
+                Relation relation = new Relation(1, true, 1, 1, DateTime.Now, user, members);
             }
             // Assert
             catch (ArgumentOutOfRangeException)
@@ -65,28 +63,27 @@ namespace OsmToolkit.Models.Tests
         }
 
         [TestMethod()]
-        public void Way_NodeListIsNull_ThrowsArgumentNullException()
+        public void Relation_MemberListIsNull_ThrowsArgumentNullException()
         {
             // Arrange
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new Way(1, true, 1, 1, DateTime.Now, user, null);
+            Action actual = () => new Relation(1, true, 1, 1, DateTime.Now, user, null);
 
             // Assert
             Assert.ThrowsException<ArgumentNullException>(actual);
         }
 
         [TestMethod()]
-        public void Way_LessThanTwoElementsInNodeList_ThrowsArgumentOutOfRangeException()
+        public void Relation_LessThanOneElementInMemberList_ThrowsArgumentOutOfRangeException()
         {
             // Arrange
             User user = GetTestUser();
-            List<long> nodeIdReferences = new List<long>();
-            nodeIdReferences.Add(1);
+            List<Member> members = new List<Member>();
 
             // Act
-            Action actual = () => new Way(1, true, 1, 1, DateTime.Now, user, nodeIdReferences);
+            Action actual = () => new Relation(1, true, 1, 1, DateTime.Now, user, members);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);

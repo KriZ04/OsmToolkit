@@ -19,7 +19,7 @@ namespace OsmToolkit.Tests
             // Arrange
             OsmHeader header = new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
                     "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", "http://opendatacommons.org/licenses/odbl/1-0/");
-            OsmFileCoordinateBounds bounds = new OsmFileCoordinateBounds(0, 1, 0, 1);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 1, 0, 1);
 
             // Act
             try
@@ -40,7 +40,7 @@ namespace OsmToolkit.Tests
             User user = new User(1, "username");
             OsmHeader header = new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
                     "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", "http://opendatacommons.org/licenses/odbl/1-0/");
-            OsmFileCoordinateBounds bounds = new OsmFileCoordinateBounds(0, 1, 0, 1);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 1, 0, 1);
             List<Node> nodes = new List<Node> { new Node(1, true, 1, 1, DateTime.Now, user, 0, 0), new Node(2, true, 1, 1, DateTime.Now, user, 0, 0) };
             List<Way> ways = new List<Way> { new Way(1, true, 1, 1, DateTime.Now, user, new List<long> { 1, 2 }) };
             List<Relation> relations = new List<Relation> { new Relation(1, true, 1, 1, DateTime.Now, user, new List<Member> { new Member(Models.Enums.ReferenceType.node, 1, "from") }) };
@@ -61,7 +61,7 @@ namespace OsmToolkit.Tests
         public void OsmData_HeaderIsNull_ThrowsArgumentNullException()
         {
             // Arrange
-            OsmFileCoordinateBounds bounds = new OsmFileCoordinateBounds(0, 1, 0, 1);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 1, 0, 1);
 
             // Act
             Action actual = () => new OsmData(null, bounds);

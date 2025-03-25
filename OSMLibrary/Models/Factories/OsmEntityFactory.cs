@@ -7,14 +7,14 @@ using System.Threading.Tasks;
 namespace OsmToolkit.Models.Factories
 {
     /// <summary>
-    /// Factory class responsible for creating instances of <see cref="OsmEntity"/> such as <see cref="Node"/>, <see cref="Way"/> and <see cref="Relation"/>.
+    /// Factory class responsible for creating instances of <see cref="OsmEntity"/>, such as <see cref="Node"/>, <see cref="Way"/> and <see cref="Relation"/>.
     /// </summary>
-    public class DefaultOsmEntityFactory : IOsmEntityFactory
+    public class OsmEntityFactory : IOsmEntityFactory
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DefaultOsmEntityFactory"/> class.
+        /// Initializes a new instance of the <see cref="OsmEntityFactory"/> class.
         /// </summary>
-        public DefaultOsmEntityFactory() { }
+        public OsmEntityFactory() { }
 
         /// <summary>
         /// Initializes a new <see cref="Node"/> object without specified tags.
@@ -29,11 +29,11 @@ namespace OsmToolkit.Models.Factories
         /// <param name="latitude">Distance north or south of equator, must be within the range of -90 to 90.</param>
         /// <param name="longitude">Distance east or west of prime meridian, must be within the range of -180 to 180.</param>
         /// <returns>A new instance of <see cref="Node"/> without specified tags.</returns>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
-        /// or if <c>latitude</c> is out of the range -90 to 90 or <c>longitude</c> is out of the range -180 to 180.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
+        /// or if <paramref name="latitude"/> is out of the range -90 to 90 or <paramref name="longitude"/> is out of the range -180 to 180.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
         public Node CreateNode(long id, bool visible, int version, long changeSet, DateTime timestamp, User user,
-            decimal latitude, decimal longitude)
+            double latitude, double longitude)
             => new Node(id, visible, version, changeSet, timestamp, user, latitude, longitude);
 
         /// <summary>
@@ -50,11 +50,11 @@ namespace OsmToolkit.Models.Factories
         /// <param name="latitude">Distance north or south of equator, must be within the range of -90 to 90.</param>
         /// <param name="longitude">Distance east or west of prime meridian, must be within the range of -180 to 180.</param>
         /// <returns>A new instance of <see cref="Node"/> with specified tags.</returns>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
-        /// or if <c>latitude</c> is out of the range -90 to 90 or <c>longitude</c> is out of the range -180 to 180.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
+        /// or if <paramref name="latitude"/> is out of the range -90 to 90 or <paramref name="longitude"/> is out of the range -180 to 180.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
         public Node CreateNode(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, 
-            decimal latitude, decimal longitude)
+            double latitude, double longitude)
             => new Node(id, visible, version, changeSet, timestamp, user, tags, latitude, longitude);
 
         /// <summary>
@@ -69,9 +69,9 @@ namespace OsmToolkit.Models.Factories
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
         /// <param name="nodeIdReferences">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
         /// <returns>A new instance of <see cref="Way"/> without specified tags.</returns>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
-        /// or if nodes contains less than two elements.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>nodes</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
+        /// or if <paramref name="nodeIdReferences"/> contains less than two elements.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="nodeIdReferences"/> is <c>null</c>.</exception>
         public Way CreateWay(long id, bool visible, int version, long changeSet, DateTime timestamp, User user,
             List<long> nodeIdReferences)
             => new Way(id, visible, version, changeSet, timestamp, user, nodeIdReferences);
@@ -89,9 +89,9 @@ namespace OsmToolkit.Models.Factories
         /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
         /// <param name="nodeIdReferences">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
         /// <returns>A new instance of <see cref="Way"/> with specified tags.</returns>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
-        /// or if nodes contains less than two elements.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>nodes</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
+        /// or if <paramref name="nodeIdReferences"/> contains less than two elements.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="nodeIdReferences"/> is <c>null</c>.</exception>
         public Way CreateWay(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags,
             List<long> nodeIdReferences)
             => new Way(id, visible, version, changeSet, timestamp, user, tags, nodeIdReferences);
@@ -108,9 +108,9 @@ namespace OsmToolkit.Models.Factories
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
         /// <param name="members">Collection of the <see cref="Relation"/>'s members.</param>
         /// <returns>A new instance of <see cref="Relation"/> without specified tags.</returns>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
-        /// or if members contain less than one element.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>members</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
+        /// or if <paramref name="members"/> contain less than one element.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="members"/> is <c>null</c>.</exception>
         public Relation CreateRelation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user,
             List<Member> members)
             => new Relation(id, visible, version, changeSet, timestamp, user, members);
@@ -128,9 +128,9 @@ namespace OsmToolkit.Models.Factories
         /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
         /// <param name="members">Collection of the <see cref="Relation"/>'s members.</param>
         /// <returns>A new instance of <see cref="Relation"/> with specified tags.</returns>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
-        /// or if members contain less than one element.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> or <c>members</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
+        /// or if <paramref name="members"/> contain less than one element.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="members"/> is <c>null</c>.</exception>
         public Relation CreateRelation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags,
             List<Member> members)
             => new Relation(id, visible, version, changeSet, timestamp, user, tags, members);

@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace OsmToolkit.Models.Factories
 {
     /// <summary>
-    /// Defines factory methods for creating instances of <see cref="OsmEntity"/> such as <see cref="Node"/>, <see cref="Way"/> and <see cref="Relation"/>.
+    /// Defines factory methods for creating instances of <see cref="OsmEntity"/>, such as <see cref="Node"/>, <see cref="Way"/> and <see cref="Relation"/>.
     /// </summary>
     public interface IOsmEntityFactory
     {
@@ -25,7 +25,7 @@ namespace OsmToolkit.Models.Factories
         /// <param name="longitude">Distance east or west of prime meridian, must be within the range of -180 to 180.</param>
         /// <returns>A new instance of <see cref="Node"/> without specified tags.</returns>
         Node CreateNode(long id, bool visible, int version, long changeSet, DateTime timestamp, User user,
-            decimal latitude, decimal longitude);
+            double latitude, double longitude);
 
         /// <summary>
         /// Initializes a new <see cref="Node"/> object with specified tags.
@@ -42,7 +42,7 @@ namespace OsmToolkit.Models.Factories
         /// <param name="longitude">Distance east or west of prime meridian, must be within the range of -180 to 180.</param>
         /// <returns>A new instance of <see cref="Node"/> with specified tags.</returns>
         Node CreateNode(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, 
-            decimal latitude, decimal longitude);
+            double latitude, double longitude);
 
         /// <summary>
         /// Initializes a new <see cref="Way"/> object without specified tags.

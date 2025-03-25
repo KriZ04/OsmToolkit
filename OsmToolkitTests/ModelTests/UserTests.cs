@@ -5,9 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static Microsoft.ApplicationInsights.MetricDimensionNames.TelemetryContext;
 
-namespace OsmToolkit.Models.Tests
+namespace OsmToolkit.ModelTests
 {
     [TestClass()]
     public class UserTests

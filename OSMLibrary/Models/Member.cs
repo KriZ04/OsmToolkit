@@ -32,7 +32,7 @@ namespace OsmToolkit.Models
         /// </summary>
         /// <param name="type">The specified <see cref="OsmEntity"/> type.</param>
         /// <param name="referenceId">The reference to the id of <see cref="OsmEntity"/>, must be of values above 0.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>referenceId</c> is equal to or below 0.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="referenceId"/> is less than or equal to 0.</exception>
         public Member(ReferenceType type, long referenceId)
         {
             if (referenceId < 1)
@@ -51,7 +51,7 @@ namespace OsmToolkit.Models
         /// <param name="type">The specified <see cref="OsmEntity"/> type.</param>
         /// <param name="referenceId">The reference to the id of <see cref="OsmEntity"/>, must be of values above 0.</param>
         /// <param name="role">The specified <see cref="Member"/> role, can be null.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>referenceId</c> is equal to or below 0.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="referenceId"/> is less than or equal to 0.</exception>
         public Member(ReferenceType type, long referenceId, string? role) : this(type, referenceId)
         {
             Role = role ?? string.Empty;

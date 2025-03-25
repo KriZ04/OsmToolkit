@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Models.Tests
+namespace OsmToolkit.ModelTests
 {
     [TestClass()]
     public class MemberTests
@@ -17,7 +17,7 @@ namespace OsmToolkit.Models.Tests
             // Arrange & Act
             try
             {
-                Member member = new Member(Enums.ReferenceType.node, 1, "from");
+                Member member = new Member(Models.Enums.ReferenceType.node, 1, "from");
             }
             // Assert
             catch (ArgumentOutOfRangeException)
@@ -32,7 +32,7 @@ namespace OsmToolkit.Models.Tests
             // Arrange & Act
             try
             {
-                Member member = new Member(Enums.ReferenceType.node, 1, null);
+                Member member = new Member(Models.Enums.ReferenceType.node, 1, null);
             }
             // Assert
             catch (ArgumentOutOfRangeException)
@@ -44,10 +44,10 @@ namespace OsmToolkit.Models.Tests
         public void Member_RoleAsNull_SetsToEmptyString()
         {
             // Arrange & Act
-            Member member = new Member(Enums.ReferenceType.node, 1, null);
+            Member member = new Member(Models.Enums.ReferenceType.node, 1, null);
 
             // Assert
-            Assert.Equals(string.Empty, member.Role);
+            Assert.AreEqual(string.Empty, member.Role);
         }
 
         [TestMethod()]
@@ -56,7 +56,7 @@ namespace OsmToolkit.Models.Tests
             // Arrange & Act
             try
             {
-                Member member = new Member(Enums.ReferenceType.node, 1);
+                Member member = new Member(Models.Enums.ReferenceType.node, 1);
             }
             // Assert
             catch (ArgumentOutOfRangeException)
@@ -69,7 +69,7 @@ namespace OsmToolkit.Models.Tests
         public void Member_ReferenceIdEqualToZero_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new Member(Enums.ReferenceType.node, 0, "from");
+            Action actual = () => new Member(Models.Enums.ReferenceType.node, 0, "from");
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -80,7 +80,7 @@ namespace OsmToolkit.Models.Tests
         public void Member_ReferenceIdBelowZero_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new Member(Enums.ReferenceType.node, -1, "from");
+            Action actual = () => new Member(Models.Enums.ReferenceType.node, -1, "from");
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
