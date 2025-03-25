@@ -34,19 +34,19 @@ namespace OsmToolkit.Models
         /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
         /// <param name="latitude">Distance north or south of equator, must be within the range of -90 to 90.</param>
         /// <param name="longitude">Distance east or west of prime meridian, must be within the range of -180 to 180.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
-        /// or if <c>latitude</c> is out of the range -90 to 90 or <c>longitude</c> is out of the range -180 to 180.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
+        /// or if <paramref name="latitude"/> is out of the range -90 to 90 or <paramref name="longitude"/> is out of the range -180 to 180.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
         public Node(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, decimal latitude, decimal longitude) 
             : base (id, visible, version, changeSet, timestamp, user, tags)
         {
             if (latitude < -90 || latitude > 90)
             {
-                throw new ArgumentOutOfRangeException(nameof(latitude), $"{latitude} cannot be out of the range -90 to 90, must be within.");
+                throw new ArgumentOutOfRangeException(nameof(latitude), $"Latitude must be within the range -90 to 90.");
             }
             if (longitude < -180 || longitude > 180)
             {
-                throw new ArgumentOutOfRangeException(nameof(longitude), $"{longitude} cannot be out of the range -180 to 180, must be within.");
+                throw new ArgumentOutOfRangeException(nameof(longitude), $"Longitude must be within the range -180 to 180.");
             }
 
             Latitude = latitude;
@@ -65,9 +65,9 @@ namespace OsmToolkit.Models
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
         /// <param name="latitude">Distance north or south of equator, must be within the range of -90 to 90.</param>
         /// <param name="longitude">Distance east or west of prime meridian, must be within the range of -180 to 180.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>id</c>, <c>version</c> or <c>changeSet</c> is equal to or below zero,
-        /// or if <c>latitude</c> is out of the range -90 to 90 or <c>longitude</c> is out of the range -180 to 180.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <c>user</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
+        /// or if <paramref name="latitude"/> is out of the range -90 to 90 or <paramref name="longitude"/> is out of the range -180 to 180.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
         public Node(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, decimal latitude, decimal longitude)
             : this(id, visible, version, changeSet, timestamp, user, null, latitude, longitude) { }
     }

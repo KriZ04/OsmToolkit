@@ -13,7 +13,7 @@ namespace OsmToolkit.Models
     public class OsmHeader
     {
         /// <summary>
-        /// Current version number of the OSM-data.
+        /// Current version number of the OSM schema.
         /// </summary>
         public double Version { get; }
         /// <summary>
@@ -27,49 +27,33 @@ namespace OsmToolkit.Models
         /// <summary>
         /// Contains an URL to the copyright owners' copyright page.
         /// </summary>
-        public string Attribution { get; }
+        public string AttributionUrl { get; }
         /// <summary>
         /// Contains an URL to the copyright owners' license of use.
         /// </summary>
-        public string License { get; }
+        public string LicenseUrl { get; }
 
         /// <summary>
         /// Initiliazes a new <see cref="OsmHeader"/> object.
         /// </summary>
         /// <param name="version">Current version number of the OSM-data.</param>
-        /// <param name="generator">Generator used to create the OSM-data.</param>
-        /// <param name="copyright">Copyright owners of the OSM-data.</param>
-        /// <param name="attribution">URL to the copyright owners' copyright page.</param>
-        /// <param name="license">URL to the copyright owners' license of use.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <c>version</c> is equal to or less than 0.</exception>
-        public OsmHeader(double version, string? generator, string? copyright, string? attribution, string? license) 
+        /// <param name="generator">Generator used to create the OSM-data. If <c>null</c>, it will be set to <c>"unknown"</c>.</param>
+        /// <param name="copyright">Copyright owners of the OSM-data. If <c>null</c>, it will be set to <c>"unknown"</c>.</param>
+        /// <param name="attributionUrl">URL to the copyright owners' copyright page. If <c>null</c>, it will be set to <c>"unknown"</c>.</param>
+        /// <param name="licenseUrl">URL to the copyright owners' license of use. If <c>null</c>, it will be set to <c>"unknown"</c>.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="version"/> is less than or equal to 0.</exception>
+        public OsmHeader(double version, string? generator, string? copyright, string? attributionUrl, string? licenseUrl) 
         {
             if (version <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(version), $"{version} cannot be equal to or less than 0.");
-            }
-            if (generator is null)
-            {
-                generator = "unknown";
-            }
-            if (copyright is null)
-            {
-                copyright = "unknown";
-            }
-            if (attribution is null)
-            {
-                attribution = "unknown";
-            }
-            if (license is null)
-            {
-                license = "unknown";
+                throw new ArgumentOutOfRangeException(nameof(version), $"Version must be greater than 0.");
             }
 
             Version = version;
-            Generator = generator;
-            Copyright = copyright;
-            Attribution = attribution;
-            License = license;
+            Generator = generator ?? "Unknown";
+            Copyright = copyright ?? "Unknown";
+            AttributionUrl = attributionUrl ?? "Unknown";
+            LicenseUrl = licenseUrl ?? "Unknown";
         }
     }
 }

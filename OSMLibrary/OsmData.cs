@@ -38,13 +38,13 @@ namespace OsmToolkit
         /// </summary>
         /// <param name="header">The <see cref="OsmHeader"/> describing the header details for the OSM-data.</param>
         /// <param name="bounds">The <see cref="OsmFileCoordinateBounds"/> set for the OSM-data.</param>
-        /// <exception cref="ArgumentNullException">Throws if <c>header</c> or <c>bounds</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="header"/> or <paramref name="bounds"/> is <c>null</c>.</exception>
         public OsmData(OsmHeader header, OsmFileCoordinateBounds bounds) 
         {
             if (header is null)
-                throw new ArgumentNullException(nameof(header), $"{nameof(header)} cannot be null, must be defined for OSM-data.");
+                throw new ArgumentNullException(nameof(header), $"Header cannot be null, must be defined for OSM-data.");
             if (bounds is null)
-                throw new ArgumentNullException(nameof(bounds), $"{nameof(bounds)} cannot be null, must be defined for OSM-data.");
+                throw new ArgumentNullException(nameof(bounds), $"Bounds cannot be null, must be defined for OSM-data.");
 
             Header = header;
             Bounds = bounds;
@@ -58,7 +58,7 @@ namespace OsmToolkit
         /// <param name="nodes">List of <see cref="Node"/> instances, can be <c>null</c>.</param>
         /// <param name="ways">List of <see cref="Way"/> instances, can be <c>null</c>.</param>
         /// <param name="relations">List of <see cref="Relation"/> instances, can be <c>null</c>.</param>
-        /// <exception cref="ArgumentNullException">Throws if <c>header</c> or <c>bounds</c> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="header"/> or <paramref name="bounds"/> is <c>null</c>.</exception>
         public OsmData(OsmHeader header, OsmFileCoordinateBounds bounds, IEnumerable<Node>? nodes, IEnumerable<Way>? ways, IEnumerable<Relation>? relations)
             : this(header, bounds)
         {  
