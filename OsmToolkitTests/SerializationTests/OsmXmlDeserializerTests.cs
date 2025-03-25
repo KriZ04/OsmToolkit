@@ -35,6 +35,8 @@ namespace OsmToolkitTests.SerializationTests
             Assert.AreEqual("© OSM", result.Header.Copyright);
             Assert.AreEqual("OSM Attribution", result.Header.AttributionUrl);
             Assert.AreEqual("ODbL", result.Header.LicenseUrl);
+
+            Assert.AreEqual(10.0, result.Bounds.MinimumLatitude);
         }
     }
 }

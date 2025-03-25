@@ -4,15 +4,19 @@ using System.Collections.Generic;
 using System.Formats.Asn1;
 using System.Globalization;
 using System.Linq;
+using System.Reflection.PortableExecutable;
 using System.Runtime.CompilerServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Xml;
+using System.Xml.Linq;
 
 [assembly: InternalsVisibleTo("OsmToolkitTests")]
 
 namespace OsmToolkit.Serialization.Xml
 {
+
     internal class OsmXmlDeserializer : IOsmXmlDeserializer
     {
         public async Task<OsmData> DeserializeAsync(string input, CancellationToken cancellationToken = default)
@@ -95,6 +99,8 @@ namespace OsmToolkit.Serialization.Xml
             {
                 throw new InvalidOperationException("<bounds> element not found.");
             }
+
+
             return new OsmData(header, bounds, nodes, ways, relations);
         }
 
@@ -119,25 +125,21 @@ namespace OsmToolkit.Serialization.Xml
                 throw new InvalidDataException("Missing or invalid 'lon' attribute in <node>.");
 
 
+
             var node = new Node(id, visible, version, changeset, timestamp, user, lat, lon);
             return node;
         }
         private static (long id, bool visible, int version, long changeset, DateTime timestamp, User user) ParseCommonEntityValues(XmlReader xmlReader)
         {
-            if (!long.TryParse(xmlReader.GetAttribute("id"), CultureInfo.InvariantCulture, out var id))
-                throw new InvalidDataException($"Missing or invalid '{nameof(id)}' attribute in <{xmlReader.Name}>.");
-            if (!bool.TryParse(xmlReader.GetAttribute("visible"), out var visible))
-                throw new InvalidDataException($"Missing or invalid '{nameof(visible)}' attribute in <{xmlReader.Name}>.");
+            var id = ParseRequiredAttribute<long>(xmlReader, "id");
+            var visible = ParseRequiredAttribute<bool>(xmlReader, "visible");
+            var version = ParseRequiredAttribute<int>(xmlReader, "version");
+            var changeset = ParseRequiredAttribute<long>(xmlReader, "changeset");
+            var timestamp = ParseRequiredAttribute<DateTime>(xmlReader, "timestamp");
 
-            if (!int.TryParse(xmlReader.GetAttribute("version"), CultureInfo.InvariantCulture, out var version))
-                throw new InvalidDataException($"Missing or invalid '{nameof(version)}' attribute in <{xmlReader.Name}>.");
-            if (!long.TryParse(xmlReader.GetAttribute("changeset"), CultureInfo.InvariantCulture, out var changeset))
-                throw new InvalidDataException($"Missing or invalid '{nameof(changeset)}' attribute in <{xmlReader.Name}>.");
-            if (!DateTime.TryParse(xmlReader.GetAttribute("timestamp"), CultureInfo.InvariantCulture, out var timestamp))
-                throw new InvalidDataException($"Missing or invalid '{nameof(timestamp)}' attribute in <{xmlReader.Name}>.");
             var userName = xmlReader.GetAttribute("user")?? throw new InvalidDataException($"Missing 'user' attribute in <{xmlReader.Name}>");
-            if (!long.TryParse(xmlReader.GetAttribute("uid"), CultureInfo.InvariantCulture, out var uid))
-                throw new InvalidDataException($"Missing or invalid '{nameof(uid)}' attribute in <{xmlReader.Name}>.");
+
+            long uid = ParseRequiredAttribute<long>(xmlReader, "uid");
             User user = new User(uid, userName);
 
             return (id, visible, version, changeset, timestamp, user);
@@ -145,7 +147,7 @@ namespace OsmToolkit.Serialization.Xml
         }
         private static KeyValuePair<string, string> ParseTag(XmlReader xmlReader)
         {
-
+            throw new NotImplementedException();
         }
 
         private static OsmHeader ParseOsmHeader(XmlReader xmlReader)
@@ -161,19 +163,53 @@ namespace OsmToolkit.Serialization.Xml
         }
         private static OsmCoordinateBounds ParseBounds(XmlReader xmlReader)
         {
-            if (!double.TryParse(xmlReader.GetAttribute("minlat"), CultureInfo.InvariantCulture, out var minLat))
-                throw new InvalidDataException("Missing or invalid 'minlat' attribute in <bounds>.");
-
-            if (!double.TryParse(xmlReader.GetAttribute("maxlat"), CultureInfo.InvariantCulture, out var maxLat))
-                throw new InvalidDataException("Missing or invalid 'maxlat' attribute in <bounds>.");
-
-            if (!double.TryParse(xmlReader.GetAttribute("minlon"), CultureInfo.InvariantCulture, out var minLon))
-                throw new InvalidDataException("Missing or invalid 'minlon' attribute in <bounds>.");
-
-            if (!double.TryParse(xmlReader.GetAttribute("maxlon"), CultureInfo.InvariantCulture, out var maxLon))
-                throw new InvalidDataException("Missing or invalid 'maxlon' attribute in <bounds>.");
+            var minLat = ParseRequiredAttribute<double>(xmlReader, "minlat");
+            var maxLat = ParseRequiredAttribute<double>(xmlReader, "maxlat");
+            var minLon = ParseRequiredAttribute<double>(xmlReader, "minlon");
+            var maxLon = ParseRequiredAttribute<double>(xmlReader, "maxlon");
 
             return new OsmCoordinateBounds(minLat, minLon, maxLat, maxLon);
+        }
+        private static T ParseRequiredAttribute<T>(XmlReader xmlReader, string attributeName)
+        {
+
+            var raw = xmlReader.GetAttribute(attributeName);
+            var nodeName = xmlReader.Name;
+
+            if (string.IsNullOrWhiteSpace(raw))
+                throw new InvalidDataException($"Missing or invalid '{attributeName}' attribute in <{nodeName}>.");
+
+            return ParseValue<T>(raw, attributeName, nodeName);
+
+        }
+        private static T ParseValue<T>(string raw, string attributeName, string nodeName)
+        {
+            try
+            {
+                if (typeof(T) == typeof(int))
+                    return (T)(object)int.Parse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture);
+
+                if (typeof(T) == typeof(long))
+                    return (T)(object)long.Parse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture);
+
+                if (typeof(T) == typeof(bool))
+                    return (T)(object)bool.Parse(raw);
+
+                if (typeof(T) == typeof(decimal))
+                    return (T)(object)decimal.Parse(raw, NumberStyles.Float, CultureInfo.InvariantCulture);
+
+                if (typeof(T) == typeof(double))
+                    return (T)(object)double.Parse(raw, NumberStyles.Float, CultureInfo.InvariantCulture);
+
+                if (typeof(T) == typeof(DateTime))
+                    return (T)(object)DateTime.Parse(raw, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
+
+                throw new NotSupportedException($"Type '{typeof(T).Name}' is not supported.");
+            }
+            catch (FormatException)
+            {
+                throw new InvalidDataException($"Invalid format for '{attributeName}' in <{nodeName}>.");
+            }
         }
     }
 }

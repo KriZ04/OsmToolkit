@@ -69,7 +69,7 @@ namespace OsmToolkit.Serialization.Xml
             }
 
 
-            await xmlWriter.WriteEndElementAsync(); //osmHeader
+            await xmlWriter.WriteEndElementAsync(); // osmHeader
             await xmlWriter.WriteEndDocumentAsync();
 
             await writer.FlushAsync();
