@@ -88,5 +88,11 @@ namespace OsmToolkit.ModelTests
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
+
+        [TestMethod()]
+        public void Relation_AddMemberAfterCreating_ShouldAddMemberToList()
+        {
+
+        }
     }
 }
