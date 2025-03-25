@@ -1,4 +1,5 @@
-﻿using OsmToolkit.Serialization;
+﻿using OsmToolkit.Models.Enums;
+using OsmToolkit.Serialization;
 using OsmToolkit.Serialization.Xml;
 using System;
 using System.Collections.Generic;
@@ -43,7 +44,7 @@ namespace OsmToolkitTests.SerializationTests
         public async Task ParseWay_ValidXml_ParsesCorrectly()
         {
             // Arrange
-            var Xml = """
+            var xml = """
             <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
               <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
               <way id="1234" visible="true" version="2" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321">
@@ -58,7 +59,7 @@ namespace OsmToolkitTests.SerializationTests
             OsmXmlDeserializer deserializer = new();
 
             // Act 
-            var result = await deserializer.DeserializeAsync(Xml);
+            var result = await deserializer.DeserializeAsync(xml);
 
             var way = result.Ways[0];
 
@@ -68,6 +69,74 @@ namespace OsmToolkitTests.SerializationTests
             Assert.AreEqual(1002, way.NodeIdReferences[1]);
             Assert.AreEqual("highway", way.Tags.First().Key);
             Assert.AreEqual("residential", way.Tags.First().Value);
+        }
+        [TestMethod]
+        public async Task ParseRelation_ValidXml_ParsesCorrectly()
+        {
+            // Arrange
+            var xml = """
+                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                  <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
+                  <relation id="12345" visible="true" version="1" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321">
+                    <member type="relation" ref="678" role="house"/>
+                    <member type="node" ref="876" role="edge"/>
+                    <tag k="some_key" v="a_value"/>
+                    <tag k="some_other_key" v="other_value"/>
+                  </relation>
+                """;
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act
+            var result = await deserializer.DeserializeAsync(xml);
+
+            var relation = result.Relations.First();
+            var members = relation.Members;
+            var tags = relation.Tags;
+            
+            // Assert
+            Assert.AreEqual(12345, relation.Id);
+            Assert.AreEqual(54321, relation.User.Id);
+
+            Assert.AreEqual(ReferenceType.relation, members.First().Type);
+            Assert.AreEqual(678, members.First().ReferenceId);
+            Assert.AreEqual("house", members.First().Role);
+            Assert.AreEqual(ReferenceType.node, members[1].Type);
+            Assert.AreEqual(876, members[1].ReferenceId);
+            Assert.AreEqual("edge", members[1].Role);
+
+            Assert.AreEqual("some_key", tags.First().Key);
+            Assert.AreEqual("a_value", tags.First().Value);
+
+            Assert.AreEqual("some_other_key", tags.Last().Key);
+            Assert.AreEqual("other_value", tags.Last().Value);
+        }
+        [TestMethod]
+        public async Task ParseNode_ValidXml_ParsesCorrectly()
+        {
+            // Arrange
+            var xml = """
+                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                  <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
+                  <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
+                    <tag k="some_key" v="a_value"/>
+                  </node>
+                """;
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act
+            var result = await deserializer.DeserializeAsync(xml);
+
+            var node = result.Nodes.First();
+            var tags = node.Tags;
+
+            // Assert
+            Assert.AreEqual(12345, node.Id);
+            Assert.AreEqual(54321, node.User.Id);
+            Assert.AreEqual(10.1234567, node.Latitude);
+            Assert.AreEqual(20.7654321, node.Longitude);
+
+            Assert.AreEqual("some_key", tags.First().Key);
+            Assert.AreEqual("a_value", tags.First().Value);
         }
     }
 }
