@@ -12,10 +12,11 @@ namespace OsmToolkit.Models
     /// </summary>
     public class Relation : OsmEntity
     {
+        private readonly List<Member> _members = new();
         /// <summary>
         /// List of the <see cref="Relation"/> instance's members.
         /// </summary>
-        public List<Member> Members { get; set; }
+        public IList<Member> Members => _members;
 
         /// <summary>
         /// Initializes a new <see cref="Relation"/> object without specified tags.
@@ -31,8 +32,8 @@ namespace OsmToolkit.Models
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
         /// or if <paramref name="members"/> contain less than one element.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="members"/> is <c>null</c>.</exception>
-        public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, List<Member> members)
-            : this(id, visible, version, changeSet, timestamp, user, null, members) { }
+        public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, IList<Member> members)
+            : this(id, visible, version, changeSet, timestamp, user, tags: null, members) { }
 
         /// <summary>
         /// Initializes a new <see cref="Relation"/> object with specified tags.
@@ -49,7 +50,7 @@ namespace OsmToolkit.Models
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
         /// or if <paramref name="members"/> contain less than one element.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="members"/> is <c>null</c>.</exception>
-        public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, List<Member> members)
+        public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, IList<Member> members)
             : base(id, visible, version, changeSet, timestamp, user, tags)
         {
             if (members is null)
@@ -58,10 +59,10 @@ namespace OsmToolkit.Models
             }
             if (members.Count < 1)
             {
-                throw new ArgumentOutOfRangeException(nameof(members),$"Members must have at least one element.");
+                throw new ArgumentOutOfRangeException(nameof(members), $"Members must have at least one element.");
             }
 
-            Members = members;
+            _members.AddRange(members);
         }
     }
 }

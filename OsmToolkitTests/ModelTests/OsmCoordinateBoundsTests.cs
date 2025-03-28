@@ -12,22 +12,20 @@ namespace OsmToolkit.ModelTests
     public class OsmCoordinateBoundsTests
     {
         [TestMethod()]
-        public void OsmCoordinateBounds_ValidArguments_Success()
+        public void Constructor_WithValidArguments_ShouldCreateOsmCoordinateBounds()
         {
             // Arrange & Act
-            try
-            {
-                OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 1, 0, 1);
-            }
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 1, 0, 1);
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(bounds.MinimumLatitude, 0);
+            Assert.AreEqual(bounds.MaximumLatitude, 1);
+            Assert.AreEqual(bounds.MinimumLongitude, 0);
+            Assert.AreEqual(bounds.MaximumLongitude, 1);
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MinimumLatitudeBelowNegative90_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MinimumLatitudeBelowNegative90_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(-91, 1, 0, 1);
@@ -37,7 +35,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MinimumLatitudeAbovePositive90_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MinimumLatitudeAbovePositive90_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(91, 1, 0, 1);
@@ -47,7 +45,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MaximumLatitudeBelowNegative90_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MaximumLatitudeBelowNegative90_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(0, -91, 0, 1);
@@ -57,7 +55,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MaximumLatitudeAbovePositive90_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MaximumLatitudeAbovePositive90_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(0, 91, 0, 1);
@@ -67,7 +65,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MinimumLongitudeBelowNegative180_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MinimumLongitudeBelowNegative180_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(0, 1, -181, 1);
@@ -77,7 +75,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MinimumLongitudeAbovePositive180_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MinimumLongitudeAbovePositive180_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(0, 1, 181, 1);
@@ -87,7 +85,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MaximumLongitudeBelowNegative180_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MaximumLongitudeBelowNegative180_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(0, 1, 0, -181);
@@ -97,7 +95,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MaximumLongitudeAbovePositive180_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MaximumLongitudeAbovePositive180_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(0, 1, 0, 181);
@@ -107,7 +105,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MinimumLatitudeEqualsMaximumLatitude_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MinimumLatitudeEqualsMaximumLatitude_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(0, 0, 0, 1);
@@ -117,7 +115,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MinimumLatitudeAboveMaximumLatitude_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MinimumLatitudeAboveMaximumLatitude_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(1, 0, 0, 1);
@@ -127,7 +125,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MinimumLongitudeEqualsMaximumLongitude_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MinimumLongitudeEqualsMaximumLongitude_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(0, 1, 0, 0);
@@ -137,7 +135,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmCoordinateBounds_MinimumLongitudeAboveMaximumLongitude_ThrowsArgumentOutOfRangeException()
+        public void Constructor_MinimumLongitudeAboveMaximumLongitude_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new OsmCoordinateBounds(0, 1, 1, 0);

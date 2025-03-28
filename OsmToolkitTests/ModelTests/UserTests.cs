@@ -12,26 +12,18 @@ namespace OsmToolkit.ModelTests
     public class UserTests
     {
         [TestMethod()]
-        public void User_ValidArguments_Success()
+        public void Constructor_WithValidArguments_ShouldCreateUser()
         {
             // Arrange & Act
-            try
-            {
-                User user = new User(1, "username");
-            }
+            User user = new User(1, "username");
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
-            catch (ArgumentException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(user.Name, "username");
+            Assert.AreEqual(user.Id, 1);
         }
 
         [TestMethod()]
-        public void User_IdEqualToZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WhenIdIsEqualToZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new User(0, "username");
@@ -41,7 +33,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void User_IdBelowZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WhenIdIsBelowZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new User(-1, "username");
@@ -51,23 +43,23 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void User_NameIsNull_ThrowsArgumentException()
+        public void Constructor_WhenNameIsNull_ShouldThrowArgumentException()
         {
             // Arrange & Act
-            Action actual = () => new User(-1, null);
+            Action actual = () => new User(1, null);
 
             // Assert
-            Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
+            Assert.ThrowsException<ArgumentException>(actual);
         }
 
         [TestMethod()]
-        public void User_NameIsEmptyString_ThrowsArgumentException()
+        public void Constructor_WhenNameIsEmptyString_ShouldThrowArgumentException()
         {
             // Arrange & Act
-            Action actual = () => new User(-1, "");
+            Action actual = () => new User(1, "");
 
             // Assert
-            Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
+            Assert.ThrowsException<ArgumentException>(actual);
         }
     }
 }
