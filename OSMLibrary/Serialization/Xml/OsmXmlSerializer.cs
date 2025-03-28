@@ -69,16 +69,10 @@ namespace OsmToolkit.Serialization.Xml
             }
 
 
-            await xmlWriter.WriteEndElementAsync(); //osmHeader
+            await xmlWriter.WriteEndElementAsync(); // osmHeader
             await xmlWriter.WriteEndDocumentAsync();
 
             await writer.FlushAsync();
-        }
-
-        private OsmData SortOsmData(OsmData data)
-        {
-            //To be made, for validating data sorting to match required.
-            return data;
         }
         private static async Task WriteOsmHeader(OsmData data, XmlWriter xmlWriter)
         {
