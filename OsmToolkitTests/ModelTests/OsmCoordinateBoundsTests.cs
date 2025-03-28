@@ -12,18 +12,16 @@ namespace OsmToolkit.ModelTests
     public class OsmCoordinateBoundsTests
     {
         [TestMethod()]
-        public void OsmCoordinateBounds_ValidArguments_Success()
+        public void Constructor_WithValidArguments_ShouldCreateOsmCoordinateBounds()
         {
             // Arrange & Act
-            try
-            {
-                OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 1, 0, 1);
-            }
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 1, 0, 1);
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(bounds.MinimumLatitude, 0);
+            Assert.AreEqual(bounds.MaximumLatitude, 1);
+            Assert.AreEqual(bounds.MinimumLongitude, 0);
+            Assert.AreEqual(bounds.MaximumLongitude, 1);
         }
 
         [TestMethod()]

@@ -18,168 +18,150 @@ namespace OsmToolkit.ModelTests
     public class OsmEntityTests
     {
         private User GetTestUser() => new User(1, "username");
+        private readonly DateTime _testTime  = new DateTime(2025, 1, 1, 12, 15, 30);
 
         [TestMethod()]
-        public void OsmEntity_ValidArgumentsWithTags_Success()
+        public void Constructor_WithTagsAndValidArguments_ShouldCreateOsmEntity()
         {
             // Arrange
             User user = GetTestUser();
             var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
 
             // Act
-            try
-            {
-                TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user, tags);
-            }
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user, tags);
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
-            catch (ArgumentNullException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(osmEntity.Id, 1);
+            Assert.AreEqual(osmEntity.Visible, true);
+            Assert.AreEqual(osmEntity.Version, 1);
+            Assert.AreEqual(osmEntity.ChangeSet, 1);
+            Assert.AreEqual(osmEntity.Timestamp, _testTime);
+            Assert.AreEqual(osmEntity.User, user);
+            Assert.AreEqual(osmEntity.Tags["amenity"], "restaurant");
         }
 
         [TestMethod()]
-        public void OsmEntity_ValidArgumentsWithTagsAsNull_Success()
+        public void Constructor_WithTagsAsNull_ShouldCreateOsmEntityWithEmptyTags()
         {
             // Arrange
             User user = GetTestUser();
 
             // Act
-            try
-            {
-                TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user, null);
-            }
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user, null);
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
-            catch (ArgumentNullException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(osmEntity.Id, 1);
+            Assert.IsNotNull(osmEntity.Tags);
         }
 
         [TestMethod()]
-        public void OsmEntity_ValidArgumentsWithoutTags_Success()
+        public void Constructor_WithoutTags_ShouldCreateOsmEntityWithEmptyTags()
         {
             // Arrange
             User user = GetTestUser();
 
             // Act
-            try
-            {
-                TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user);
-            }
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user);
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
-            catch (ArgumentNullException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(osmEntity.Id, 1);
+            Assert.IsNotNull(osmEntity.Tags);
         }
 
         [TestMethod()]
-        public void OsmEntity_IdEqualToZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WithIdEqualToZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(0, true, 1, 1, DateTime.Now, user);
+            Action actual = () => new TestOsmEntity(0, true, 1, 1, _testTime, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
 
         [TestMethod()]
-        public void OsmEntity_IdBelowZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WithIdBelowZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(-1, true, 1, 1, DateTime.Now, user);
+            Action actual = () => new TestOsmEntity(-1, true, 1, 1, _testTime, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
 
         [TestMethod()]
-        public void OsmEntity_VersionEqualToZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WithVersionEqualToZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(1, true, 0, 1, DateTime.Now, user);
+            Action actual = () => new TestOsmEntity(1, true, 0, 1, _testTime, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
 
         [TestMethod()]
-        public void OsmEntity_VersionBelowZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WithVersionBelowZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(1, true, -1, 1, DateTime.Now, user);
+            Action actual = () => new TestOsmEntity(1, true, -1, 1, _testTime, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
 
         [TestMethod()]
-        public void OsmEntity_ChangeSetEqualToZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WithChangeSetEqualToZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(1, true, 1, 0, DateTime.Now, user);
+            Action actual = () => new TestOsmEntity(1, true, 1, 0, _testTime, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
 
         [TestMethod()]
-        public void OsmEntity_ChangeSetBelowZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WithChangeSetBelowZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new TestOsmEntity(1, true, 1, -1, DateTime.Now, user);
+            Action actual = () => new TestOsmEntity(1, true, 1, -1, _testTime, user);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
 
         [TestMethod()]
-        public void OsmEntity_UserIsNull_ThrowsArgumentNullException()
+        public void Constructor_WithUserIsNull_ShouldThrowArgumentNullException()
         {
             // Arrange & Act
-            Action actual = () => new TestOsmEntity(1, true, 1, 1, DateTime.Now, null);
+            Action actual = () => new TestOsmEntity(1, true, 1, 1, _testTime, null);
 
             // Assert
             Assert.ThrowsException<ArgumentNullException>(actual);
         }
 
         [TestMethod()]
-        public void AddTag_ValidKeyValue_AddsNewTag()
+        public void AddTag_ValidKeyAndValue_ShouldAddTag()
         {
             // Arrange
             User user = GetTestUser();
-            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user);
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user);
 
             // Act
             osmEntity.AddTag("amenity", "restaurant");
@@ -189,26 +171,56 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void AddTag_ValidKeyValue_UpdatesExistingTag()
+        public void AddTag_WithExistingKey_ShouldUpdateTagValue()
         {
             // Arrange
             User user = GetTestUser();
             var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
-            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user, tags);
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user, tags);
 
             // Act
             osmEntity.AddTag("amenity", "bar");
 
             // Assert
-            Assert.AreEqual("bar", osmEntity.Tags["amenity"]);
+            Assert.AreEqual(osmEntity.Tags["amenity"], "bar");
         }
 
         [TestMethod()]
-        public void AddTag_KeyIsNull_ThrowsArgumentException()
+        public void AddTag_WithValidKeyAndNullValue_ShouldStoreEmptyString()
         {
             // Arrange
             User user = GetTestUser();
-            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user);
+            var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user, tags);
+
+            // Act
+            osmEntity.AddTag("amenity2", null);
+
+            // Assert
+            Assert.AreEqual(osmEntity.Tags["amenity2"], string.Empty);
+        }
+
+        [TestMethod()]
+        public void AddTag_WithValidKeyAndEmptyValue_ShouldStoreEmptyString()
+        {
+            // Arrange
+            User user = GetTestUser();
+            var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user, tags);
+
+            // Act
+            osmEntity.AddTag("amenity2", "");
+
+            // Assert
+            Assert.AreEqual(osmEntity.Tags["amenity2"], string.Empty);
+        }
+
+        [TestMethod()]
+        public void AddTag_WithKeyIsNull_ShouldThrowArgumentException()
+        {
+            // Arrange
+            User user = GetTestUser();
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user);
 
             // Act
             Action actual = () => osmEntity.AddTag(null, "restaurant");
@@ -218,11 +230,11 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void AddTag_KeyIsEmptyString_ThrowsArgumentException()
+        public void AddTag_WhenKeyIsEmptyString_ShouldThrowArgumentException()
         {
             // Arrange
             User user = GetTestUser();
-            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user);
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user);
 
             // Act
             Action actual = () => osmEntity.AddTag("", "restaurant");
@@ -232,26 +244,27 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void RemoveTag_KeyExists_True()
+        public void RemoveTag_WhenKeyExists_ShouldRemoveTagAndReturnTrue()
         {
             // Arrange
             User user = GetTestUser();
             var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
-            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user, tags);
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user, tags);
 
             // Act
             bool actual = osmEntity.RemoveTag("amenity");
 
             // Assert
             Assert.IsTrue(actual);
+            CollectionAssert.DoesNotContain(tags, "amenity");
         }
 
         [TestMethod()]
-        public void RemoveTag_KeyNotExists_False()
+        public void RemoveTag_WhenKeyDoesNotExist_ShouldReturnFalse()
         {
             // Arrange
             User user = GetTestUser();
-            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, DateTime.Now, user);
+            TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user);
 
             // Act
             bool actual = osmEntity.RemoveTag("amenity");

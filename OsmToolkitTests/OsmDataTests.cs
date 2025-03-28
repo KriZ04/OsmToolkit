@@ -17,20 +17,16 @@ namespace OsmToolkit.Tests
         public void OsmData_ValidArgumentsWithoutOsmEntities_Success()
         {
             // Arrange
-            OsmHeader header = new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
-                    "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", "http://opendatacommons.org/licenses/odbl/1-0/");
-            OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 1, 0, 1);
+            OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 20, 10, 20);
 
             // Act
-            try
-            {
-                OsmData data = new OsmData(header, bounds);
-            }
+            OsmData data = new OsmData(header, bounds);
+
             // Assert
-            catch (ArgumentNullException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(0.4, data.Header.Version);   
+            Assert.AreEqual(bounds, data.Bounds);
+
         }
 
         [TestMethod()]
