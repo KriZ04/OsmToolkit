@@ -12,11 +12,11 @@ namespace OsmToolkit.Models
     /// </summary>
     public class Way : OsmEntity
     {
-        private List<long> _nodeIdReferences;
+        private List<long> _nodeReferenceIds;
         /// <summary>
         /// A read-only list of reference ids containing the <see cref="Way"/>'s nodes.
         /// </summary>
-        public IReadOnlyList<long> NodeIdReferences => _nodeIdReferences;
+        public IReadOnlyList<long> NodeReferenceIds => _nodeReferenceIds;
 
         /// <summary>
         /// Initializes a new <see cref="Way"/> object without specified tags.
@@ -28,12 +28,12 @@ namespace OsmToolkit.Models
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
-        /// <param name="nodeIdReferences">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
+        /// <param name="nodeReferenceIds">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
-        /// or if <paramref name="nodeIdReferences"/> contains less than two elements.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="nodeIdReferences"/> is <c>null</c>.</exception>
-        public Way(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, List<long> nodeIdReferences)
-            : this(id, visible, version, changeSet, timestamp, user, null, nodeIdReferences) { }
+        /// or if <paramref name="nodeReferenceIds"/> contains less than two elements.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="nodeReferenceIds"/> is <c>null</c>.</exception>
+        public Way(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, List<long> nodeReferenceIds)
+            : this(id, visible, version, changeSet, timestamp, user, null, nodeReferenceIds) { }
 
         /// <summary>
         /// Initializes a new <see cref="Way"/> object with specified tags.
@@ -46,23 +46,23 @@ namespace OsmToolkit.Models
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
         /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
-        /// <param name="nodeIdReferences">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
+        /// <param name="nodeReferenceIds">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
-        /// or if <paramref name="nodeIdReferences"/> contains less than two elements.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="nodeIdReferences"/> is <c>null</c>.</exception>
-        public Way(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, List<long> nodeIdReferences)
+        /// or if <paramref name="nodeReferenceIds"/> contains less than two elements.</exception>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="nodeReferenceIds"/> is <c>null</c>.</exception>
+        public Way(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, List<long> nodeReferenceIds)
             : base(id, visible, version, changeSet, timestamp, user, tags)
         {
-            if (nodeIdReferences is null)
+            if (nodeReferenceIds is null)
             {
-                throw new ArgumentNullException(nameof(nodeIdReferences), $"NodeIdReferences cannot be null.");
+                throw new ArgumentNullException(nameof(nodeReferenceIds), $"NodeIdReferences cannot be null.");
             }
-            if (nodeIdReferences.Count < 2)
+            if (nodeReferenceIds.Count < 2)
             {
-                throw new ArgumentOutOfRangeException(nameof(nodeIdReferences), $"NodeIdReferences must have at least two elements.");
+                throw new ArgumentOutOfRangeException(nameof(nodeReferenceIds), $"NodeIdReferences must have at least two elements.");
             }
 
-            _nodeIdReferences = nodeIdReferences;
+            _nodeReferenceIds = nodeReferenceIds;
         }
     }
 }

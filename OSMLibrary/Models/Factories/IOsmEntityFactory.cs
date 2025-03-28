@@ -54,10 +54,10 @@ namespace OsmToolkit.Models.Factories
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
-        /// <param name="nodeIdReferences">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
+        /// <param name="nodeReferenceIds">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
         /// <returns>A new instance of <see cref="Way"/> without specified tags.</returns>
         Way CreateWay(long id, bool visible, int version, long changeSet, DateTime timestamp, User user,
-            List<long> nodeIdReferences);
+            List<long> nodeReferenceIds);
 
         /// <summary>
         /// Initializes a new <see cref="Way"/> object with specified tags.
@@ -70,10 +70,10 @@ namespace OsmToolkit.Models.Factories
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
         /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
-        /// <param name="nodeIdReferences">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
+        /// <param name="nodeReferenceIds">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
         /// <returns>A new instance of <see cref="Way"/> with specified tags.</returns>
         Way CreateWay(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, 
-            List<long> nodeIdReferences);
+            List<long> nodeReferenceIds);
 
         /// <summary>
         /// Initializes a new <see cref="Relation"/> object without specified tags.

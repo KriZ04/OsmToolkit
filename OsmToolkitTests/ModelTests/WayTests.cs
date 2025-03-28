@@ -20,12 +20,12 @@ namespace OsmToolkit.ModelTests
             // Arrange
             User user = GetTestUser();
             var tags = new Dictionary<string, string> { { "highway", "tertiary" } };
-            List<long> nodeIdReferences = new List<long>();
-            nodeIdReferences.Add(1);
-            nodeIdReferences.Add(2);
+            List<long> nodeReferenceIds = new List<long>();
+            nodeReferenceIds.Add(1);
+            nodeReferenceIds.Add(2);
 
             // Act
-            Way way = new Way(1, true, 1, 1, _testTime, user, tags, nodeIdReferences);
+            Way way = new Way(1, true, 1, 1, _testTime, user, tags, nodeReferenceIds);
 
             // Assert
             Assert.AreEqual(1, way.Id);
@@ -35,8 +35,8 @@ namespace OsmToolkit.ModelTests
             Assert.AreEqual(_testTime, way.Timestamp);
             Assert.AreEqual("username", way.User.Name);
             Assert.AreEqual(1, way.User.Id);
-            Assert.AreEqual(1, way.NodeIdReferences.First());
-            Assert.AreEqual(2, way.NodeIdReferences.Last());
+            Assert.AreEqual(1, way.NodeReferenceIds.First());
+            Assert.AreEqual(2, way.NodeReferenceIds.Last());
             Assert.AreEqual("tertiary", way.Tags["highway"]);
 
         }
@@ -46,17 +46,17 @@ namespace OsmToolkit.ModelTests
         {
             // Arrange
             User user = GetTestUser();
-            List<long> nodeIdReferences = new List<long>();
-            nodeIdReferences.Add(2);
-            nodeIdReferences.Add(3);
+            List<long> nodeReferenceIds = new List<long>();
+            nodeReferenceIds.Add(2);
+            nodeReferenceIds.Add(3);
 
             // Act
-            Way way = new Way(1, true, 1, 1, _testTime, user, nodeIdReferences);
+            Way way = new Way(1, true, 1, 1, _testTime, user, nodeReferenceIds);
 
             // Assert
             Assert.AreEqual(1, way.Id);
-            Assert.AreEqual(2, way.NodeIdReferences.First());
-            Assert.AreEqual(3, way.NodeIdReferences.Last());
+            Assert.AreEqual(2, way.NodeReferenceIds.First());
+            Assert.AreEqual(3, way.NodeReferenceIds.Last());
             Assert.IsNotNull(way.Tags);
         }
 
@@ -78,11 +78,11 @@ namespace OsmToolkit.ModelTests
         {
             // Arrange
             User user = GetTestUser();
-            List<long> nodeIdReferences = new List<long>();
-            nodeIdReferences.Add(1);
+            List<long> nodeReferenceIds = new List<long>();
+            nodeReferenceIds.Add(1);
 
             // Act
-            Action actual = () => new Way(1, true, 1, 1, _testTime, user, nodeIdReferences);
+            Action actual = () => new Way(1, true, 1, 1, _testTime, user, nodeReferenceIds);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
