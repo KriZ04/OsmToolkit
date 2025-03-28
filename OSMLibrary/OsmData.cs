@@ -15,23 +15,23 @@ namespace OsmToolkit
         /// <summary>
         /// <see cref="OsmHeader"/> describing header details for the OSM-data.
         /// </summary>
-        public OsmHeader Header { get; set; }
+        public OsmHeader Header { get; }
         /// <summary>
         /// <see cref="OsmCoordinateBounds"/> set for the OSM-data.
         /// </summary>
-        public OsmCoordinateBounds Bounds { get; set; }
+        public OsmCoordinateBounds Bounds { get; }
         /// <summary>
         /// List of registered <see cref="Node"/> instances.
         /// </summary>
-        public List<Node> Nodes { get; set; } = new();
+        public IList<Node> Nodes { get; private set; } = new List<Node>();
         /// <summary>
         /// List of registered <see cref="Way"/> instances.
         /// </summary>
-        public List<Way> Ways { get; set; } = new();
+        public IList<Way> Ways { get; private set; } = new List<Way>();
         /// <summary>
         /// List of registered <see cref="Relation"/> instances.
         /// </summary>
-        public List<Relation> Relations { get; set; } = new();
+        public List<Relation> Relations { get; private set; } = new List<Relation>();
 
         /// <summary>
         /// Initializes a new <see cref="OsmData"/> object without any registered instances of <see cref="OsmEntity"/>.
@@ -59,12 +59,13 @@ namespace OsmToolkit
         /// <param name="ways">List of <see cref="Way"/> instances, can be <c>null</c>.</param>
         /// <param name="relations">List of <see cref="Relation"/> instances, can be <c>null</c>.</param>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="header"/> or <paramref name="bounds"/> is <c>null</c>.</exception>
-        public OsmData(OsmHeader header, OsmCoordinateBounds bounds, IEnumerable<Node>? nodes, IEnumerable<Way>? ways, IEnumerable<Relation>? relations)
+        public OsmData(OsmHeader header, OsmCoordinateBounds bounds, IEnumerable<Node>? nodes = null, IEnumerable<Way>? ways = null, IEnumerable<Relation>? relations = null)
             : this(header, bounds)
         {  
-            if (nodes != null) Nodes.AddRange(nodes);
-            if (ways != null) Ways.AddRange(ways);
-            if (relations != null) Relations.AddRange(relations);
+            // nodes, ways and relation will never be null but can be empty, remember to add it to documentation.
+            Nodes = nodes?.ToList() ?? new List<Node>();
+            Ways = ways?.ToList() ?? new List<Way>();
+            Relations = relations?.ToList() ?? new List<Relation>();
         }
     }
 }
