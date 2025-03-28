@@ -38,12 +38,6 @@ namespace OsmToolkit.ModelTests
             Assert.AreEqual(1, way.NodeReferenceIds.First());
             Assert.AreEqual(2, way.NodeReferenceIds.Last());
             Assert.AreEqual("tertiary", way.Tags["highway"]);
-
-        }
-            catch (ArgumentNullException)
-            {
-                Assert.Fail();
-            }
         }
 
         [TestMethod()]

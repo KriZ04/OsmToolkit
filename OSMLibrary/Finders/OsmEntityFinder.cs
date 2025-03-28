@@ -48,10 +48,10 @@ namespace OsmToolkit.Finders
             var graph = new Dictionary<long, List<(long neighborId, double edgeLength)>>();
             foreach (var way in Data.Ways)
             {
-                for (int i = 0; i < way.NodeIdReferences.Count - 1; i++)
+                for (int i = 0; i < way.NodeReferenceIds.Count - 1; i++)
                 {
-                    var fromId = way.NodeIdReferences[i];
-                    var toId = way.NodeIdReferences[i + 1];
+                    var fromId = way.NodeReferenceIds[i];
+                    var toId = way.NodeReferenceIds[i + 1];
                     if (nodeDict.TryGetValue(fromId, out Node? fromNode) && nodeDict.TryGetValue(toId, out Node? toNode))
                     {
                         double distance = HaversineDistanceMeters(fromNode.Latitude, fromNode.Longitude, toNode.Latitude, toNode.Longitude);
@@ -97,7 +97,7 @@ namespace OsmToolkit.Finders
             }
 
             var nodeIdsInRange = new HashSet<long>(resultNodes.Select(node => node.Id));
-            var waysInRange = Data.Ways.Where(way => way.NodeIdReferences.Any(id => nodeIdsInRange.Contains(id)));
+            var waysInRange = Data.Ways.Where(way => way.NodeReferenceIds.Any(id => nodeIdsInRange.Contains(id)));
             var relationsInRange = Data.Relations.Where(relation => relation.Members.Any(member => nodeIdsInRange.Contains(member.ReferenceId))); // depends on your relation structure
 
             return resultNodes.Cast<OsmEntity>().Concat(waysInRange).Concat(relationsInRange);

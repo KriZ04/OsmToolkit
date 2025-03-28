@@ -25,7 +25,6 @@ namespace OsmToolkit.ModelTests
             Assert.AreEqual(member.ReferenceId, 1);
             Assert.AreEqual(member.Role, "from");
         }
-        }
 
         [TestMethod()]
         public void Constructor_WithValidArgumentsAndRoleAsNull_ShouldCreateMember()
