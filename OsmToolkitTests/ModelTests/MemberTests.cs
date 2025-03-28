@@ -30,7 +30,7 @@ namespace OsmToolkit.ModelTests
         public void Constructor_WithValidArgumentsAndRoleAsNull_ShouldCreateMember()
         {
             // Arrange & Act
-            Member member = new Member(Models.Enums.ReferenceType.node, 1, null);
+            Member member = new Member(ReferenceType.node, 1, null);
 
             // Assert
             Assert.AreEqual(ReferenceType.node, member.Type);
@@ -42,7 +42,7 @@ namespace OsmToolkit.ModelTests
         public void Constructor_WithRoleAsNull_ShouldSetRoleToEmptyString()
         {
             // Arrange & Act
-            Member member = new Member(Models.Enums.ReferenceType.node, 1, null);
+            Member member = new Member(ReferenceType.node, 1, null);
 
             // Assert
             Assert.AreEqual(string.Empty, member.Role);
@@ -52,7 +52,7 @@ namespace OsmToolkit.ModelTests
         public void Constrctor_WithValidArgumentsWithoutRole_ShouldCreateMember()
         {
             // Arrange & Act
-            Member member = new Member(Models.Enums.ReferenceType.node, 1);
+            Member member = new Member(ReferenceType.node, 1);
 
             // Assert
             Assert.AreEqual(ReferenceType.node, member.Type);
@@ -61,10 +61,10 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void Member_ReferenceIdEqualToZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WhenReferenceIdIsZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new Member(Models.Enums.ReferenceType.node, 0, "from");
+            Action actual = () => new Member(ReferenceType.node, 0, "from");
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -72,10 +72,10 @@ namespace OsmToolkit.ModelTests
 
 
         [TestMethod()]
-        public void Member_ReferenceIdBelowZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WhenReferenceIdIsNegative_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new Member(Models.Enums.ReferenceType.node, -1, "from");
+            Action actual = () => new Member(ReferenceType.node, -1, "from");
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
