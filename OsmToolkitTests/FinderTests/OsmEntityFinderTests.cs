@@ -1,0 +1,153 @@
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OsmToolkit.Finders;
+using OsmToolkit.Models.Enums;
+using OsmToolkit.Models.Factories;
+using OsmToolkit.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Reflection;
+
+namespace OsmToolkit.FindersTests
+{
+    [TestClass()]
+    public class OsmEntityFinderTests
+    {
+        private OsmEntityFinder _finder;
+
+        [TestInitialize()]
+        public void Setup()
+        {
+            var user = new User(1, "JaneDoe");
+            var factory = new OsmEntityFactory();
+
+            var header = new OsmHeader(0.6, "UnitTestGen", "OSM Testers", "https://osm.test/copyright", "https://osm.test/license");
+            var bounds = new OsmCoordinateBounds(40.0, 42.0, -76.0, -73.0);
+
+            // In-reach nodes
+            var node1 = factory.CreateNode(1, true, 1, 1, DateTime.UtcNow, user,
+                new Dictionary<string, string> { { "highway", "traffic_signals" } }, 40.7128, -74.0060);
+
+            var node2 = factory.CreateNode(2, true, 1, 2, DateTime.UtcNow, user,
+                new Dictionary<string, string> { { "amenity", "cafe" } }, 40.7130, -74.0058);
+
+            var node3 = factory.CreateNode(3, true, 1, 3, DateTime.UtcNow, user,
+                40.7135, -74.0050);
+
+            var node3_5 = factory.CreateNode(10, true, 1, 10, DateTime.UtcNow, user,
+                 40.7134, -74.0056);
+
+            // Connected but out-of-reach
+            var node4 = factory.CreateNode(4, true, 1, 4, DateTime.UtcNow, user,
+                40.7200, -74.0000);
+
+            var node5 = factory.CreateNode(5, true, 1, 5, DateTime.UtcNow, user,
+                40.7220, -73.9980);
+
+            var node6 = factory.CreateNode(6, true, 1, 6, DateTime.UtcNow, user,
+                new Dictionary<string, string> { { "name", "Node Six" } }, 40.7250, -73.9950);
+
+            // Far disconnected node
+            var nodeFar = factory.CreateNode(990, true, 1, 99, DateTime.UtcNow, user,
+                new Dictionary<string, string> { { "name", "FarAway" } }, 41.5, -74.5);
+
+            // Way within reach
+            var way = factory.CreateWay(101, true, 1, 10, DateTime.UtcNow, user,
+                new Dictionary<string, string> { { "highway", "residential" } },
+                new List<long> { node1.Id, node2.Id, node3.Id });
+
+            var way2 = factory.CreateWay(110, true, 1, 10, DateTime.UtcNow, user,
+                new Dictionary<string, string> { { "highway", "residential" } },
+                new List<long> { node3.Id, node3_5.Id});
+
+            // Way connecting to far but distant nodes
+            var way102 = factory.CreateWay(102, true, 1, 11, DateTime.UtcNow, user,
+                new List<long> { node3.Id, node4.Id, node5.Id });
+
+            var way103 = factory.CreateWay(103, true, 1, 12, DateTime.UtcNow, user,
+                new Dictionary<string, string> { { "highway", "service" } },
+                new List<long> { node5.Id, node6.Id });
+
+            // Truly far way
+            var wayFar = factory.CreateWay(991, true, 1, 99, DateTime.UtcNow, user,
+                new List<long> { nodeFar.Id, 7 });
+
+            // In-reach relation
+            var relation = factory.CreateRelation(201, true, 1, 20, DateTime.UtcNow, user,
+                new Dictionary<string, string> { { "type", "route" } },
+                new List<Member>
+                {
+                    new Member(ReferenceType.way, way.Id, "path"),
+                    new Member(ReferenceType.node, node2.Id, "stop")
+                });
+
+            // Relation tied to way103 (beyond reach)
+            var relationFarChain = factory.CreateRelation(202, true, 1, 21, DateTime.UtcNow, user,
+                new Dictionary<string, string> { { "type", "route" }, { "name", "FarRoute" } },
+                new List<Member>
+                {
+                    new Member(ReferenceType.way, way103.Id, "segment"),
+                    new Member(ReferenceType.node, node6.Id, "stop")
+                });
+
+            var relationFar = factory.CreateRelation(993, true, 1, 99, DateTime.UtcNow, user,
+                new Dictionary<string, string> { { "type", "boundary" } },
+                new List<Member> { new Member(ReferenceType.way, wayFar.Id, "outer") });
+
+            var osmData = new OsmData(
+                header,
+                bounds,
+                new[] { node1, node2, node3, node3_5, node4, node5, node6, nodeFar },
+                new[] { way, way102, way103, wayFar, way2 },
+                new[] { relation, relationFarChain, relationFar });
+
+            _finder = new OsmEntityFinder(osmData);
+        }
+
+        [TestMethod()]
+        public void OsmEntityFinderTest()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void FindByTagTest()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void FindByTagTest1()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void FindNearByPathDistanceTest()
+        {
+            double lat = 40.7128, lon = -74.0060, range = 200;
+            var results = _finder.FindNearByPathDistance(lat, lon, range).ToList();
+
+            var expectedIds = new[] { 1L, 2L, 3L, 10L, 101L, 102L, 110L, 201L };
+
+            var unexpectedIds = new[] { 4L, 5L, 6L, 7L, 103L, 202L, 991L, 992L, 993L };
+
+            foreach (var id in expectedIds)
+                Assert.IsTrue(results.Any(e => e.Id == id), $"Expected entity with ID {id} to be included.");
+
+            foreach (var id in unexpectedIds)
+                Assert.IsFalse(results.Any(e => e.Id == id), $"Entity with ID {id} should be out of range.");
+
+            foreach(var result in results)
+                Console.WriteLine(result.ToString() + " " + result.Id);
+        }
+
+        [TestMethod()]
+        public void FindNearByRadiusTest()
+        {
+            Assert.Fail();
+        }
+    }
+}

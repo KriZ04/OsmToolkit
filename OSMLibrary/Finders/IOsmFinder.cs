@@ -11,7 +11,7 @@ namespace OsmToolkit.Finders
     {
         IEnumerable<T> FindByTag(string key);
         IEnumerable<T> FindByTag(string key, string? value = null);
-        IEnumerable<T> FindNearByRadius(double lat, double lon, double radiusMeters);
         IEnumerable<T> FindNearByPathDistance(double lat, double lon, double distanceMeters);
+        IEnumerable<T> FindNearByRadius(double lat, double lon, double radiusMeters);
     }
 }
