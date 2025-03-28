@@ -74,12 +74,6 @@ namespace OsmToolkit.Serialization.Xml
 
             await writer.FlushAsync();
         }
-
-        private OsmData SortOsmData(OsmData data)
-        {
-            //To be made, for validating data sorting to match required.
-            return data;
-        }
         private static async Task WriteOsmHeader(OsmData data, XmlWriter xmlWriter)
         {
             await xmlWriter.WriteStartElementAsync(null, "osm", null);
