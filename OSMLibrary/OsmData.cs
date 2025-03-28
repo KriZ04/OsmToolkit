@@ -31,7 +31,7 @@ namespace OsmToolkit
         /// <summary>
         /// List of registered <see cref="Relation"/> instances.
         /// </summary>
-        public List<Relation> Relations { get; private set; } = new List<Relation>();
+        public IList<Relation> Relations { get; private set; } = new List<Relation>();
 
         /// <summary>
         /// Initializes a new <see cref="OsmData"/> object without any registered instances of <see cref="OsmEntity"/>.
