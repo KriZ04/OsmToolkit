@@ -125,6 +125,22 @@ namespace OsmToolkit.FindersTests
         }
 
         [TestMethod()]
+        public void FindByTag_ValidKey_ShouldReturnNode()
+        {
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+
+            // Act
+            var results = finder.FindByTag("amenity");
+
+            var expectedIds = new[] { 2L };
+
+            // Assert
+            foreach (var id in expectedIds)
+                Assert.IsTrue(results.Any(e => e.Id == id));
+        }
+
+        [TestMethod()]
         public void FindByTag_WhenKeyIsNull_ShouldThrowArgumentException()
         {
             // Arrange
@@ -148,6 +164,22 @@ namespace OsmToolkit.FindersTests
 
             // Assert
             Assert.ThrowsException<ArgumentException>(actual);
+        }
+
+        [TestMethod()]
+        public void FindByTag_ValidKeyAndValue_ShouldReturnNode()
+        {
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+
+            // Act
+            var results = finder.FindByTag("amenity", "bar");
+
+            var expectedIds = new[] { 2L };
+
+            // Assert
+            foreach (var id in expectedIds)
+                Assert.IsTrue(results.Any(e => e.Id == id));
         }
 
         [TestMethod()]
@@ -189,10 +221,10 @@ namespace OsmToolkit.FindersTests
             var unexpectedIds = new[] { 4L, 5L, 6L, 7L, 103L, 202L, 991L, 992L, 993L };
 
             foreach (var id in expectedIds)
-                Assert.IsTrue(results.Any(e => e.Id == id), $"Expected entity with ID {id} to be included.");
+                Assert.IsTrue(results.Any(e => e.Id == id));
 
             foreach (var id in unexpectedIds)
-                Assert.IsFalse(results.Any(e => e.Id == id), $"Entity with ID {id} should be out of range.");
+                Assert.IsFalse(results.Any(e => e.Id == id));
 
             foreach(var result in results)
                 Console.WriteLine(result.ToString() + " " + result.Id);
