@@ -1,5 +1,6 @@
 ﻿using OsmToolkit.Models;
 using OsmToolkit.Models.Enums;
+using OsmToolkit.Serialization.IO;
 using System;
 using System.Collections.Generic;
 using System.Formats.Asn1;
@@ -20,6 +21,13 @@ namespace OsmToolkit.Serialization.Xml
 
     internal class OsmXmlDeserializer : IOsmXmlDeserializer
     {
+        private readonly IFileProvider _fileProvider;
+
+        public OsmXmlDeserializer(IFileProvider? fileProvider = null)
+        {
+            _fileProvider = fileProvider ?? new FileProvider();
+        }
+
         public async Task<OsmData> DeserializeAsync(string input, CancellationToken cancellationToken = default)
         {
             using var stringReader = new StringReader(input);
@@ -35,7 +43,7 @@ namespace OsmToolkit.Serialization.Xml
                 throw new ArgumentException($"{fileExtension} is invalid file format, must be 'osm' or 'xml'.", nameof(fileExtension));
             }
 
-            await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 4096, useAsync: true);
+            await using var stream = await _fileProvider.OpenReadAsync(path, cancellationToken);
             using var reader = new StreamReader(stream);
             return await DeserializeWithReaderAsync(reader, cancellationToken);
         }

@@ -1,5 +1,7 @@
-﻿using OsmToolkit.Models.Enums;
+﻿using OsmToolkit;
+using OsmToolkit.Models.Enums;
 using OsmToolkit.Serialization;
+using OsmToolkit.Serialization.IO;
 using OsmToolkit.Serialization.Xml;
 using System;
 using System.Collections.Generic;
@@ -10,6 +12,31 @@ using System.Xml;
 
 namespace OsmToolkitTests.SerializationTests
 {
+
+    public class FakeFileProvider : IFileProvider
+    {
+        private readonly Stream _stream;
+
+        public FakeFileProvider(Stream stream)
+        {
+            _stream = stream;
+        }
+
+        public Task<Stream> OpenReadAsync(string path, CancellationToken cancellationToken = default)
+        {
+            // Reset stream position so it can be read from the beginning.
+            _stream.Position = 0;
+            return Task.FromResult(_stream);
+        }
+    }
+    public class FakeFileProviderThatThrows : IFileProvider
+    {
+        public Task<Stream> OpenReadAsync(string path, CancellationToken cancellationToken = default)
+        {
+            throw new FileNotFoundException($"File not found: {path}");
+        }
+    }
+
     [TestClass]
     public class OsmXmlDeserializerTests
     {
@@ -399,6 +426,50 @@ namespace OsmToolkitTests.SerializationTests
 
             // Act && Assert
             await Assert.ThrowsExceptionAsync<ArgumentException>(async () => await deserializer.DeserializeFromFileAsync(nonExistingPath));
+        }
+
+        [TestMethod]
+        public async Task DeserializeFromFileAsync_WithValidData_ReturnsValidOsmData()
+        {
+            // Arrange: create valid OSM XML content as a string.
+            string validOsmXml = @"<?xml version=""1.0"" encoding=""UTF-8""?>
+            <osm version=""0.6"" generator=""FakeGenerator"">
+                <bounds minlat=""10.0"" minlon=""20.0"" maxlat=""15.0"" maxlon=""25.0""/>
+                    <node id=""1"" visible=""true"" version=""1"" changeset=""1"" timestamp=""2025-01-01T12:15:30Z"" user=""testuser"" uid=""1"" lat=""12.0"" lon=""22.0"">
+                        <tag k=""amenity"" v=""cafe""/>
+                    </node>
+            </osm>";
+            // Convert the string to a MemoryStream.
+            var memoryStream = new MemoryStream(Encoding.UTF8.GetBytes(validOsmXml));
+            var fakeFileProvider = new FakeFileProvider(memoryStream);
+
+            // Inject the fake file provider into the deserializer.
+            var deserializer = new OsmXmlDeserializer(fakeFileProvider);
+
+            // Act: call DeserializeFromFileAsync (the file path is irrelevant with the fake).
+            OsmData result = await deserializer.DeserializeFromFileAsync("dummyPath.osm");
+
+            // Assert: validate that the returned OsmData is correctly populated.
+            Assert.IsNotNull(result);
+            Assert.IsNotNull(result.Header);
+            Assert.IsNotNull(result.Bounds);
+            Assert.AreEqual(1, result.Nodes.Count);
+            Assert.AreEqual(0, result.Ways.Count);
+            Assert.AreEqual(0, result.Relations.Count);
+        }
+
+        [TestMethod]
+        public async Task DeserializeFromFileAsync_InvalidFilePath_ThrowsFileNotFoundException()
+        {
+            // Arrange
+            var fakeFileProvider = new FakeFileProviderThatThrows();
+            var deserializer = new OsmXmlDeserializer(fakeFileProvider);
+
+            // Act & Assert
+            await Assert.ThrowsExceptionAsync<FileNotFoundException>(async () =>
+            {
+                await deserializer.DeserializeFromFileAsync("nonExistentFile.xml");
+            });
         }
 
         // DeserializeFromStreamAsync
