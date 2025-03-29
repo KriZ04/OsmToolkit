@@ -20,11 +20,17 @@ namespace OsmToolkit.Finders
         }
         public IEnumerable<OsmEntity> FindByTag(string key)
         {
+            if (!string.IsNullOrEmpty(key))
+                throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
+
             return FindByTag(key, null);
         }
 
         public IEnumerable<OsmEntity> FindByTag(string key, string? value = null)
         {
+            if (!string.IsNullOrEmpty(key))
+                throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
+
             List<OsmEntity> entities = new List<OsmEntity>();
             entities.AddRange(Data.Nodes);
             entities.AddRange(Data.Ways);

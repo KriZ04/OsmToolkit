@@ -31,7 +31,7 @@ namespace OsmToolkit.FindersTests
                 new Dictionary<string, string> { { "highway", "traffic_signals" } }, 40.7128, -74.0060);
 
             var node2 = factory.CreateNode(2, true, 1, 2, DateTime.UtcNow, user,
-                new Dictionary<string, string> { { "amenity", "cafe" } }, 40.7130, -74.0058);
+                new Dictionary<string, string> { { "amenity", "bar" } }, 40.7130, -74.0058);
 
             var node3 = factory.CreateNode(3, true, 1, 3, DateTime.UtcNow, user,
                 40.7135, -74.0050);
@@ -125,15 +125,55 @@ namespace OsmToolkit.FindersTests
         }
 
         [TestMethod()]
-        public void FindByTagTest()
+        public void FindByTag_WhenKeyIsNull_ShouldThrowArgumentException()
         {
-            //Assert.Fail();
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+
+            // Act
+            Action actual = () => finder.FindByTag(null);
+
+            // Assert
+            Assert.ThrowsException<ArgumentException>(actual);
         }
 
         [TestMethod()]
-        public void FindByTagTest1()
+        public void FindByTag_WhenKeyIsEmptyString_ShouldThrowArgumentException()
         {
-            //Assert.Fail();
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+
+            // Act
+            Action actual = () => finder.FindByTag("");
+
+            // Assert
+            Assert.ThrowsException<ArgumentException>(actual);
+        }
+
+        [TestMethod()]
+        public void FindByTag_WhenKeyIsNullWithValidValue_ShouldThrowArgumentException()
+        {
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+
+            // Act
+            Action actual = () => finder.FindByTag(null, "bar");
+
+            // Assert
+            Assert.ThrowsException<ArgumentException>(actual);
+        }
+
+        [TestMethod()]
+        public void FindByTag_WhenKeyIsEmptyStringWithValidValue_ShouldThrowArgumentException()
+        {
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+
+            // Act
+            Action actual = () => finder.FindByTag("", "bar");
+
+            // Assert
+            Assert.ThrowsException<ArgumentException>(actual);
         }
 
         [TestMethod()]
