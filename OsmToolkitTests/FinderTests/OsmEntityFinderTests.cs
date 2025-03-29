@@ -15,7 +15,7 @@ namespace OsmToolkit.FindersTests
     [TestClass()]
     public class OsmEntityFinderTests
     {
-        private OsmEntityFinder _finder;
+        private OsmData? _osmData;
 
         [TestInitialize()]
         public void Setup()
@@ -96,20 +96,32 @@ namespace OsmToolkit.FindersTests
                 new Dictionary<string, string> { { "type", "boundary" } },
                 new List<Member> { new Member(ReferenceType.way, wayFar.Id, "outer") });
 
-            var osmData = new OsmData(
+            _osmData = new OsmData(
                 header,
                 bounds,
                 new[] { node1, node2, node3, node3_5, node4, node5, node6, nodeFar },
                 new[] { way, way102, way103, wayFar, way2 },
                 new[] { relation, relationFarChain, relationFar });
-
-            _finder = new OsmEntityFinder(osmData);
         }
 
         [TestMethod()]
-        public void OsmEntityFinderTest()
+        public void Constructor_WithValidArguments_ShouldCreateOsmEntityFinder()
         {
-            //Assert.Fail();
+            // Arrange & Act
+            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+
+            // Assert
+            Assert.AreEqual(_osmData, finder.Data);
+        }
+
+        [TestMethod()]
+        public void Constructor_WhenDataIsNull_ShouldThrowArgumentNullException()
+        {
+            // Arrange & Act
+            Action actual = () => new OsmEntityFinder(null);
+
+            // Assert
+            Assert.ThrowsException<ArgumentNullException>(actual);
         }
 
         [TestMethod()]
@@ -127,8 +139,10 @@ namespace OsmToolkit.FindersTests
         [TestMethod()]
         public void FindNearByPathDistanceTest()
         {
+            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+
             double lat = 40.7128, lon = -74.0060, range = 200;
-            var results = _finder.FindNearByPathDistance(lat, lon, range).ToList();
+            var results = finder.FindNearByPathDistance(lat, lon, range).ToList();
 
             var expectedIds = new[] { 1L, 2L, 3L, 10L, 101L, 102L, 110L, 201L };
 
