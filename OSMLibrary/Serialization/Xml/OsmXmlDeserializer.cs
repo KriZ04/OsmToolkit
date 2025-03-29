@@ -139,7 +139,7 @@ namespace OsmToolkit.Serialization.Xml
                 }
             }
 
-            var relation = new Relation(id, visible, version, changeset, timestamp, user, tags, members);
+            var relation = new Relation(id, visible, version, changeset, timestamp, user, members, tags);
 
             return relation;
         }
@@ -178,7 +178,7 @@ namespace OsmToolkit.Serialization.Xml
                 }
             }
 
-            var Way = new Way(id, visible, version, changeset, timestamp, user, tags, nodeRefs);
+            var Way = new Way(id, visible, version, changeset, timestamp, user, nodeRefs, tags);
 
             return Way;
         }
@@ -218,7 +218,7 @@ namespace OsmToolkit.Serialization.Xml
                 }
             }
 
-            var node = new Node(id, visible, version, changeset, timestamp, user, tags, lat, lon);
+            var node = new Node(id, visible, version, changeset, timestamp, user, lat, lon, tags);
             return node;
         }
         private static (long id, bool visible, int version, long changeset, DateTime timestamp, User user) ParseCommonEntityValues(XmlReader xmlReader)
