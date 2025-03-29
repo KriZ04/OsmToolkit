@@ -28,6 +28,13 @@ namespace OsmToolkit.Serialization.Xml
 
         public async Task<OsmData> DeserializeFromFileAsync(string path, CancellationToken cancellationToken = default)
         {
+            var fileExtension = path.Split('.').Last();
+
+            if (fileExtension != "osm" && fileExtension != "xml")
+            {
+                throw new ArgumentException($"{fileExtension} is invalid file format, must be 'osm' or 'xml'.", nameof(fileExtension));
+            }
+
             await using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 4096, useAsync: true);
             using var reader = new StreamReader(stream);
             return await DeserializeWithReaderAsync(reader, cancellationToken);

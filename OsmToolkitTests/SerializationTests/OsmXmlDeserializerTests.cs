@@ -13,12 +13,40 @@ namespace OsmToolkitTests.SerializationTests
     [TestClass]
     public class OsmXmlDeserializerTests
     {
+        private string _tempFilePath;
+
+        [TestInitialize]
+        public void Setup()
+        {
+            _tempFilePath = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".osm");
+
+            var osmContent = """
+                <osm version="0.6" generator="test" copyright="OSM" attribution="OSM Attribution" license="ODbL">
+                    <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
+                    <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321" />
+                </osm>
+                """;
+
+            File.WriteAllText(_tempFilePath, osmContent, Encoding.UTF8);
+
+        }
+
+        [TestCleanup]
+        public void Cleanup()
+        {
+            if (File.Exists(_tempFilePath))
+            {
+                File.Delete(_tempFilePath);
+            }
+        }
+
+        // Tests to DeserializeAsync
         [TestMethod]
         public async Task DeseralizeAsync_WhenValidOsmXmlProvided_ShouldCreateOsmHeaderAndBoundCorrectly() 
         {
             // Arrange
             const string xml = """
-            <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+            <osm version="0.6" generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
               <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
             </osm>
             """;
@@ -34,7 +62,7 @@ namespace OsmToolkitTests.SerializationTests
 
             Assert.AreEqual(0.6, result.Header.Version);
             Assert.AreEqual("TestGen", result.Header.Generator);
-            Assert.AreEqual("© OSM", result.Header.Copyright);
+            Assert.AreEqual("OSM", result.Header.Copyright);
             Assert.AreEqual("OSM Attribution", result.Header.AttributionUrl);
             Assert.AreEqual("ODbL", result.Header.LicenseUrl);
 
@@ -50,7 +78,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             const string xml = """
-            <osm generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+            <osm generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
               <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
             </osm>
             """;
@@ -67,7 +95,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             var xml = """
-            <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+            <osm version="0.6" generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
               <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
               <way id="1234" visible="true" version="2" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321">
                 <nd ref="1001"/>
@@ -97,7 +125,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             var xml = """
-                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                <osm version="0.6" generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
                   <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
                   <relation id="12345" visible="true" version="1" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321">
                     <member type="relation" ref="678" role="house"/>
@@ -138,7 +166,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             var xml = """
-                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                <osm version="0.6" generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
                   <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
                   <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
                     <tag k="some_key" v="a_value"/>
@@ -168,7 +196,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             var xml = """
-                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                <osm version="0.6" generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
                   <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
                   <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
                     <tag k="some_key" v=""/>
@@ -193,7 +221,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             var xml = """
-                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                <osm version="0.6" generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
                   <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
                   <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
                     <tag k="some_key"/>
@@ -218,7 +246,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             var xml = """
-                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                <osm version="0.6" generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
                   <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
                   <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
                     <tag k="" v="something"/>
@@ -237,7 +265,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             var xml = """
-                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                <osm version="0.6" generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
                   <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
                   <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
                     <tag v="something"/>
@@ -276,7 +304,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             var xml = """
-                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                <osm version="0.6" generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
                   <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
                     <tag k="some_key" v="a_value"/>
                   </node>
@@ -295,7 +323,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             var xml = """
-                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                <osm version="0.6" generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
                   <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" uid="54321" lat="10.1234567" lon="20.7654321">
                     <tag k="some_key" v="a_value"/>
                   </node>
@@ -314,7 +342,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             var xml = """
-                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                <osm version="0.6" generator="TestGen" copyright="OSM" attribution="OSM Attribution" license="ODbL">
                   <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" lat="10.1234567" lon="20.7654321">
                     <tag k="some_key" v="a_value"/>
                   </node>
@@ -326,5 +354,54 @@ namespace OsmToolkitTests.SerializationTests
             // Act & Assert
             await Assert.ThrowsExceptionAsync<InvalidDataException>(async () => await deserializer.DeserializeAsync(xml));
         }
+
+        // Tests to DeserialzeFromFileAsync
+        [TestMethod]
+        public async Task DeserializFromFileAsync_WhenFileExist_ShouldCreateCorrecly()
+        {
+            // Arrange
+            var file = _tempFilePath;
+
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act
+            var result = await deserializer.DeserializeFromFileAsync(file);
+
+            // Assert
+            Assert.IsNotNull(result);
+
+            Assert.AreEqual(0.6, result.Header.Version);
+            Assert.AreEqual("test", result.Header.Generator);
+            Assert.AreEqual("OSM", result.Header.Copyright);
+            Assert.AreEqual("OSM Attribution", result.Header.AttributionUrl);
+            Assert.AreEqual("ODbL", result.Header.LicenseUrl);
+        }
+
+        [TestMethod]
+        public async Task DeserializFromFileAsync_WhenFileDoesNotExist_ShouldThrowFileNotFoundException()
+        {
+            // Arrange
+            var nonExistingPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".osm");
+
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act && Assert
+            await Assert.ThrowsExceptionAsync<FileNotFoundException>(async () => await deserializer.DeserializeFromFileAsync(nonExistingPath));
+        }
+
+        [TestMethod]
+        public async Task DeserializFromFileAsync_WhenFileFormatIsInvalid_ShouldArgumentException()
+        {
+            // Arrange
+            var nonExistingPath = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".txt");
+
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act && Assert
+            await Assert.ThrowsExceptionAsync<ArgumentException>(async () => await deserializer.DeserializeFromFileAsync(nonExistingPath));
+        }
+
+        // DeserializeFromStreamAsync
+
     }
 }
