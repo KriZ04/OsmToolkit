@@ -24,6 +24,7 @@ namespace OsmToolkit.ModelTests
             Assert.AreEqual(header.AttributionUrl, "http://test_attr.org");
             Assert.AreEqual(header.LicenseUrl, "http://test_license.org");
         }
+        
 
         [TestMethod()]
         public void Constructor_WhenVersionIsZero_ShouldThrowArgumentOutOfRangeException()

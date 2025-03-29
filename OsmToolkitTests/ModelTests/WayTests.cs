@@ -39,6 +39,7 @@ namespace OsmToolkit.ModelTests
             Assert.AreEqual(2, way.NodeReferenceIds.Last());
             Assert.AreEqual("tertiary", way.Tags["highway"]);
         }
+        
 
         [TestMethod()]
         public void Constructor_WithoutTagsAndValidArguments_ShouldCreateWayWithEmptyTags()

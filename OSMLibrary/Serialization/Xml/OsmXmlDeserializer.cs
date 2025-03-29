@@ -92,11 +92,11 @@ namespace OsmToolkit.Serialization.Xml
                 }
             }
 
-            if(header is null)
+            if (header is null)
             {
                 throw new InvalidOperationException("<osm> header element not found.");
             }
-            if(bounds is null)
+            if (bounds is null)
             {
                 throw new InvalidOperationException("<bounds> element not found.");
             }
@@ -139,7 +139,7 @@ namespace OsmToolkit.Serialization.Xml
                 }
             }
 
-            var relation = new Relation(id, visible, version, changeset, timestamp, user, tags, members);
+            var relation = new Relation(id, visible, version, changeset, timestamp, user, members, tags);
 
             return relation;
         }
@@ -155,7 +155,7 @@ namespace OsmToolkit.Serialization.Xml
             {
                 while (await xmlReader.ReadAsync().ConfigureAwait(false))
                 {
-                    if (xmlReader.NodeType == XmlNodeType.EndElement && xmlReader.Name == "Way")
+                    if (xmlReader.NodeType == XmlNodeType.EndElement && xmlReader.Name == "way")
                         break;
 
                     if (xmlReader.NodeType == XmlNodeType.Element)
@@ -178,7 +178,7 @@ namespace OsmToolkit.Serialization.Xml
                 }
             }
 
-            var Way = new Way(id, visible, version, changeset, timestamp, user, tags, nodeRefs);
+            var Way = new Way(id, visible, version, changeset, timestamp, user, nodeRefs, tags);
 
             return Way;
         }
@@ -218,7 +218,7 @@ namespace OsmToolkit.Serialization.Xml
                 }
             }
 
-            var node = new Node(id, visible, version, changeset, timestamp, user, tags, lat, lon);
+            var node = new Node(id, visible, version, changeset, timestamp, user, lat, lon, tags);
             return node;
         }
         private static (long id, bool visible, int version, long changeset, DateTime timestamp, User user) ParseCommonEntityValues(XmlReader xmlReader)
@@ -229,7 +229,7 @@ namespace OsmToolkit.Serialization.Xml
             var changeset = ParseRequiredAttribute<long>(xmlReader, "changeset");
             var timestamp = ParseRequiredAttribute<DateTime>(xmlReader, "timestamp");
 
-            var userName = xmlReader.GetAttribute("user")?? throw new InvalidDataException($"Missing 'user' attribute in <{xmlReader.Name}>");
+            var userName = xmlReader.GetAttribute("user") ?? throw new InvalidDataException($"Missing 'user' attribute in <{xmlReader.Name}>");
 
             long uid = ParseRequiredAttribute<long>(xmlReader, "uid");
             User user = new User(uid, userName);
@@ -259,7 +259,7 @@ namespace OsmToolkit.Serialization.Xml
 
         private static OsmHeader ParseOsmHeader(XmlReader xmlReader)
         {
-            var version = double.TryParse(xmlReader.GetAttribute("version"), CultureInfo.InvariantCulture, out var v) ? v : 0;
+            var version = ParseRequiredAttribute<double>(xmlReader, "version");
 
             var generator = xmlReader.GetAttribute("generator");
             var copyright = xmlReader.GetAttribute("copyright");
@@ -271,13 +271,22 @@ namespace OsmToolkit.Serialization.Xml
         private static OsmCoordinateBounds ParseBounds(XmlReader xmlReader)
         {
             var minLat = ParseRequiredAttribute<double>(xmlReader, "minlat");
-            var maxLat = ParseRequiredAttribute<double>(xmlReader, "maxlat");
             var minLon = ParseRequiredAttribute<double>(xmlReader, "minlon");
+            var maxLat = ParseRequiredAttribute<double>(xmlReader, "maxlat");
             var maxLon = ParseRequiredAttribute<double>(xmlReader, "maxlon");
 
             return new OsmCoordinateBounds(minLat, minLon, maxLat, maxLon);
         }
-        private static T    ParseRequiredAttribute<T>(XmlReader xmlReader, string attributeName)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="xmlReader"></param>
+        /// <param name="attributeName"></param>
+        /// <returns></returns>
+        /// <exception cref="InvalidDataException">Thrown if missing attribute or if invalid format.</exception>
+        /// <exception cref="NotSupportedException"></exception>
+        private static T ParseRequiredAttribute<T>(XmlReader xmlReader, string attributeName)
         {
 
             var raw = xmlReader.GetAttribute(attributeName);
