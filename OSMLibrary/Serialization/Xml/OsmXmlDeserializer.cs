@@ -1,4 +1,6 @@
-﻿using OsmToolkit.Models;
+﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using OsmToolkit.Models;
 using OsmToolkit.Models.Enums;
 using OsmToolkit.Serialization.IO;
 using System;
@@ -21,10 +23,12 @@ namespace OsmToolkit.Serialization.Xml
 
     internal class OsmXmlDeserializer : IOsmXmlDeserializer
     {
+        private readonly ILogger<OsmXmlDeserializer> _logger;
         private readonly IFileProvider _fileProvider;
 
-        public OsmXmlDeserializer(IFileProvider? fileProvider = null)
+        public OsmXmlDeserializer(ILogger<OsmXmlDeserializer>? logger = null, IFileProvider? fileProvider = null)
         {
+            _logger = logger ?? new NullLogger<OsmXmlDeserializer>();
             _fileProvider = fileProvider ?? new FileProvider();
         }
 

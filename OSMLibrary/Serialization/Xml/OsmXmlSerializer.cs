@@ -1,4 +1,6 @@
-﻿using OsmToolkit.Models;
+﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
+using OsmToolkit.Models;
 using System;
 using System.Collections.Generic;
 using System.Formats.Asn1;
@@ -13,6 +15,12 @@ namespace OsmToolkit.Serialization.Xml
 {
     internal class OsmXmlSerializer : IOsmXmlSerializer
     {
+        private readonly ILogger<OsmXmlSerializer> _logger;
+
+        public OsmXmlSerializer(ILogger<OsmXmlSerializer>? logger = null)
+        {
+            _logger = logger ?? new NullLogger<OsmXmlSerializer>();
+        }
         public async Task<string> SerializeAsync(OsmData data, CancellationToken cancellationToken = default)
         {
             using var stringWriter = new StringWriter();
