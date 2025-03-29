@@ -15,7 +15,7 @@ namespace OsmToolkit
         /// <summary>
         /// <see cref="OsmHeader"/> describing header details for the OSM-data.
         /// </summary>
-        public OsmHeader Header { get; }
+        public OsmHeader Header { get; set;  }
         /// <summary>
         /// <see cref="OsmCoordinateBounds"/> set for the OSM-data.
         /// </summary>
