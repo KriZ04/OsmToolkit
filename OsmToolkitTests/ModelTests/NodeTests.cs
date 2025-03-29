@@ -22,7 +22,7 @@ namespace OsmToolkit.ModelTests
             var dateTime = new DateTime(2025, 1, 1, 12, 15, 30);
 
             // Act
-            Node node = new Node(1, true, 1, 1, dateTime, user, tags, 0, 0);
+            Node node = new Node(1, true, 1, 1, dateTime, user, 0, 0, tags);
 
             // Assert
             Assert.AreEqual(node.Id, 1);
@@ -66,7 +66,7 @@ namespace OsmToolkit.ModelTests
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new Node(1, true, 1, 1, DateTime.Now, user, null, -91, 0);
+            Action actual = () => new Node(1, true, 1, 1, DateTime.Now, user, -91, 0, null);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -79,7 +79,7 @@ namespace OsmToolkit.ModelTests
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new Node(1, true, 1, 1, DateTime.Now, user, null, 91, 0);
+            Action actual = () => new Node(1, true, 1, 1, DateTime.Now, user, 91, 0, null);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -92,7 +92,7 @@ namespace OsmToolkit.ModelTests
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new Node(1, true, 1, 1, DateTime.Now, user, null, 0, -181);
+            Action actual = () => new Node(1, true, 1, 1, DateTime.Now, user, 0, -181, null);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -105,7 +105,7 @@ namespace OsmToolkit.ModelTests
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new Node(1, true, 1, 1, DateTime.Now, user, null, 0, 181);
+            Action actual = () => new Node(1, true, 1, 1, DateTime.Now, user, 0, 181, null);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);

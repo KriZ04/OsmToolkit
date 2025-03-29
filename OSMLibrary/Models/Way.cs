@@ -33,7 +33,7 @@ namespace OsmToolkit.Models
         /// or if <paramref name="nodeReferenceIds"/> contains less than two elements.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="nodeReferenceIds"/> is <c>null</c>.</exception>
         public Way(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, List<long> nodeReferenceIds)
-            : this(id, visible, version, changeSet, timestamp, user, null, nodeReferenceIds) { }
+            : this(id, visible, version, changeSet, timestamp, user, nodeReferenceIds, tags: null) { }
 
         /// <summary>
         /// Initializes a new <see cref="Way"/> object with specified tags.
@@ -45,12 +45,12 @@ namespace OsmToolkit.Models
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
-        /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
+        /// <param name="tags"> Optional dictionary containing key-value string pairs used to attach metadata to the <see cref="OsmEntity"/>. If not provided or <c>null</c>, an empty dictionary is used by default. </param>
         /// <param name="nodeReferenceIds">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
         /// or if <paramref name="nodeReferenceIds"/> contains less than two elements.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="nodeReferenceIds"/> is <c>null</c>.</exception>
-        public Way(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, List<long> nodeReferenceIds)
+        public Way(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, List<long> nodeReferenceIds, Dictionary<string, string>? tags = null)
             : base(id, visible, version, changeSet, timestamp, user, tags)
         {
             if (nodeReferenceIds is null)
