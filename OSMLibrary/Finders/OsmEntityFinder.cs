@@ -112,7 +112,7 @@ namespace OsmToolkit.Finders
             // Dijkstra
             var visited = new HashSet<long>();
             var queue = new Queue<(long nodeId, double pathDistance)>();
-            var resultNodes = new List<Node>();
+            var resultNodes = new HashSet<Node>();
 
             queue.Enqueue((startNode.Id, 0));
             visited.Add(startNode.Id);
@@ -122,7 +122,8 @@ namespace OsmToolkit.Finders
                 var (currentId, currentDistance) = queue.Dequeue();
                 resultNodes.Add(nodeDict[currentId]);
 
-                if (!graph.ContainsKey(currentId)) continue;
+                if (!graph.ContainsKey(currentId)) 
+                    continue;
 
                 foreach (var (neighborId, edgeDistance) in graph[currentId])
                 {
@@ -137,7 +138,7 @@ namespace OsmToolkit.Finders
 
             var nodeIdsInRange = new HashSet<long>(resultNodes.Select(node => node.Id));
             var waysInRange = Data.Ways.Where(way => way.NodeReferenceIds.Any(id => nodeIdsInRange.Contains(id)));
-            var relationsInRange = Data.Relations.Where(relation => relation.Members.Any(member => nodeIdsInRange.Contains(member.ReferenceId))); // depends on your relation structure
+            var relationsInRange = Data.Relations.Where(relation => relation.Members.Any(member => nodeIdsInRange.Contains(member.ReferenceId)));
 
             return resultNodes.Cast<OsmEntity>().Concat(waysInRange).Concat(relationsInRange);
         }
@@ -151,21 +152,19 @@ namespace OsmToolkit.Finders
         /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that are within radius.</returns>
         public IEnumerable<OsmEntity> FindNearByRadius(double lat, double lon, double radiusMeters)
         {
-            List<OsmEntity> entities = new List<OsmEntity>();
-            entities.AddRange(Data.Nodes);
+            HashSet<Node> resultNodes = new HashSet<Node>();
 
-            List<OsmEntity> foundEntities = new List<OsmEntity>();
-
-            foreach (OsmEntity entity in entities)
+            foreach (Node node in Data.Nodes)
             {
-                if (entity is Node node)
-                {
-                    if (HaversineDistanceMeters(lat, lon, node.Latitude, node.Longitude) <= radiusMeters)
-                        foundEntities.Add(entity);
-                }
+                if (HaversineDistanceMeters(lat, lon, node.Latitude, node.Longitude) <= radiusMeters)
+                    resultNodes.Add(node);
             }
 
-            return foundEntities;
+            var nodeIdsInRange = new HashSet<long>(resultNodes.Select(node => node.Id));
+            var waysInRange = Data.Ways.Where(way => way.NodeReferenceIds.Any(id => nodeIdsInRange.Contains(id)));
+            var relationsInRange = Data.Relations.Where(relation => relation.Members.Any(member => nodeIdsInRange.Contains(member.ReferenceId)));
+
+            return resultNodes.Cast<OsmEntity>().Concat(waysInRange).Concat(relationsInRange);
         }
 
         private static double HaversineDistanceMeters(double lat1, double lon1, double lat2, double lon2)

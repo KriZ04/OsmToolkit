@@ -73,6 +73,9 @@ namespace OsmToolkit.FindersTests
             var wayFar = factory.CreateWay(991, true, 1, 99, DateTime.UtcNow, user,
                 new List<long> { nodeFar.Id, 7 });
 
+            var wayFar2 = factory.CreateWay(991, true, 1, 99, DateTime.UtcNow, user,
+                new List<long> { 8, 9 });
+
             // In-reach relation
             var relation = factory.CreateRelation(201, true, 1, 20, DateTime.UtcNow, user,
                 new List<Member>
@@ -99,7 +102,7 @@ namespace OsmToolkit.FindersTests
                 header,
                 bounds,
                 new[] { node1, node2, node3, node3_5, node4, node5, node6, nodeFar },
-                new[] { way, way102, way103, wayFar, way2 },
+                new[] { way, way102, way103, wayFar, wayFar2, way2 },
                 new[] { relation, relationFarChain, relationFar });
         }
 
@@ -237,7 +240,7 @@ namespace OsmToolkit.FindersTests
             double lat = 40.7128, lon = -74.0060, range = 200;
             var results = finder.FindNearByRadius(lat, lon, range).ToList();
 
-            var expectedIds = new[] { 1L, 2L, 3L, 10L };
+            var expectedIds = new[] { 1L, 2L, 3L, 10L, 101L, 110L };
 
             var unexpectedIds = new[] { 4L, 5L, 6L, 7L, 103L, 202L, 991L, 992L, 993L };
 
