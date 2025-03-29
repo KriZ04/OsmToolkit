@@ -12,19 +12,18 @@ namespace OsmToolkit.ModelTests
     public class OsmHeaderTests
     {
         [TestMethod()]
-        public void OsmHeader_ValidArguments_Success()
+        public void Constructor_WithValidArguments_ShouldCreateOsmHeader()
         {
             // Arrange & Act
-            try
-            {
-                OsmHeader header = new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
-                    "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", "http://opendatacommons.org/licenses/odbl/1-0/");
-            }
+            OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(header.Version, 0.4);
+            Assert.AreEqual(header.Generator, "test-generator");
+            Assert.AreEqual(header.Copyright, "test-copyright");
+            Assert.AreEqual(header.AttributionUrl, "http://test_attr.org");
+            Assert.AreEqual(header.LicenseUrl, "http://test_license.org");
+        }
             catch (ArgumentNullException)
             {
                 Assert.Fail();
@@ -32,69 +31,63 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void OsmHeader_VersionIsZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WhenVersionIsZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmHeader(0, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
-                    "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", "http://opendatacommons.org/licenses/odbl/1-0/");
+            Action actual = () => new OsmHeader(0, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
 
         [TestMethod()]
-        public void OsmHeader_VersionIsBelowZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WhenVersionIsNegative_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new OsmHeader(-1, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
-                    "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", "http://opendatacommons.org/licenses/odbl/1-0/");
+            Action actual = () => new OsmHeader(-1, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
         }
 
-        //[TestMethod()]
-        //public void OsmHeader_GeneratorIsNull_ThrowsArgumentNullException()
-        //{
-        //    // Arrange & Act
-        //    Action actual = () => new OsmHeader(0.4, null, "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", 
-        //        "http://opendatacommons.org/licenses/odbl/1-0/");
+        [TestMethod()]
+        public void Constructor_WhenGeneratorIsNull_ShouldCreateOsmHeaderWithEmptyGenerator()
+        {
+            // Arrange & Act
+            OsmHeader header = new OsmHeader(0.4, null, "test-copyright", "http://test_attr.org", "http://test_license.org");
 
-        //    // Assert
-        //    Assert.ThrowsException<ArgumentNullException>(actual);
-        //}
+            // Assert
+            Assert.AreEqual("", header.Generator);
+        }
 
-        //[TestMethod()]
-        //public void OsmHeader_CopyrightIsNull_ThrowsArgumentNullException()
-        //{
-        //    // Arrange & Act
-        //    Action actual = () => new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
-        //           null, "http://www.openstreetmap.org/copyright", "http://opendatacommons.org/licenses/odbl/1-0/");
+        [TestMethod()]
+        public void Constructor_WhenCopyrightIsNull_ShouldCreateOsmHeaderWithEmptyCopyright()
+        {
+            // Arrange & Act
+            OsmHeader header = new OsmHeader(0.4, "test-generator", null, "http://test_attr.org", "http://test_license.org");
 
-        //    // Assert
-        //    Assert.ThrowsException<ArgumentNullException>(actual);
-        //}
+            // Assert
+            Assert.AreEqual("", header.Copyright);
+        }
 
-        //[TestMethod()]
-        //public void OsmHeader_AttributionIsNull_ThrowsArgumentNullException()
-        //{
-        //    // Arrange & Act
-        //    Action actual = () => new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
-        //           "OpenStreetMap and contributors", null, "http://opendatacommons.org/licenses/odbl/1-0/");
+        [TestMethod()]
+        public void Constructor_WhenAttributionIsNull_ShouldCreateOsmHeaderWithEmptyAttribution()
+        {
+            // Arrange & Act
+            OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", null, "http://test_license.org");
 
-        //    // Assert
-        //    Assert.ThrowsException<ArgumentNullException>(actual);
-        //}
+            // Assert
+            Assert.AreEqual("", header.AttributionUrl);
+        }
 
-        //[TestMethod()]
-        //public void OsmHeader_LicenseIsNull_ThrowsArgumentNullException()
-        //{
-        //    // Arrange & Act
-        //    Action actual = () => new OsmHeader(0.4, "openstreetmap-cgimap 2.0.1 (3448783 spike-06.openstreetmap.org)",
-        //           "OpenStreetMap and contributors", "http://www.openstreetmap.org/copyright", null);
+        [TestMethod()]
+        public void Constructor_WhenLicenseIsNull_ShouldCreateOsmHeaderWithEmptyLicense()
+        {
+            // Arrange & Act
+            OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", null);
 
-        //    // Assert
-        //    Assert.ThrowsException<ArgumentNullException>(actual);
-        //}
+            // Assert
+            Assert.AreEqual("", header.LicenseUrl);
+        }
     }
 }

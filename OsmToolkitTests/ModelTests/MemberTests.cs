@@ -1,5 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OsmToolkit.Models;
+using OsmToolkit.Models.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,64 +13,59 @@ namespace OsmToolkit.ModelTests
     public class MemberTests
     {
         [TestMethod()]
-        public void Member_ValidArgumentsWithRole_Success()
+        public void Constructor_WithValidArguments_ShouldCreateMember()
         {
             // Arrange & Act
-            try
-            {
-                Member member = new Member(Models.Enums.ReferenceType.node, 1, "from");
-            }
+
+            Member member = new Member(ReferenceType.node, 1, "from");
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
+
+            Assert.AreEqual(ReferenceType.node, member.Type);
+            Assert.AreEqual(member.ReferenceId, 1);
+            Assert.AreEqual(member.Role, "from");
+        }
         }
 
         [TestMethod()]
-        public void Member_ValidArgumentsWithRoleAsNull_Success()
+        public void Constructor_WithValidArgumentsAndRoleAsNull_ShouldCreateMember()
         {
             // Arrange & Act
-            try
-            {
-                Member member = new Member(Models.Enums.ReferenceType.node, 1, null);
-            }
+            Member member = new Member(ReferenceType.node, 1, null);
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(ReferenceType.node, member.Type);
+            Assert.AreEqual(member.ReferenceId, 1);
+            Assert.AreEqual(member.Role, string.Empty);
         }
+
         [TestMethod()]
-        public void Member_RoleAsNull_SetsToEmptyString()
+        public void Constructor_WithRoleAsNull_ShouldSetRoleToEmptyString()
         {
             // Arrange & Act
-            Member member = new Member(Models.Enums.ReferenceType.node, 1, null);
+            Member member = new Member(ReferenceType.node, 1, null);
 
             // Assert
             Assert.AreEqual(string.Empty, member.Role);
         }
 
         [TestMethod()]
-        public void Member_ValidArgumentsWithoutRole_Success()
+        public void Constrctor_WithValidArgumentsWithoutRole_ShouldCreateMember()
         {
             // Arrange & Act
-            try
-            {
-                Member member = new Member(Models.Enums.ReferenceType.node, 1);
-            }
+            Member member = new Member(ReferenceType.node, 1);
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(ReferenceType.node, member.Type);
+            Assert.AreEqual(member.ReferenceId, 1);
+            Assert.AreEqual(member.Role, string.Empty);
         }
 
         [TestMethod()]
-        public void Member_ReferenceIdEqualToZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WhenReferenceIdIsZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new Member(Models.Enums.ReferenceType.node, 0, "from");
+            Action actual = () => new Member(ReferenceType.node, 0, "from");
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
@@ -77,10 +73,10 @@ namespace OsmToolkit.ModelTests
 
 
         [TestMethod()]
-        public void Member_ReferenceIdBelowZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WhenReferenceIdIsNegative_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
-            Action actual = () => new Member(Models.Enums.ReferenceType.node, -1, "from");
+            Action actual = () => new Member(ReferenceType.node, -1, "from");
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);

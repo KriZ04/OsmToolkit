@@ -35,7 +35,7 @@ namespace OsmToolkit.Models
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="referenceId"/> is less than or equal to 0.</exception>
         public Member(ReferenceType type, long referenceId)
         {
-            if (referenceId < 1)
+            if (referenceId <= 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(referenceId), $"{referenceId} cannot be equal to or less than 0.");
             }

@@ -12,9 +12,10 @@ namespace OsmToolkit.ModelTests
     public class RelationTests
     {
         private User GetTestUser() => new User(1, "username");
+        private readonly DateTime _testTime = new DateTime(2025, 1, 1, 12, 15, 30);
 
         [TestMethod()]
-        public void Relation_ValidArgumentsWithTags_Success()
+        public void Constructor_WithTagsAndValidArguments_ShouldCreateRelationWithTags()
         {
             // Arrange
             User user = GetTestUser();
@@ -23,15 +24,18 @@ namespace OsmToolkit.ModelTests
             members.Add(new Member(Models.Enums.ReferenceType.node, 2, "from"));
 
             // Act
-            try
-            {
-                Relation relation = new Relation(1, true, 1, 1, DateTime.Now, user, tags, members);
-            }
+            Relation relation = new Relation(1, true, 1, 1, _testTime, user, tags, members);
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(1, relation.Id);
+            Assert.IsTrue(relation.Visible);
+            Assert.AreEqual(1, relation.Version);
+            Assert.AreEqual(1, relation.ChangeSet);
+            Assert.AreEqual(_testTime, relation.Timestamp);
+            Assert.AreEqual(user, relation.User);
+            Assert.AreEqual(members[0], relation.Members[0]);
+            Assert.AreEqual("restaurant", relation.Tags["amenity"]);
+        }
             catch (ArgumentNullException)
             {
                 Assert.Fail();
@@ -39,7 +43,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void Relation_ValidArgumentsWithoutTags_Success()
+        public void Constructor_WithoutTagsAndValidArguments_ShouldCreateRelationWithEmptyTags()
         {
             // Arrange
             User user = GetTestUser();
@@ -47,46 +51,62 @@ namespace OsmToolkit.ModelTests
             members.Add(new Member(Models.Enums.ReferenceType.node, 2, "from"));
 
             // Act
-            try
-            {
-                Relation relation = new Relation(1, true, 1, 1, DateTime.Now, user, members);
-            }
+            Relation relation = new Relation(1, true, 1, 1, _testTime, user, members);
+
             // Assert
-            catch (ArgumentOutOfRangeException)
-            {
-                Assert.Fail();
-            }
-            catch (ArgumentNullException)
-            {
-                Assert.Fail();
-            }
+            Assert.AreEqual(1, relation.Id);
+            Assert.IsTrue(relation.Visible);
+            Assert.AreEqual(1, relation.Version);
+            Assert.AreEqual(1, relation.ChangeSet);
+            Assert.AreEqual(_testTime, relation.Timestamp);
+            Assert.AreEqual(user, relation.User);
+            Assert.AreEqual(members[0], relation.Members[0]);
+            Assert.IsNotNull(relation.Tags);
         }
 
         [TestMethod()]
-        public void Relation_MemberListIsNull_ThrowsArgumentNullException()
+        public void Constructor_WhenMemberListIsNull_ShouldThrowArgumentNullException()
         {
             // Arrange
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new Relation(1, true, 1, 1, DateTime.Now, user, null);
+            Action actual = () => new Relation(1, true, 1, 1, _testTime, user, null);
 
             // Assert
             Assert.ThrowsException<ArgumentNullException>(actual);
         }
 
         [TestMethod()]
-        public void Relation_LessThanOneElementInMemberList_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WithLessThanOneElementInMemberList_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange
             User user = GetTestUser();
             List<Member> members = new List<Member>();
 
             // Act
-            Action actual = () => new Relation(1, true, 1, 1, DateTime.Now, user, members);
+            Action actual = () => new Relation(1, true, 1, 1, _testTime, user, members);
 
             // Assert
             Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
+        }
+
+        [TestMethod()]
+        public void Members_AddValidMemberToExistingRelation_ShouldIncreaseCountAndContainNewMember()
+        {
+            // Arrange
+            User user = GetTestUser();
+            List<Member> members = new List<Member>();
+            members.Add(new Member(Models.Enums.ReferenceType.node, 2, "from"));
+            var member1 = new Member(Models.Enums.ReferenceType.way, 3, "via");
+
+            // Act
+            Relation relation = new Relation(1, true, 1, 1, _testTime, user, members);
+            relation.Members.Add(member1);
+
+            // Assert
+            CollectionAssert.Contains(relation.Members.ToList(), member1);
+            Assert.AreEqual(2, relation.Members.Count);
         }
     }
 }
