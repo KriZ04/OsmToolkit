@@ -473,6 +473,47 @@ namespace OsmToolkitTests.SerializationTests
         }
 
         // DeserializeFromStreamAsync
+        [TestMethod]
+        public async Task DeserializeFromStreamAsync_WithValidXmlStream_ShouldReturnOsmData()
+        {
+            // Arrange
+            var xml = """
+                <osm version="0.6" generator="test" copyright="OSM" attribution="OSM Attribution" license="ODbL">
+                    <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
+                    <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321" />
+                </osm>
+                """;
+
+            var bytes = Encoding.UTF8.GetBytes(xml);
+            using var stream = new MemoryStream(bytes);
+
+            var deserializer = new OsmXmlDeserializer();
+
+            // Act
+            var result = await deserializer.DeserializeFromStreamAsync(stream);
+
+            // Assert
+            Assert.IsNotNull(result);
+
+            Assert.AreEqual(0.6, result.Header.Version);
+            Assert.AreEqual("test", result.Header.Generator);
+            Assert.AreEqual("OSM", result.Header.Copyright);
+            Assert.AreEqual("OSM Attribution", result.Header.AttributionUrl);
+            Assert.AreEqual("ODbL", result.Header.LicenseUrl);
+        }
+
+        [TestMethod]
+        public async Task DeserializeFromStreamAsync_WithInvalidXml_ShouldThrowXmlException()
+        {
+            // Arrange
+            var invalidXml = "<osm><node></osm>"; 
+            var stream = new MemoryStream(Encoding.UTF8.GetBytes(invalidXml));
+            var deserializer = new OsmXmlDeserializer();
+
+            // Act & Assert
+            await Assert.ThrowsExceptionAsync<InvalidDataException>(() =>
+                deserializer.DeserializeFromStreamAsync(stream));
+        }
 
     }
 }
