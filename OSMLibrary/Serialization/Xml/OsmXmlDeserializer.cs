@@ -155,7 +155,7 @@ namespace OsmToolkit.Serialization.Xml
             {
                 while (await xmlReader.ReadAsync().ConfigureAwait(false))
                 {
-                    if (xmlReader.NodeType == XmlNodeType.EndElement && xmlReader.Name == "Way")
+                    if (xmlReader.NodeType == XmlNodeType.EndElement && xmlReader.Name == "way")
                         break;
 
                     if (xmlReader.NodeType == XmlNodeType.Element)
@@ -229,7 +229,7 @@ namespace OsmToolkit.Serialization.Xml
             var changeset = ParseRequiredAttribute<long>(xmlReader, "changeset");
             var timestamp = ParseRequiredAttribute<DateTime>(xmlReader, "timestamp");
 
-            var userName = xmlReader.GetAttribute("user")?? throw new InvalidDataException($"Missing 'user' attribute in <{xmlReader.Name}>");
+            var userName = xmlReader.GetAttribute("user") ?? throw new InvalidDataException($"Missing 'user' attribute in <{xmlReader.Name}>");
 
             long uid = ParseRequiredAttribute<long>(xmlReader, "uid");
             User user = new User(uid, userName);
@@ -259,7 +259,7 @@ namespace OsmToolkit.Serialization.Xml
 
         private static OsmHeader ParseOsmHeader(XmlReader xmlReader)
         {
-            var version = double.TryParse(xmlReader.GetAttribute("version"), CultureInfo.InvariantCulture, out var v) ? v : 0;
+            var version = double.TryParse(xmlReader.GetAttribute("version"), CultureInfo.InvariantCulture, out var v) ? v : throw new InvalidDataException($"Invalid 'version' attribute in <{xmlReader.Name}>");
 
             var generator = xmlReader.GetAttribute("generator");
             var copyright = xmlReader.GetAttribute("copyright");

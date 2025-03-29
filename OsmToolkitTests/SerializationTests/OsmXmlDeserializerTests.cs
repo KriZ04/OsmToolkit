@@ -147,6 +147,94 @@ namespace OsmToolkitTests.SerializationTests
         }
 
         [TestMethod]
+        public async Task DeserializeAsync_WhenTagValueIsEmpty_ShouldParseNode()
+        {
+            // Arrange
+            var xml = """
+                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                  <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
+                  <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
+                    <tag k="some_key" v=""/>
+                  </node>
+                </osm>
+                """;
+
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act
+            var result = await deserializer.DeserializeAsync(xml);
+
+            var node = result.Nodes.First();
+            var tags = node.Tags;
+
+            // Assert
+            Assert.AreEqual("", node.Tags["some_key"]);
+        }
+
+        [TestMethod]
+        public async Task DeserializeAsync_WhenTagValueIsNull_ShouldParseNode()
+        {
+            // Arrange
+            var xml = """
+                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                  <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
+                  <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
+                    <tag k="some_key"/>
+                  </node>
+                </osm>
+                """;
+
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act
+            var result = await deserializer.DeserializeAsync(xml);
+
+            var node = result.Nodes.First();
+            var tags = node.Tags;
+
+            // Assert
+            Assert.AreEqual("", node.Tags["some_key"]);
+        }
+
+        [TestMethod]
+        public async Task DeserializeAsync_WhenTagKeyIsEmpty_ShouldParseNode()
+        {
+            // Arrange
+            var xml = """
+                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                  <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
+                  <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
+                    <tag k="" v="something"/>
+                  </node>
+                </osm>
+                """;
+
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act & Assert
+            await Assert.ThrowsExceptionAsync<InvalidDataException>(async () => await deserializer.DeserializeAsync(xml));
+        }
+
+        [TestMethod]
+        public async Task DeserializeAsync_WhenTagKeyIsNull_ShouldParseNode()
+        {
+            // Arrange
+            var xml = """
+                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                  <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
+                  <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
+                    <tag v="something"/>
+                  </node>
+                </osm>
+                """;
+
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act & Assert
+            await Assert.ThrowsExceptionAsync<InvalidDataException>(async () => await deserializer.DeserializeAsync(xml));
+        }
+
+        [TestMethod]
         public async Task DeserializeAsync_WhenOsmHeaderIsMissing_ShouldThrowInvalidOperationException()
         {
             // Arrange
@@ -183,6 +271,43 @@ namespace OsmToolkitTests.SerializationTests
             // Act & Assert
             await Assert.ThrowsExceptionAsync<InvalidOperationException>(async () => await deserializer.DeserializeAsync(xml));
 
+        }
+
+        [TestMethod]
+        public async Task DeserializeAsync_WhenUserIsMissing_ShouldThrowInvalidDataException()
+        {
+            // Arrange
+            var xml = """
+                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                  <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" uid="54321" lat="10.1234567" lon="20.7654321">
+                    <tag k="some_key" v="a_value"/>
+                  </node>
+                </osm>
+                """;
+
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act & Assert
+            await Assert.ThrowsExceptionAsync<InvalidDataException>(async () => await deserializer.DeserializeAsync(xml));
+
+        }
+
+        [TestMethod]
+        public async Task DeserializeAsync_WhenUserIdIsMissing_ShouldThrowInvalidDataException()
+        {
+            // Arrange
+            var xml = """
+                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                  <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" lat="10.1234567" lon="20.7654321">
+                    <tag k="some_key" v="a_value"/>
+                  </node>
+                </osm>
+                """;
+
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act & Assert
+            await Assert.ThrowsExceptionAsync<InvalidDataException>(async () => await deserializer.DeserializeAsync(xml));
         }
     }
 }
