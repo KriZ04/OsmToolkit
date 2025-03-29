@@ -36,11 +36,7 @@ namespace OsmToolkit.ModelTests
             Assert.AreEqual(members[0], relation.Members[0]);
             Assert.AreEqual("restaurant", relation.Tags["amenity"]);
         }
-            catch (ArgumentNullException)
-            {
-                Assert.Fail();
-            }
-        }
+        
 
         [TestMethod()]
         public void Constructor_WithoutTagsAndValidArguments_ShouldCreateRelationWithEmptyTags()

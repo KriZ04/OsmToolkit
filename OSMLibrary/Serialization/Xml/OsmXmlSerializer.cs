@@ -125,7 +125,7 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteAttributeStringAsync(null, "user", null, way.User.Name.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "uid", null, way.User.Id.ToString());
 
-            foreach (var nodeIdRef in way.NodeIdReferences)
+            foreach (var nodeIdRef in way.NodeReferenceIds)
             {
                 await xmlWriter.WriteStartElementAsync(null, "nd", null);
                 await xmlWriter.WriteAttributeStringAsync(null, "ref", null, nodeIdRef.ToString());

@@ -40,11 +40,7 @@ namespace OsmToolkit.ModelTests
             Assert.AreEqual("tertiary", way.Tags["highway"]);
 
         }
-            catch (ArgumentNullException)
-            {
-                Assert.Fail();
-            }
-        }
+        
 
         [TestMethod()]
         public void Constructor_WithoutTagsAndValidArguments_ShouldCreateWayWithEmptyTags()

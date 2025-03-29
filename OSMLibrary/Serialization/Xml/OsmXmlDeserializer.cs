@@ -271,8 +271,8 @@ namespace OsmToolkit.Serialization.Xml
         private static OsmCoordinateBounds ParseBounds(XmlReader xmlReader)
         {
             var minLat = ParseRequiredAttribute<double>(xmlReader, "minlat");
-            var maxLat = ParseRequiredAttribute<double>(xmlReader, "maxlat");
             var minLon = ParseRequiredAttribute<double>(xmlReader, "minlon");
+            var maxLat = ParseRequiredAttribute<double>(xmlReader, "maxlat");
             var maxLon = ParseRequiredAttribute<double>(xmlReader, "maxlon");
 
             return new OsmCoordinateBounds(minLat, minLon, maxLat, maxLon);

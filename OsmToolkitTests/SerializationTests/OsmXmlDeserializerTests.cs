@@ -70,8 +70,8 @@ namespace OsmToolkitTests.SerializationTests
 
             // Assert
             Assert.AreEqual(1234, way.Id);
-            Assert.AreEqual(1001, way.NodeIdReferences.First());
-            Assert.AreEqual(1002, way.NodeIdReferences[1]);
+            Assert.AreEqual(1001, way.NodeReferenceIds.First());
+            Assert.AreEqual(1002, way.NodeReferenceIds[1]);
             Assert.AreEqual("highway", way.Tags.First().Key);
             Assert.AreEqual("residential", way.Tags.First().Value);
         }
