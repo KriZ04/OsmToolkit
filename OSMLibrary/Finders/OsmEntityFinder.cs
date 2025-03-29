@@ -9,7 +9,7 @@ using System.Xml.Linq;
 namespace OsmToolkit.Finders
 {
     /// <summary>
-    /// Used for searching for specific <see cref="OsmEntity"/> instances in an <see cref="OsmData"/> instance.
+    /// Used for finding specific <see cref="OsmEntity"/> instances in an <see cref="OsmData"/> instance.
     /// </summary>
     public class OsmEntityFinder : IOsmFinder<OsmEntity>
     {
@@ -34,7 +34,7 @@ namespace OsmToolkit.Finders
         /// <summary>
         /// Finds <see cref="OsmEntity"/> instances that contain a specified tag by only key.
         /// </summary>
-        /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c>  or an empty string.</param>
+        /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c> or an empty string.</param>
         /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that contain the specified tag.</returns>
         /// <exception cref="ArgumentException">Throws if <paramref name="key"/> is <c>null</c> or an empty string.</exception>
         public IEnumerable<OsmEntity> FindByTag(string key)
@@ -48,9 +48,9 @@ namespace OsmToolkit.Finders
         /// <summary>
         /// Finds <see cref="OsmEntity"/> instances that contain a specified tag by key and value.
         /// </summary>
-        /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c>  or an empty string.</param>
+        /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c> or an empty string.</param>
         /// <param name="value">The value describing the corresponding metadata, can be <c>null</c>.</param>
-        /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that contain the specified tag.</returns>
+        /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that contain the specified tag and value.</returns>
         /// <exception cref="ArgumentException">Throws if <paramref name="key"/> is <c>null</c> or an empty string.</exception>
         public IEnumerable<OsmEntity> FindByTag(string key, string? value = null)
         {
