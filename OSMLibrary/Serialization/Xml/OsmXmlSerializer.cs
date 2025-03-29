@@ -35,7 +35,7 @@ namespace OsmToolkit.Serialization.Xml
 
         private async Task SerializeWithWriterAsync(OsmData data, TextWriter writer, CancellationToken cancellationToken)
         {
-            data = SortOsmData(data);
+            //data = SortOsmData(data);
             var settings = new XmlWriterSettings
             {
                 Indent = true,

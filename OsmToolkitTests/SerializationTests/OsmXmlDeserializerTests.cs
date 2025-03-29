@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml;
 
 namespace OsmToolkitTests.SerializationTests
 {
@@ -13,7 +14,7 @@ namespace OsmToolkitTests.SerializationTests
     public class OsmXmlDeserializerTests
     {
         [TestMethod]
-        public async Task DeserializeAsync_CreatesOsmHeaderCorrectly()
+        public async Task DeseralizeAsync_WhenValidOsmXmlProvided_ShouldCreateOsmHeaderAndBoundCorrectly() 
         {
             // Arrange
             const string osmXml = """
@@ -38,10 +39,14 @@ namespace OsmToolkitTests.SerializationTests
             Assert.AreEqual("ODbL", result.Header.LicenseUrl);
 
             Assert.AreEqual(10.0, result.Bounds.MinimumLatitude);
+            Assert.AreEqual(20.0, result.Bounds.MinimumLongitude);
+            Assert.AreEqual(11.0, result.Bounds.MaximumLatitude);
+            Assert.AreEqual(21.0, result.Bounds.MaximumLongitude);
+
         }
 
         [TestMethod]
-        public async Task ParseWay_ValidXml_ParsesCorrectly()
+        public async Task DeserializeAsync_WhenValidOsmXmlWithWayProvided_ShouldParseWayCorrectly() 
         {
             // Arrange
             var xml = """
@@ -71,7 +76,7 @@ namespace OsmToolkitTests.SerializationTests
             Assert.AreEqual("residential", way.Tags.First().Value);
         }
         [TestMethod]
-        public async Task ParseRelation_ValidXml_ParsesCorrectly()
+        public async Task DeserializeAsync_WhenValidOsmXmlWithRelationProvided_ShouldParseRelationCorrectly() 
         {
             // Arrange
             var xml = """
@@ -112,7 +117,7 @@ namespace OsmToolkitTests.SerializationTests
             Assert.AreEqual("other_value", tags.Last().Value);
         }
         [TestMethod]
-        public async Task ParseNode_ValidXml_ParsesCorrectly()
+        public async Task DeserializerAsync_WhenValidOsmXmlProvided_ShouldParseNodeCorrectly()
         {
             // Arrange
             var xml = """
@@ -139,6 +144,45 @@ namespace OsmToolkitTests.SerializationTests
 
             Assert.AreEqual("some_key", tags.First().Key);
             Assert.AreEqual("a_value", tags.First().Value);
+        }
+
+        [TestMethod]
+        public async Task DeserializeAsync_WhenOsmHeaderIsMissing_ShouldThrowInvalidOperationException()
+        {
+            // Arrange
+            var xml = """
+                <root>
+                  <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
+                  <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
+                    <tag k="some_key" v="a_value"/>
+                  </node>
+                </root>
+                """;
+            
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act & Assert
+            await Assert.ThrowsExceptionAsync<InvalidOperationException>(async () => await deserializer.DeserializeAsync(xml)); 
+
+         }
+
+        [TestMethod]
+        public async Task DeserializeAsync_WhenBoundIsMissing_ShouldThrowInvalidOperationException()
+        {
+            // Arrange
+            var xml = """
+                <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+                  <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="tester" uid="54321" lat="10.1234567" lon="20.7654321">
+                    <tag k="some_key" v="a_value"/>
+                  </node>
+                </osm>
+                """;
+
+            OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
+
+            // Act & Assert
+            await Assert.ThrowsExceptionAsync<InvalidOperationException>(async () => await deserializer.DeserializeAsync(xml));
+
         }
     }
 }

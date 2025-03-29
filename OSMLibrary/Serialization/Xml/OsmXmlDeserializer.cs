@@ -92,11 +92,11 @@ namespace OsmToolkit.Serialization.Xml
                 }
             }
 
-            if(header is null)
+            if (header is null)
             {
                 throw new InvalidOperationException("<osm> header element not found.");
             }
-            if(bounds is null)
+            if (bounds is null)
             {
                 throw new InvalidOperationException("<bounds> element not found.");
             }
