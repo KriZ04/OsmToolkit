@@ -8,9 +8,21 @@ using System.Xml.Linq;
 
 namespace OsmToolkit.Finders
 {
+    /// <summary>
+    /// Used for searching for specific <see cref="OsmEntity"/> instances in an <see cref="OsmData"/> instance.
+    /// </summary>
     public class OsmEntityFinder : IOsmFinder<OsmEntity>
     {
-        public OsmData Data { get; set; }
+        /// <summary>
+        /// <see cref="OsmData"/> for <see cref="OsmEntityFinder"/> to use and search through.
+        /// </summary>
+        public OsmData Data { get; }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OsmEntityFinder"/> class.
+        /// </summary>
+        /// <param name="data">Data for <see cref="OsmEntityFinder"/> to use and search through.</param>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
         public OsmEntityFinder(OsmData data) 
         {
             if (data == null) 
@@ -18,6 +30,13 @@ namespace OsmToolkit.Finders
 
             Data = data;
         }
+
+        /// <summary>
+        /// Finds <see cref="OsmEntity"/> instances that contain a specified tag by only key.
+        /// </summary>
+        /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c>  or an empty string.</param>
+        /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that contain the specified tag.</returns>
+        /// <exception cref="ArgumentException">Throws if <paramref name="key"/> is <c>null</c> or an empty string.</exception>
         public IEnumerable<OsmEntity> FindByTag(string key)
         {
             if (string.IsNullOrEmpty(key))
@@ -26,6 +45,13 @@ namespace OsmToolkit.Finders
             return FindByTag(key, null);
         }
 
+        /// <summary>
+        /// Finds <see cref="OsmEntity"/> instances that contain a specified tag by key and value.
+        /// </summary>
+        /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c>  or an empty string.</param>
+        /// <param name="value">The value describing the corresponding metadata, can be <c>null</c>.</param>
+        /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that contain the specified tag.</returns>
+        /// <exception cref="ArgumentException">Throws if <paramref name="key"/> is <c>null</c> or an empty string.</exception>
         public IEnumerable<OsmEntity> FindByTag(string key, string? value = null)
         {
             if (string.IsNullOrEmpty(key))
@@ -47,6 +73,13 @@ namespace OsmToolkit.Finders
             return foundEntities;
         }
 
+        /// <summary>
+        /// Finds <see cref="OsmEntity"/> instances that are within a specified path distance, based on a specified coordinate.
+        /// </summary>
+        /// <param name="lat">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
+        /// <param name="lon">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
+        /// <param name="distanceMeters">Distance in meters for <see cref="OsmEntityFinder"/> to search within.</param>
+        /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that are within path distance.</returns>
         public IEnumerable<OsmEntity> FindNearByPathDistance(double lat, double lon, double distanceMeters)
         {
             var nodeDict = Data.Nodes.ToDictionary(node => node.Id);
@@ -109,6 +142,13 @@ namespace OsmToolkit.Finders
             return resultNodes.Cast<OsmEntity>().Concat(waysInRange).Concat(relationsInRange);
         }
 
+        /// <summary>
+        /// Finds <see cref="OsmEntity"/> instances that are within a specified radius, based on a specifed coordinate.
+        /// </summary>
+        /// <param name="lat">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
+        /// <param name="lon">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
+        /// <param name="radiusMeters">Radius in meters for <see cref="OsmEntityFinder"/> to search within.</param>
+        /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that are within radius.</returns>
         public IEnumerable<OsmEntity> FindNearByRadius(double lat, double lon, double radiusMeters)
         {
             List<OsmEntity> entities = new List<OsmEntity>();
