@@ -25,7 +25,7 @@ namespace OsmToolkit.ModelTests
             nodeReferenceIds.Add(2);
 
             // Act
-            Way way = new Way(1, true, 1, 1, _testTime, user, tags, nodeReferenceIds);
+            Way way = new Way(1, true, 1, 1, _testTime, user, nodeReferenceIds, tags);
 
             // Assert
             Assert.AreEqual(1, way.Id);
