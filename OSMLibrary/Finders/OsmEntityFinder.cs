@@ -74,7 +74,7 @@ namespace OsmToolkit.Finders
         }
 
         /// <summary>
-        /// Finds <see cref="OsmEntity"/> instances that are within a specified path distance, based on a specified coordinate.
+        /// Finds <see cref="OsmEntity"/> instances from a specified coordinate that are within a specified path distance.
         /// </summary>
         /// <param name="lat">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="lon">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
@@ -143,7 +143,7 @@ namespace OsmToolkit.Finders
         }
 
         /// <summary>
-        /// Finds <see cref="OsmEntity"/> instances that are within a specified radius, based on a specifed coordinate.
+        /// Finds <see cref="OsmEntity"/> instances from a specified coordinate that are within a specified radius.
         /// </summary>
         /// <param name="lat">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="lon">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>

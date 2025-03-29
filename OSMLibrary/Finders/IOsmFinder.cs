@@ -29,7 +29,7 @@ namespace OsmToolkit.Finders
         IEnumerable<T> FindByTag(string key, string? value = null);
 
         /// <summary>
-        /// Finds <typeparamref name="T"/> instances that are within a specified path distance, based on a specified coordinate.
+        /// Finds <typeparamref name="T"/> instances from a specified coordinate that are within a specified path distance.
         /// </summary>
         /// <param name="lat">Latitude for <see cref="IOsmFinder{T}"/> to search from.</param>
         /// <param name="lon">Longitude for <see cref="IOsmFinder{T}"/> to search from.</param>
@@ -38,7 +38,7 @@ namespace OsmToolkit.Finders
         IEnumerable<T> FindNearByPathDistance(double lat, double lon, double distanceMeters);
 
         /// <summary>
-        /// Finds <typeparamref name="T"/> instances that are within a specified radius, based on a specifed coordinate.
+        /// Finds <typeparamref name="T"/> instances from a specified coordinate that are within a specified radius.
         /// </summary>
         /// <param name="lat">Latitude for <see cref="IOsmFinder{T}"/> to search from.</param>
         /// <param name="lon">Longitude for <see cref="IOsmFinder{T}"/> to search from.</param>
