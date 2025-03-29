@@ -28,10 +28,10 @@ namespace OsmToolkit.FindersTests
 
             // In-reach nodes
             var node1 = factory.CreateNode(1, true, 1, 1, DateTime.UtcNow, user,
-                new Dictionary<string, string> { { "highway", "traffic_signals" } }, 40.7128, -74.0060);
+                40.7128, -74.0060, new Dictionary<string, string> { { "highway", "traffic_signals" } });
 
             var node2 = factory.CreateNode(2, true, 1, 2, DateTime.UtcNow, user,
-                new Dictionary<string, string> { { "amenity", "bar" } }, 40.7130, -74.0058);
+                40.7130, -74.0058, new Dictionary<string, string> { { "amenity", "bar" } });
 
             var node3 = factory.CreateNode(3, true, 1, 3, DateTime.UtcNow, user,
                 40.7135, -74.0050);
@@ -47,28 +47,27 @@ namespace OsmToolkit.FindersTests
                 40.7220, -73.9980);
 
             var node6 = factory.CreateNode(6, true, 1, 6, DateTime.UtcNow, user,
-                new Dictionary<string, string> { { "name", "Node Six" } }, 40.7250, -73.9950);
+                40.7250, -73.9950, new Dictionary<string, string> { { "name", "Node Six" } });
 
             // Far disconnected node
             var nodeFar = factory.CreateNode(990, true, 1, 99, DateTime.UtcNow, user,
-                new Dictionary<string, string> { { "name", "FarAway" } }, 41.5, -74.5);
+                41.5, -74.5, new Dictionary<string, string> { { "name", "FarAway" } });
 
             // Way within reach
             var way = factory.CreateWay(101, true, 1, 10, DateTime.UtcNow, user,
-                new Dictionary<string, string> { { "highway", "residential" } },
-                new List<long> { node1.Id, node2.Id, node3.Id });
+                new List<long> { node1.Id, node2.Id, node3.Id }, new Dictionary<string, string> { { "highway", "residential" } });
 
             var way2 = factory.CreateWay(110, true, 1, 10, DateTime.UtcNow, user,
-                new Dictionary<string, string> { { "highway", "residential" } },
-                new List<long> { node3.Id, node3_5.Id});
+                new List<long> { node3.Id, node3_5.Id}, 
+                new Dictionary<string, string> { { "highway", "residential" } });
 
             // Way connecting to far but distant nodes
             var way102 = factory.CreateWay(102, true, 1, 11, DateTime.UtcNow, user,
                 new List<long> { node3.Id, node4.Id, node5.Id });
 
             var way103 = factory.CreateWay(103, true, 1, 12, DateTime.UtcNow, user,
-                new Dictionary<string, string> { { "highway", "service" } },
-                new List<long> { node5.Id, node6.Id });
+                new List<long> { node5.Id, node6.Id },
+                new Dictionary<string, string> { { "highway", "service" } });
 
             // Truly far way
             var wayFar = factory.CreateWay(991, true, 1, 99, DateTime.UtcNow, user,
@@ -76,25 +75,25 @@ namespace OsmToolkit.FindersTests
 
             // In-reach relation
             var relation = factory.CreateRelation(201, true, 1, 20, DateTime.UtcNow, user,
-                new Dictionary<string, string> { { "type", "route" } },
                 new List<Member>
                 {
                     new Member(ReferenceType.way, way.Id, "path"),
                     new Member(ReferenceType.node, node2.Id, "stop")
-                });
+                },
+                new Dictionary<string, string> { { "type", "route" } });
 
             // Relation tied to way103 (beyond reach)
             var relationFarChain = factory.CreateRelation(202, true, 1, 21, DateTime.UtcNow, user,
-                new Dictionary<string, string> { { "type", "route" }, { "name", "FarRoute" } },
                 new List<Member>
                 {
                     new Member(ReferenceType.way, way103.Id, "segment"),
                     new Member(ReferenceType.node, node6.Id, "stop")
-                });
+                },
+                new Dictionary<string, string> { { "type", "route" }, { "name", "FarRoute" } });
 
             var relationFar = factory.CreateRelation(993, true, 1, 99, DateTime.UtcNow, user,
-                new Dictionary<string, string> { { "type", "boundary" } },
-                new List<Member> { new Member(ReferenceType.way, wayFar.Id, "outer") });
+                new List<Member> { new Member(ReferenceType.way, wayFar.Id, "outer") },
+                new Dictionary<string, string> { { "type", "boundary" } });
 
             _osmData = new OsmData(
                 header,
