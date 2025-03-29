@@ -17,7 +17,7 @@ namespace OsmToolkitTests.SerializationTests
         public async Task DeseralizeAsync_WhenValidOsmXmlProvided_ShouldCreateOsmHeaderAndBoundCorrectly() 
         {
             // Arrange
-            const string osmXml = """
+            const string xml = """
             <osm version="0.6" generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
               <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
             </osm>
@@ -26,7 +26,7 @@ namespace OsmToolkitTests.SerializationTests
             OsmXmlDeserializer deserializer = new();
 
             // Act
-            var result = await deserializer.DeserializeAsync(osmXml);
+            var result = await deserializer.DeserializeAsync(xml);
 
             // Assert
             Assert.IsNotNull(result);
@@ -42,6 +42,23 @@ namespace OsmToolkitTests.SerializationTests
             Assert.AreEqual(20.0, result.Bounds.MinimumLongitude);
             Assert.AreEqual(11.0, result.Bounds.MaximumLatitude);
             Assert.AreEqual(21.0, result.Bounds.MaximumLongitude);
+
+        }
+
+        [TestMethod]
+        public async Task DeseralizeAsync_WhenOsmHeaderHasInvalidVersion_ShouldThrowInvalidDataOperation()
+        {
+            // Arrange
+            const string xml = """
+            <osm generator="TestGen" copyright="© OSM" attribution="OSM Attribution" license="ODbL">
+              <bounds minlat="10.0" minlon="20.0" maxlat="11.0" maxlon="21.0" />
+            </osm>
+            """;
+
+            OsmXmlDeserializer deserializer = new();
+
+            // Act & Assert
+            await Assert.ThrowsExceptionAsync<InvalidDataException>(async () => await deserializer.DeserializeAsync(xml));
 
         }
 

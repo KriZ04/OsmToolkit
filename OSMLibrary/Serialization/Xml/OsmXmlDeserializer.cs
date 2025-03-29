@@ -259,7 +259,7 @@ namespace OsmToolkit.Serialization.Xml
 
         private static OsmHeader ParseOsmHeader(XmlReader xmlReader)
         {
-            var version = double.TryParse(xmlReader.GetAttribute("version"), CultureInfo.InvariantCulture, out var v) ? v : throw new InvalidDataException($"Invalid 'version' attribute in <{xmlReader.Name}>");
+            var version = ParseRequiredAttribute<double>(xmlReader, "version");
 
             var generator = xmlReader.GetAttribute("generator");
             var copyright = xmlReader.GetAttribute("copyright");
@@ -277,7 +277,16 @@ namespace OsmToolkit.Serialization.Xml
 
             return new OsmCoordinateBounds(minLat, minLon, maxLat, maxLon);
         }
-        private static T    ParseRequiredAttribute<T>(XmlReader xmlReader, string attributeName)
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="xmlReader"></param>
+        /// <param name="attributeName"></param>
+        /// <returns></returns>
+        /// <exception cref="InvalidDataException">Thrown if missing attribute or if invalid format.</exception>
+        /// <exception cref="NotSupportedException"></exception>
+        private static T ParseRequiredAttribute<T>(XmlReader xmlReader, string attributeName)
         {
 
             var raw = xmlReader.GetAttribute(attributeName);
