@@ -209,7 +209,7 @@ namespace OsmToolkit.FindersTests
         }
 
         [TestMethod()]
-        public void FindNearByPathDistanceTest()
+        public void FindNearByPathDistance_ValidArguments_ShouldReturnExpectedResults()
         {
             OsmEntityFinder finder = new OsmEntityFinder(_osmData);
 
@@ -231,9 +231,27 @@ namespace OsmToolkit.FindersTests
         }
 
         [TestMethod()]
-        public void FindNearByRadiusTest()
+        public void FindNearByRadius_ValidArguments_ShouldReturnExpectedResults()
         {
-            //Assert.Fail();
+            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+
+            double lat = 40.7128, lon = -74.0060, range = 200;
+            var results = finder.FindNearByRadius(lat, lon, range).ToList();
+
+            var expectedIds = new[] { 1L, 2L, 3L, 10L };
+
+            var unexpectedIds = new[] { 4L, 5L, 6L, 7L, 103L, 202L, 991L, 992L, 993L };
+
+            foreach (var result in results)
+                Console.WriteLine(result.ToString() + " " + result.Id);
+
+            foreach (var id in expectedIds)
+                Assert.IsTrue(results.Any(e => e.Id == id));
+
+            foreach (var id in unexpectedIds)
+                Assert.IsFalse(results.Any(e => e.Id == id));
+
+            
         }
     }
 }
