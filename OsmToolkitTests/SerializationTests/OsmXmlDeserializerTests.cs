@@ -466,10 +466,7 @@ namespace OsmToolkitTests.SerializationTests
             var deserializer = new OsmXmlDeserializer(fakeFileProvider);
 
             // Act & Assert
-            await Assert.ThrowsExceptionAsync<FileNotFoundException>(async () =>
-            {
-                await deserializer.DeserializeFromFileAsync("nonExistentFile.xml");
-            });
+            await Assert.ThrowsExceptionAsync<FileNotFoundException>(async () => await deserializer.DeserializeFromFileAsync("nonExistentFile.xml"));
         }
 
         // DeserializeFromStreamAsync
@@ -514,6 +511,5 @@ namespace OsmToolkitTests.SerializationTests
             await Assert.ThrowsExceptionAsync<InvalidDataException>(() =>
                 deserializer.DeserializeFromStreamAsync(stream));
         }
-
     }
 }
