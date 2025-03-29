@@ -60,7 +60,7 @@ namespace OsmToolkit.Tests
         {
             // Arrange
             OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
-            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 20, 10, 20);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 10, 20, 20);
 
             // Act
             OsmData data = new OsmData(header, bounds);
@@ -77,7 +77,7 @@ namespace OsmToolkit.Tests
             // Arrange
             User user = GetTestUser();
             OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
-            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 20, 10, 20);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 10, 20, 20);
 
             // Act
             OsmData data = new OsmData(header, bounds, _nodes, _ways, _relations);
@@ -95,7 +95,7 @@ namespace OsmToolkit.Tests
         public void Constructor_WhenHeaderIsNull_ShouldThrowArgumentNullException()
         {
             // Arrange
-            OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 1, 0, 1);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 0, 1, 1);
 
             // Act
             Action actual = () => new OsmData(null, bounds);
@@ -122,7 +122,7 @@ namespace OsmToolkit.Tests
         {
             // Arrange
             OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
-            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 20, 10, 20);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 10, 20, 20);
 
             // Act
             var osmData =  new OsmData(header, bounds, null, _ways, _relations);
@@ -136,7 +136,7 @@ namespace OsmToolkit.Tests
         {
             // Arrange
             OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
-            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 20, 10, 20);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 10, 20, 20);
 
             // Act
             var osmData = new OsmData(header, bounds, _nodes, null, _relations);
@@ -150,7 +150,7 @@ namespace OsmToolkit.Tests
         {
             // Arrange
             OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
-            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 20, 10, 20);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 10, 20, 20);
 
             // Act
             var osmData = new OsmData(header, bounds, _nodes, _ways, null);
@@ -164,7 +164,7 @@ namespace OsmToolkit.Tests
         {
             // Arrange
             OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
-            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 20, 10, 20);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 10, 20, 20);
             var user = GetTestUser();
             var node = new Node(3, true, 1, 1, _testTime, user, 10, 20);
 
@@ -181,7 +181,7 @@ namespace OsmToolkit.Tests
         {
             // Arrange
             OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
-            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 20, 10, 20);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 10, 20, 20);
             var user = GetTestUser();
             List<long> nodeReferenceIds = new List<long>();
             nodeReferenceIds.Add(1);
@@ -201,7 +201,7 @@ namespace OsmToolkit.Tests
         {
             // Arrange
             OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
-            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 20, 10, 20);
+            OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 10, 20, 20);
             var user = GetTestUser();
             var relation = new Relation(1, true, 1, 1, _testTime, user, _members);
 
