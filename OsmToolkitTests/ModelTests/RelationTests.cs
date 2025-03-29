@@ -24,7 +24,7 @@ namespace OsmToolkit.ModelTests
             members.Add(new Member(Models.Enums.ReferenceType.node, 2, "from"));
 
             // Act
-            Relation relation = new Relation(1, true, 1, 1, _testTime, user, tags, members);
+            Relation relation = new Relation(1, true, 1, 1, _testTime, user, members, tags);
 
             // Assert
             Assert.AreEqual(1, relation.Id);
