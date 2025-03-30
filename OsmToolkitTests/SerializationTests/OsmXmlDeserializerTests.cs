@@ -444,7 +444,7 @@ namespace OsmToolkitTests.SerializationTests
             var fakeFileProvider = new FakeFileProvider(memoryStream);
 
             // Inject the fake file provider into the deserializer.
-            var deserializer = new OsmXmlDeserializer(fakeFileProvider);
+            var deserializer = new OsmXmlDeserializer(fileProvider: fakeFileProvider);
 
             // Act: call DeserializeFromFileAsync (the file path is irrelevant with the fake).
             OsmData result = await deserializer.DeserializeFromFileAsync("dummyPath.osm");
@@ -463,7 +463,7 @@ namespace OsmToolkitTests.SerializationTests
         {
             // Arrange
             var fakeFileProvider = new FakeFileProviderThatThrows();
-            var deserializer = new OsmXmlDeserializer(fakeFileProvider);
+            var deserializer = new OsmXmlDeserializer(fileProvider: fakeFileProvider);
 
             // Act & Assert
             await Assert.ThrowsExceptionAsync<FileNotFoundException>(async () => await deserializer.DeserializeFromFileAsync("nonExistentFile.xml"));
