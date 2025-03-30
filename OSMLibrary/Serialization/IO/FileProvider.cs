@@ -1,6 +1,9 @@
 ﻿
 namespace OsmToolkit.Serialization.IO
 {
+    /// <summary>
+    /// Default implementation of <see cref="IFileProvider"/> that opens local files for reading.
+    /// </summary>
     internal class FileProvider : IFileProvider
     {
         public Task<Stream> OpenReadAsync(string path, CancellationToken cancellationToken = default)

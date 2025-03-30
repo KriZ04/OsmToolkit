@@ -20,29 +20,40 @@ using System.Xml.Linq;
 
 namespace OsmToolkit.Serialization.Xml
 {
-
+    /// <summary>
+    /// Provides functionality for deserializing OSM XML data into <see cref="OsmData"/> objects.
+    /// </summary>
     internal class OsmXmlDeserializer : IOsmXmlDeserializer
     {
         private readonly ILogger<OsmXmlDeserializer> _logger;
         private readonly IFileProvider _fileProvider;
-
+        /// <summary>
+        /// Initializes a new instance of <see cref="OsmXmlDeserializer"/> class with optional logging and file access support.
+        /// </summary>
+        /// <param name="logger">An optional logger for diagnostics. If not provided, a <see cref="Microsoft.Extensions.Logging.Abstractions.NullLogger{T}"/> is used.</param>
+        /// <param name="fileProvider">An optional file provider used to open input streams. If not provided, a default <see cref="FileProvider"/> implementation is used.</param>
         public OsmXmlDeserializer(ILogger<OsmXmlDeserializer>? logger = null, IFileProvider? fileProvider = null)
         {
             _logger = logger ?? new NullLogger<OsmXmlDeserializer>();
             _fileProvider = fileProvider ?? new FileProvider();
         }
-        
+        /// <summary>
+        /// Asynchronously deserializes OSM XML content from a string.
+        /// </summary>
+        /// <param name="input">A string containing valid OSM XML data.</param>
+        /// <param name="cancellationToken">A cancellation token that can be used to cancel the operation.</param>
+        /// <returns>An <see cref="OsmData"/> object representing the deserialized OSM data.</returns>
         public async Task<OsmData> DeserializeAsync(string input, CancellationToken cancellationToken = default)
         {
             using var stringReader = new StringReader(input);
             return await DeserializeWithReaderAsync(stringReader, cancellationToken);
         }
         /// <summary>
-        /// 
+        /// Asynchronously deserializes OSM XML data from the specified file path.
         /// </summary>
-        /// <param name="path"></param>
-        /// <param name="cancellationToken"></param>
-        /// <returns></returns>
+        /// <param name="path">The path to the .osm or .xml file to deserialize.</param>
+        /// <param name="cancellationToken">A cancellation token that can be used to cancel the operation.</param>
+        /// <returns>An <see cref="OsmData"/> object representing the deserialized OSM data.</returns>
         /// <exception cref="T:System.NotSupportedException"><paramref name="path" /> refers to a non-file device, such as <c>CON:</c>, <c>COM1:</c>, <c>LPT1:</c>, etc. in a non-NTFS environment.</exception>
         /// <exception cref="T:System.IO.FileNotFoundException">The file cannot be found, such as when <see cref="FileStreamOptions.Mode" /> is <see langword="FileMode.Truncate" /> or <see langword="FileMode.Open" />, and the file specified by <paramref name="path" /> does not exist. The file must already exist in these modes.</exception>
         /// <exception cref="T:System.IO.IOException">An I/O error, such as specifying <see langword="FileMode.CreateNew" /> when the file specified by <paramref name="path" /> already exists, occurred.
@@ -58,7 +69,7 @@ namespace OsmToolkit.Serialization.Xml
         ///  -or-
         /// <see cref="F:System.IO.FileOptions.Encrypted" /> is specified for <see cref="FileStreamOptions.Options" /> , but file encryption is not supported on the current platform.</exception>
         /// <exception cref="T:System.IO.PathTooLongException">The specified path, file name, or both exceed the system-defined maximum length. </exception>
-        /// <exception cref="ArgumentException"></exception>
+        /// <exception cref="ArgumentException">Thrown when the file extension is not 'osm' or 'xml'.</exception>
         public async Task<OsmData> DeserializeFromFileAsync(string path, CancellationToken cancellationToken = default)
         {
             var fileExtension = path.Split('.').Last();
@@ -72,7 +83,12 @@ namespace OsmToolkit.Serialization.Xml
             using var reader = new StreamReader(stream);
             return await DeserializeWithReaderAsync(reader, cancellationToken);
         }
-
+        /// <summary>
+        /// Asynchronously deserializes OSM XML data from a stream.
+        /// </summary>
+        /// <param name="stream">A readable <see cref="Stream"/> containing OSM XML data.</param>
+        /// <param name="cancellationToken">A cancellation token that can be used to cancel the operation.</param>
+        /// <returns>An <see cref="OsmData"/> object representing the deserialized OSM data.</returns>
         public async Task<OsmData> DeserializeFromStreamAsync(Stream stream, CancellationToken cancellationToken = default)
         {
             using var reader = new StreamReader(stream, leaveOpen: true);
