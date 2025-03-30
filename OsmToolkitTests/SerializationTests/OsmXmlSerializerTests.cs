@@ -3,8 +3,7 @@ using OsmToolkit.Models;
 using OsmToolkit.Serialization.Xml;
 using System.Threading.Tasks;
 
-namespace OsmToolkitTests;
-
+namespace OsmToolkitTests.SerializationTests;
 [TestClass]
 public class OsmXmlSerializerTests
 {
