@@ -207,12 +207,14 @@ namespace OsmToolkitTests.SerializationTests
 
             var node = result.Nodes.First();
             var tags = node.Tags;
+            var time = new DateTime(2024, 03, 25, 12, 00, 00);
 
             // Assert
             Assert.AreEqual(12345, node.Id);
             Assert.AreEqual(54321, node.User.Id);
             Assert.AreEqual(10.1234567, node.Latitude);
             Assert.AreEqual(20.7654321, node.Longitude);
+            Assert.AreEqual(time, node.Timestamp);
 
             Assert.AreEqual("some_key", tags.First().Key);
             Assert.AreEqual("a_value", tags.First().Value);
