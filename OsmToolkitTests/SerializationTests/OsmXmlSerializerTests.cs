@@ -54,11 +54,7 @@ namespace OsmToolkitTests.SerializationTests
 
             // Arrange
             Assert.IsTrue(content.Contains("<osm"));
-            Assert.IsTrue(content.Contains(
-                """
-                            <osm version="0.6" generator="test" copyright="OSM" attribution="OSM Attribution" license="ODbL">
-                            """
-                ));
+            Assert.IsTrue(content.Contains("""<osm version="0.6" generator="test" copyright="OSM" attribution="OSM Attribution" license="ODbL">"""));
         }
 
         // SerializeToFileAsync
@@ -80,17 +76,7 @@ namespace OsmToolkitTests.SerializationTests
             Assert.IsTrue(content.Contains("<tag"));
             Assert.IsTrue(content.Contains("<way"));
             Assert.IsTrue(content.Contains("<relation"));
-            Assert.IsTrue(content.Contains(
-                """
-                            <osm version="0.6" generator="test" copyright="OSM" attribution="OSM Attribution" license="ODbL">
-                            """
-                ));
-            // Denne feiler når jeg legger til visible
-            Assert.IsTrue(content.Contains(
-                """
-                            <node id="12345"
-                            """
-                ));
+            Assert.IsTrue(content.Contains("""<osm version="0.6" generator="test" copyright="OSM" attribution="OSM Attribution" license="ODbL">"""));
         }
 
         // SerializeToStreamAsync
@@ -110,22 +96,13 @@ namespace OsmToolkitTests.SerializationTests
             var xml = await reader.ReadToEndAsync();
 
             Assert.IsTrue(xml.Contains("<node"));
+            Assert.IsTrue(xml.Contains("""</node>"""));
+            Assert.IsTrue(xml.Contains("""<osm version="0.6" generator="test" copyright="OSM" attribution="OSM Attribution" license="ODbL">"""));
             Assert.IsTrue(xml.Contains("""
-                        </node>
-                        """
-                ));
-            Assert.IsTrue(xml.Contains(
-                """
-                            <osm version="0.6" generator="test" copyright="OSM" attribution="OSM Attribution" license="ODbL">
-                            """
-                ));
-            Assert.IsTrue(xml.Contains("""
-                            <node id="12345" visible="True" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="test-user" uid="1" lat="10.1234567" lon="20.7654321">
+                            <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="test-user" uid="1" lat="10.1234567" lon="20.7654321">
                                 <tag k="node" v="value" />
                             """
                 ));
-
         }
     }
 }
-

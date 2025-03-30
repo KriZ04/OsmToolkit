@@ -141,7 +141,7 @@ namespace OsmToolkit.Serialization.Xml
         {
             await xmlWriter.WriteStartElementAsync(null, "node", null);
             await xmlWriter.WriteAttributeStringAsync(null, "id", null, node.Id.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "visible", null, node.Visible.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "visible", null, node.Visible.ToString().ToLowerInvariant());
             await xmlWriter.WriteAttributeStringAsync(null, "version", null, node.Version.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, node.ChangeSet.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, node.Timestamp.ToString("yyyy-MM-ddTHH:mm:ssZ"));
@@ -167,7 +167,7 @@ namespace OsmToolkit.Serialization.Xml
         {
             await xmlWriter.WriteStartElementAsync(null, "way", null);
             await xmlWriter.WriteAttributeStringAsync(null, "id", null, way.Id.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "visible", null, way.Visible.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "visible", null, way.Visible.ToString().ToLowerInvariant());
             await xmlWriter.WriteAttributeStringAsync(null, "version", null, way.Version.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, way.ChangeSet.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, way.Timestamp.ToString("yyyy-MM-ddTHH:mm:ssZ"));
@@ -193,7 +193,7 @@ namespace OsmToolkit.Serialization.Xml
         {
             await xmlWriter.WriteStartElementAsync(null, "relation", null);
             await xmlWriter.WriteAttributeStringAsync(null, "id", null, relation.Id.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "visible", null, relation.Visible.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "visible", null, relation.Visible.ToString().ToLowerInvariant());
             await xmlWriter.WriteAttributeStringAsync(null, "version", null, relation.Version.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, relation.ChangeSet.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, relation.Timestamp.ToString("yyyy-MM-ddTHH:mm:ssZ"));
