@@ -144,7 +144,7 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteAttributeStringAsync(null, "visible", null, node.Visible.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "version", null, node.Version.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, node.ChangeSet.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, node.Timestamp.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, node.Timestamp.ToString("yyyy-MM-ddTHH:mm:ssZ"));
             await xmlWriter.WriteAttributeStringAsync(null, "user", null, node.User.Name.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "uid", null, node.User.Id.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "lat", null, node.Latitude.ToString());
@@ -170,7 +170,7 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteAttributeStringAsync(null, "visible", null, way.Visible.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "version", null, way.Version.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, way.ChangeSet.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, way.Timestamp.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, way.Timestamp.ToString("yyyy-MM-ddTHH:mm:ssZ"));
             await xmlWriter.WriteAttributeStringAsync(null, "user", null, way.User.Name.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "uid", null, way.User.Id.ToString());
 
@@ -196,7 +196,7 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteAttributeStringAsync(null, "visible", null, relation.Visible.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "version", null, relation.Version.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, relation.ChangeSet.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, relation.Timestamp.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, relation.Timestamp.ToString("yyyy-MM-ddTHH:mm:ssZ"));
             await xmlWriter.WriteAttributeStringAsync(null, "user", null, relation.User.Name.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "uid", null, relation.User.Id.ToString());
 
@@ -212,7 +212,7 @@ namespace OsmToolkit.Serialization.Xml
 
             await xmlWriter.WriteEndElementAsync();
         }
-
+        
         private static async Task WriteTag(KeyValuePair<string, string> tag, XmlWriter xmlWriter)
         {
             await xmlWriter.WriteStartElementAsync(null, "tag", null);
