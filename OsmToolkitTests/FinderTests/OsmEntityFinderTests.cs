@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Reflection;
+using System.Reflection.PortableExecutable;
 
 namespace OsmToolkit.FindersTests
 {
@@ -107,33 +108,13 @@ namespace OsmToolkit.FindersTests
         }
 
         [TestMethod()]
-        public void Constructor_WithValidArguments_ShouldCreateOsmEntityFinder()
-        {
-            // Arrange & Act
-            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
-
-            // Assert
-            Assert.AreEqual(_osmData, finder.Data);
-        }
-
-        [TestMethod()]
-        public void Constructor_WhenDataIsNull_ShouldThrowArgumentNullException()
-        {
-            // Arrange & Act
-            Action actual = () => new OsmEntityFinder(null);
-
-            // Assert
-            Assert.ThrowsException<ArgumentNullException>(actual);
-        }
-
-        [TestMethod()]
         public void FindByTag_ValidKey_ShouldReturnNode()
         {
             // Arrange
-            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+            OsmEntityFinder finder = new OsmEntityFinder();
 
             // Act
-            var results = finder.FindByTag("amenity");
+            var results = finder.FindByTag(_osmData, "amenity");
 
             var expectedIds = new[] { 2L };
 
@@ -148,13 +129,26 @@ namespace OsmToolkit.FindersTests
         }
 
         [TestMethod()]
+        public void FindByTag_WhenDataIsNullAndKeyIsValid_ShouldThrowArgumentNullException()
+        {
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder();
+
+            // Act
+            Action actual = () => finder.FindByTag(null, "amenity");
+
+            // Assert
+            Assert.ThrowsException<ArgumentNullException>(actual);
+        }
+
+        [TestMethod()]
         public void FindByTag_WhenKeyIsNull_ShouldThrowArgumentException()
         {
             // Arrange
-            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+            OsmEntityFinder finder = new OsmEntityFinder();
 
             // Act
-            Action actual = () => finder.FindByTag(null);
+            Action actual = () => finder.FindByTag(_osmData, null);
 
             // Assert
             Assert.ThrowsException<ArgumentException>(actual);
@@ -164,10 +158,10 @@ namespace OsmToolkit.FindersTests
         public void FindByTag_WhenKeyIsEmptyString_ShouldThrowArgumentException()
         {
             // Arrange
-            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+            OsmEntityFinder finder = new OsmEntityFinder();
 
             // Act
-            Action actual = () => finder.FindByTag("");
+            Action actual = () => finder.FindByTag(_osmData, "");
 
             // Assert
             Assert.ThrowsException<ArgumentException>(actual);
@@ -177,10 +171,10 @@ namespace OsmToolkit.FindersTests
         public void FindByTag_ValidKeyAndValue_ShouldReturnNode()
         {
             // Arrange
-            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+            OsmEntityFinder finder = new OsmEntityFinder();
 
             // Act
-            var results = finder.FindByTag("amenity", "bar");
+            var results = finder.FindByTag(_osmData, "amenity", "bar");
 
             var expectedIds = new[] { 2L };
 
@@ -195,13 +189,26 @@ namespace OsmToolkit.FindersTests
         }
 
         [TestMethod()]
+        public void FindByTag_WhenDataIsNullAndKeyAndValueAreValid_ShouldThrowArgumentNullException()
+        {
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder();
+
+            // Act
+            Action actual = () => finder.FindByTag(null, "amenity", "bar");
+
+            // Assert
+            Assert.ThrowsException<ArgumentNullException>(actual);
+        }
+
+        [TestMethod()]
         public void FindByTag_WhenKeyIsNullWithValidValue_ShouldThrowArgumentException()
         {
             // Arrange
-            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+            OsmEntityFinder finder = new OsmEntityFinder();
 
             // Act
-            Action actual = () => finder.FindByTag(null, "bar");
+            Action actual = () => finder.FindByTag(_osmData, null, "bar");
 
             // Assert
             Assert.ThrowsException<ArgumentException>(actual);
@@ -211,10 +218,10 @@ namespace OsmToolkit.FindersTests
         public void FindByTag_WhenKeyIsEmptyStringWithValidValue_ShouldThrowArgumentException()
         {
             // Arrange
-            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+            OsmEntityFinder finder = new OsmEntityFinder();
 
             // Act
-            Action actual = () => finder.FindByTag("", "bar");
+            Action actual = () => finder.FindByTag(_osmData, "", "bar");
 
             // Assert
             Assert.ThrowsException<ArgumentException>(actual);
@@ -223,10 +230,12 @@ namespace OsmToolkit.FindersTests
         [TestMethod()]
         public void FindNearByPathDistance_ValidArguments_ShouldReturnExpectedResults()
         {
-            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder();
 
+            // Act
             double lat = 40.7128, lon = -74.0060, range = 200;
-            var results = finder.FindNearByPathDistance(lat, lon, range);
+            var results = finder.FindNearByPathDistance(_osmData, lat, lon, range);
 
             List<OsmEntity> entities = new List<OsmEntity>();
             entities.AddRange(results.Nodes);
@@ -237,6 +246,7 @@ namespace OsmToolkit.FindersTests
 
             var unexpectedIds = new[] { 4L, 5L, 6L, 7L, 103L, 202L, 991L, 992L, 993L };
 
+            // Assert
             foreach (var id in expectedIds)
                 Assert.IsTrue(entities.Any(e => e.Id == id));
 
@@ -250,18 +260,21 @@ namespace OsmToolkit.FindersTests
         [TestMethod()]
         public void FindNearByPathDistance_ValidArgumentsWithNoEntities_ShouldReturnExpectedResults()
         {
+            // Arrange
             var header = new OsmHeader(0.6, "UnitTestGen", "OSM Testers", "https://osm.test/copyright", "https://osm.test/license");
             var bounds = new OsmCoordinateBounds(40.0, -76.0, 42.0, -73.0);
-            OsmEntityFinder finder = new OsmEntityFinder(new OsmData(header, bounds));
+            OsmEntityFinder finder = new OsmEntityFinder();
 
+            // Act
             double lat = 40.7128, lon = -74.0060, range = 200;
-            var results = finder.FindNearByPathDistance(lat, lon, range);
+            var results = finder.FindNearByPathDistance(new OsmData(header, bounds), lat, lon, range);
 
             List<OsmEntity> entities = new List<OsmEntity>();
             entities.AddRange(results.Nodes);
             entities.AddRange(results.Ways);
             entities.AddRange(results.Relations);
 
+            // Assert
             foreach (var result in entities)
                 Console.WriteLine(result.ToString() + " " + result.Id);
 
@@ -269,12 +282,28 @@ namespace OsmToolkit.FindersTests
         }
 
         [TestMethod()]
+        public void FindNearByPathDistance_WhenDataIsNullWithValidLatitudeLongitudeAndDistance_ShouldThrowArgumentNullException()
+        {
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder();
+
+            // Act
+            double lat = 40.7128, lon = -74.0060, range = 200; 
+            Action actual = () => finder.FindNearByPathDistance(null, lat, lon, range);
+
+            // Assert
+            Assert.ThrowsException<ArgumentNullException>(actual);
+        }
+
+        [TestMethod()]
         public void FindNearByRadius_ValidArguments_ShouldReturnExpectedResults()
         {
-            OsmEntityFinder finder = new OsmEntityFinder(_osmData);
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder();
 
+            // Act
             double lat = 40.7128, lon = -74.0060, range = 200;
-            var results = finder.FindNearByRadius(lat, lon, range);
+            var results = finder.FindNearByRadius(_osmData, lat, lon, range);
 
             List<OsmEntity> entities = new List<OsmEntity>();
             entities.AddRange(results.Nodes);
@@ -285,6 +314,7 @@ namespace OsmToolkit.FindersTests
 
             var unexpectedIds = new[] { 4L, 5L, 6L, 7L, 103L, 202L, 991L, 992L, 993L };
 
+            // Assert
             foreach (var result in entities)
                 Console.WriteLine(result.ToString() + " " + result.Id);
 
@@ -299,22 +329,39 @@ namespace OsmToolkit.FindersTests
         [TestMethod()]
         public void FindNearByRadius_ValidArgumentsWithNoEntities_ShouldReturnExpectedResults()
         {
+            // Arrange
             var header = new OsmHeader(0.6, "UnitTestGen", "OSM Testers", "https://osm.test/copyright", "https://osm.test/license");
             var bounds = new OsmCoordinateBounds(40.0, -76.0, 42.0, -73.0);
-            OsmEntityFinder finder = new OsmEntityFinder(new OsmData(header, bounds));
+            OsmEntityFinder finder = new OsmEntityFinder();
 
+            // Act
             double lat = 40.7128, lon = -74.0060, range = 200;
-            var results = finder.FindNearByRadius(lat, lon, range);
+            var results = finder.FindNearByRadius(new OsmData(header, bounds), lat, lon, range);
 
             List<OsmEntity> entities = new List<OsmEntity>();
             entities.AddRange(results.Nodes);
             entities.AddRange(results.Ways);
             entities.AddRange(results.Relations);
 
+            // Assert
             foreach (var result in entities)
                 Console.WriteLine(result.ToString() + " " + result.Id);
 
             Assert.AreEqual(0, entities.Count);
+        }
+
+        [TestMethod()]
+        public void FindNearByRadius_WhenDataIsNullWithValidLatitudeLongitudeAndRadius_ShouldThrowArgumentNullException()
+        {
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder();
+
+            // Act
+            double lat = 40.7128, lon = -74.0060, range = 200;
+            Action actual = () => finder.FindNearByRadius(null, lat, lon, range);
+
+            // Assert
+            Assert.ThrowsException<ArgumentNullException>(actual);
         }
     }
 }
