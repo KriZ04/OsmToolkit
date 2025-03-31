@@ -4,6 +4,7 @@ using OsmToolkit.Models;
 using System;
 using System.Collections.Generic;
 using System.Formats.Asn1;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -122,7 +123,7 @@ namespace OsmToolkit.Serialization.Xml
         private static async Task WriteOsmHeader(OsmData data, XmlWriter xmlWriter)
         {
             await xmlWriter.WriteStartElementAsync(null, "osm", null);
-            await xmlWriter.WriteAttributeStringAsync(null, "version", null, data.Header.Version.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "version", null, data.Header.Version.ToString(CultureInfo.InvariantCulture));
             await xmlWriter.WriteAttributeStringAsync(null, "generator", null, data.Header.Generator);
             await xmlWriter.WriteAttributeStringAsync(null, "copyright", null, data.Header.Copyright);
             await xmlWriter.WriteAttributeStringAsync(null, "attribution", null, data.Header.AttributionUrl);
@@ -131,10 +132,10 @@ namespace OsmToolkit.Serialization.Xml
         private static async Task WriteOsmFileBounds(OsmData data, XmlWriter xmlWriter)
         {
             await xmlWriter.WriteStartElementAsync(null, "bounds", null);
-            await xmlWriter.WriteAttributeStringAsync(null, "minlat", null, data.Bounds.MinimumLatitude.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "minlon", null, data.Bounds.MaximumLatitude.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "maxlat", null, data.Bounds.MinimumLongitude.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "maxlon", null, data.Bounds.MaximumLongitude.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "minlat", null, data.Bounds.MinimumLatitude.ToString(CultureInfo.InvariantCulture));
+            await xmlWriter.WriteAttributeStringAsync(null, "minlon", null, data.Bounds.MaximumLatitude.ToString(CultureInfo.InvariantCulture));
+            await xmlWriter.WriteAttributeStringAsync(null, "maxlat", null, data.Bounds.MinimumLongitude.ToString(CultureInfo.InvariantCulture));
+            await xmlWriter.WriteAttributeStringAsync(null, "maxlon", null, data.Bounds.MaximumLongitude.ToString(CultureInfo.InvariantCulture));
             await xmlWriter.WriteEndElementAsync();
         }
         private static async Task WriteNode(Node node, XmlWriter xmlWriter)
@@ -147,8 +148,8 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, node.Timestamp.ToString("yyyy-MM-ddTHH:mm:ssZ"));
             await xmlWriter.WriteAttributeStringAsync(null, "user", null, node.User.Name.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "uid", null, node.User.Id.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "lat", null, node.Latitude.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "lon", null, node.Longitude.ToString());
+            await xmlWriter.WriteAttributeStringAsync(null, "lat", null, node.Latitude.ToString(CultureInfo.InvariantCulture));
+            await xmlWriter.WriteAttributeStringAsync(null, "lon", null, node.Longitude.ToString(CultureInfo.InvariantCulture));
 
 
             // Husk å sjekk at ingen error hvis tag er empty!!!!------
