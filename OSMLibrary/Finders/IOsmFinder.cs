@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace OsmToolkit.Finders
 {
     /// <summary>
-    /// Defines finder methods for finding specific <typeparamref name="T"/> <see cref="OsmEntity"/> instances in an <see cref="OsmData"/> instance.
+    /// Defines finder methods for finding specific <typeparamref name="T"/> instances in an <see cref="OsmData"/> instance.
     /// </summary>
     /// <typeparam name="T">Type of <see cref="OsmEntity"/> instances to find.</typeparam>
     public interface IOsmFinder<T> where T : OsmEntity

@@ -15,7 +15,7 @@ namespace OsmToolkit.Models
     {
         private Dictionary<string, string> _tags = new();
         /// <summary>
-        /// A read-only collection of key-value string pairs representing metadata for <see cref="OsmEntity"/>.
+        /// A read-only dictionary of key-value string pairs representing metadata for <see cref="OsmEntity"/>.
         /// </summary>
         public IReadOnlyDictionary<string, string> Tags => _tags;
 
