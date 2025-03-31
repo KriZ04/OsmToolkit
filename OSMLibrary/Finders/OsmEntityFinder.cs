@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using OsmToolkit.Finders.Logging;
-using OsmToolkit.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;

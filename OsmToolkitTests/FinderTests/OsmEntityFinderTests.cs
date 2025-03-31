@@ -1,14 +1,12 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OsmToolkit.Finders;
-using OsmToolkit.Models.Enums;
-using OsmToolkit.Models.Factories;
-using OsmToolkit.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Reflection;
+using OsmToolkit.Factories;
 
 namespace OsmToolkit.FindersTests
 {
