@@ -17,16 +17,16 @@ namespace OsmToolkit.Finders
         /// Finds <typeparamref name="T"/> instances that contain a specified tag by only key.
         /// </summary>
         /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c> or an empty string.</param>
-        /// <returns>A <see cref="IEnumerable{T}"/> of instances that contain the specified tag.</returns>
-        IEnumerable<T> FindByTag(string key);
+        /// <returns>A <see cref="OsmData"/> with <typeparamref name="T"/> instances that contain the specified tag.</returns>
+        OsmData FindByTag(string key);
 
         /// <summary>
         /// Finds <typeparamref name="T"/> instances that contain a specified tag by key and value.
         /// </summary>
         /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c> or an empty string.</param>
         /// <param name="value">The value describing the corresponding metadata, can be <c>null</c>.</param>
-        /// <returns>A <see cref="IEnumerable{T}"/> of instances that contain the specified tag and value.</returns>
-        IEnumerable<T> FindByTag(string key, string? value = null);
+        /// <returns>A <see cref="OsmData"/> with <typeparamref name="T"/> instances that contain the specified tag and value.</returns>
+        OsmData FindByTag(string key, string? value = null);
 
         /// <summary>
         /// Finds <typeparamref name="T"/> instances from a specified coordinate that are within a specified path distance.
@@ -34,8 +34,8 @@ namespace OsmToolkit.Finders
         /// <param name="lat">Latitude for <see cref="IOsmFinder{T}"/> to search from.</param>
         /// <param name="lon">Longitude for <see cref="IOsmFinder{T}"/> to search from.</param>
         /// <param name="distanceMeters">Distance in meters for <see cref="IOsmFinder{T}"/> to search within.</param>
-        /// <returns>A <see cref="IEnumerable{T}"/> of instances that are within path distance.</returns>
-        IEnumerable<T> FindNearByPathDistance(double lat, double lon, double distanceMeters);
+        /// <returns>A <see cref="OsmData"/> with <typeparamref name="T"/> instances that are within path distance.</returns>
+        OsmData FindNearByPathDistance(double lat, double lon, double distanceMeters);
 
         /// <summary>
         /// Finds <typeparamref name="T"/> instances from a specified coordinate that are within a specified radius.
@@ -43,7 +43,7 @@ namespace OsmToolkit.Finders
         /// <param name="lat">Latitude for <see cref="IOsmFinder{T}"/> to search from.</param>
         /// <param name="lon">Longitude for <see cref="IOsmFinder{T}"/> to search from.</param>
         /// <param name="radiusMeters">Radius in meters for <see cref="IOsmFinder{T}"/> to search within.</param>
-        /// <returns>A <see cref="IEnumerable{T}"/> of instances that are within radius.</returns>
-        IEnumerable<T> FindNearByRadius(double lat, double lon, double radiusMeters);
+        /// <returns>A <see cref="OsmData"/> with <typeparamref name="T"/> instances that are within radius.</returns>
+        OsmData FindNearByRadius(double lat, double lon, double radiusMeters);
     }
 }

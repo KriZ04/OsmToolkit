@@ -1,5 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using OsmToolkit.Finders;
+using OsmToolkit.Models;
 using OsmToolkit.Serialization;
 using OsmToolkit.Serialization.Xml;
 using System;
@@ -16,7 +18,7 @@ namespace OsmToolkit.Setup
         {
             services.TryAddTransient<IOsmXmlSerializer, OsmXmlSerializer>();
             services.TryAddTransient<IOsmXmlDeserializer, OsmXmlDeserializer>();
-
+            services.TryAddTransient<IOsmFinder<OsmEntity>, OsmEntityFinder>();
             return services;
         }
     }

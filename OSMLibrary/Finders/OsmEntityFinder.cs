@@ -35,9 +35,9 @@ namespace OsmToolkit.Finders
         /// Finds <see cref="OsmEntity"/> instances that contain a specified tag by only key.
         /// </summary>
         /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c> or an empty string.</param>
-        /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that contain the specified tag.</returns>
+        /// <returns>A <see cref="OsmData"/> with <see cref="OsmEntity"/> instances that contain the specified tag.</returns>
         /// <exception cref="ArgumentException">Throws if <paramref name="key"/> is <c>null</c> or an empty string.</exception>
-        public IEnumerable<OsmEntity> FindByTag(string key)
+        public OsmData FindByTag(string key)
         {
             if (string.IsNullOrEmpty(key))
                 throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
@@ -50,9 +50,9 @@ namespace OsmToolkit.Finders
         /// </summary>
         /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c> or an empty string.</param>
         /// <param name="value">The value describing the corresponding metadata, can be <c>null</c>.</param>
-        /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that contain the specified tag and value.</returns>
+        /// <returns>A <see cref="OsmData"/> with <see cref="OsmEntity"/> instances that contain the specified tag and value.</returns>
         /// <exception cref="ArgumentException">Throws if <paramref name="key"/> is <c>null</c> or an empty string.</exception>
-        public IEnumerable<OsmEntity> FindByTag(string key, string? value = null)
+        public OsmData FindByTag(string key, string? value = null)
         {
             if (string.IsNullOrEmpty(key))
                 throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
@@ -62,15 +62,22 @@ namespace OsmToolkit.Finders
             entities.AddRange(Data.Ways);
             entities.AddRange(Data.Relations);
 
-            List<OsmEntity> foundEntities = new List<OsmEntity>();
+            List<Node> foundNodes = new List<Node>();
+            List<Way> foundWays = new List<Way>();
+            List<Relation> foundRelations = new List<Relation>();
 
             foreach (OsmEntity entity in entities)
             {
                 if (entity.Tags.ContainsKey(key) && (value == null || entity.Tags[key] == value))
-                    foundEntities.Add(entity);
+                {
+                    if (entity is Node node) foundNodes.Add(node);
+                    else if (entity is Way way) foundWays.Add(way);
+                    else if (entity is Relation relation) foundRelations.Add(relation);
+                }
+                    
             }
 
-            return foundEntities;
+            return new OsmData(Data.Header, Data.Bounds, foundNodes, foundWays, foundRelations);
         }
 
         /// <summary>
@@ -79,8 +86,8 @@ namespace OsmToolkit.Finders
         /// <param name="lat">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="lon">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="distanceMeters">Distance in meters for <see cref="OsmEntityFinder"/> to search within.</param>
-        /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that are within path distance.</returns>
-        public IEnumerable<OsmEntity> FindNearByPathDistance(double lat, double lon, double distanceMeters)
+        /// <returns>A <see cref="OsmData"/> with <see cref="OsmEntity"/> instances that are within path distance.</returns>
+        public OsmData FindNearByPathDistance(double lat, double lon, double distanceMeters)
         {
             var nodeDict = Data.Nodes.ToDictionary(node => node.Id);
             
@@ -140,7 +147,9 @@ namespace OsmToolkit.Finders
             var waysInRange = Data.Ways.Where(way => way.NodeReferenceIds.Any(id => nodeIdsInRange.Contains(id)));
             var relationsInRange = Data.Relations.Where(relation => relation.Members.Any(member => nodeIdsInRange.Contains(member.ReferenceId)));
 
-            return resultNodes.Cast<OsmEntity>().Concat(waysInRange).Concat(relationsInRange);
+            return new OsmData(Data.Header, Data.Bounds, resultNodes, waysInRange, relationsInRange);
+
+            //return resultNodes.Cast<OsmEntity>().Concat(waysInRange).Concat(relationsInRange);
         }
 
         /// <summary>
@@ -149,8 +158,8 @@ namespace OsmToolkit.Finders
         /// <param name="lat">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="lon">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="radiusMeters">Radius in meters for <see cref="OsmEntityFinder"/> to search within.</param>
-        /// <returns>A <see cref="IEnumerable{OsmEntity}"/> of <see cref="OsmEntity"/> instances that are within radius.</returns>
-        public IEnumerable<OsmEntity> FindNearByRadius(double lat, double lon, double radiusMeters)
+        /// <returns>A <see cref="OsmData"/> with <see cref="OsmEntity"/> instances that are within radius.</returns>
+        public OsmData FindNearByRadius(double lat, double lon, double radiusMeters)
         {
             HashSet<Node> resultNodes = new HashSet<Node>();
 
@@ -164,7 +173,9 @@ namespace OsmToolkit.Finders
             var waysInRange = Data.Ways.Where(way => way.NodeReferenceIds.Any(id => nodeIdsInRange.Contains(id)));
             var relationsInRange = Data.Relations.Where(relation => relation.Members.Any(member => nodeIdsInRange.Contains(member.ReferenceId)));
 
-            return resultNodes.Cast<OsmEntity>().Concat(waysInRange).Concat(relationsInRange);
+            return new OsmData(Data.Header, Data.Bounds, resultNodes, waysInRange, relationsInRange);
+
+            //return resultNodes.Cast<OsmEntity>().Concat(waysInRange).Concat(relationsInRange);
         }
 
         private static double HaversineDistanceMeters(double lat1, double lon1, double lat2, double lon2)
