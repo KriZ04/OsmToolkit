@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using OsmToolkit.Serialization;
 using OsmToolkit.Serialization.Xml;
 using System;
 using System.Collections.Generic;
