@@ -15,7 +15,7 @@ namespace OsmToolkit
         {
             services.TryAddTransient<IOsmXmlSerializer, OsmXmlSerializer>();
             services.TryAddTransient<IOsmXmlDeserializer, OsmXmlDeserializer>();
-
+            services.TryAddTransient<IOsmFinder<OsmEntity>, OsmEntityFinder>();
             return services;
         }
     }
