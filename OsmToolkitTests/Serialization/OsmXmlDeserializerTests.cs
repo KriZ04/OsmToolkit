@@ -39,7 +39,7 @@ namespace OsmToolkit.Tests.Serialization.Xml
     [TestClass]
     public class OsmXmlDeserializerTests
     {
-        private string _tempFilePath;
+        private string _tempFilePath = string.Empty;
 
         [TestInitialize]
         public void Setup()

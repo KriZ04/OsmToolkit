@@ -9,7 +9,7 @@ namespace OsmToolkit.Tests.Serialization.Xml
     public class OsmXmlSerializerTests
     {
         private OsmData _data;
-        private string _tempFilePath;
+        private string _tempFilePath = string.Empty;
 
         [TestInitialize]
         public void Setup()
