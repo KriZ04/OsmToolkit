@@ -248,6 +248,27 @@ namespace OsmToolkit.FindersTests
         }
 
         [TestMethod()]
+        public void FindNearByPathDistance_ValidArgumentsWithNoEntities_ShouldReturnExpectedResults()
+        {
+            var header = new OsmHeader(0.6, "UnitTestGen", "OSM Testers", "https://osm.test/copyright", "https://osm.test/license");
+            var bounds = new OsmCoordinateBounds(40.0, -76.0, 42.0, -73.0);
+            OsmEntityFinder finder = new OsmEntityFinder(new OsmData(header, bounds));
+
+            double lat = 40.7128, lon = -74.0060, range = 200;
+            var results = finder.FindNearByPathDistance(lat, lon, range);
+
+            List<OsmEntity> entities = new List<OsmEntity>();
+            entities.AddRange(results.Nodes);
+            entities.AddRange(results.Ways);
+            entities.AddRange(results.Relations);
+
+            foreach (var result in entities)
+                Console.WriteLine(result.ToString() + " " + result.Id);
+
+            Assert.AreEqual(0, entities.Count);
+        }
+
+        [TestMethod()]
         public void FindNearByRadius_ValidArguments_ShouldReturnExpectedResults()
         {
             OsmEntityFinder finder = new OsmEntityFinder(_osmData);
@@ -272,8 +293,28 @@ namespace OsmToolkit.FindersTests
 
             foreach (var id in unexpectedIds)
                 Assert.IsFalse(entities.Any(e => e.Id == id));
+  
+        }
 
-            
+        [TestMethod()]
+        public void FindNearByRadius_ValidArgumentsWithNoEntities_ShouldReturnExpectedResults()
+        {
+            var header = new OsmHeader(0.6, "UnitTestGen", "OSM Testers", "https://osm.test/copyright", "https://osm.test/license");
+            var bounds = new OsmCoordinateBounds(40.0, -76.0, 42.0, -73.0);
+            OsmEntityFinder finder = new OsmEntityFinder(new OsmData(header, bounds));
+
+            double lat = 40.7128, lon = -74.0060, range = 200;
+            var results = finder.FindNearByRadius(lat, lon, range);
+
+            List<OsmEntity> entities = new List<OsmEntity>();
+            entities.AddRange(results.Nodes);
+            entities.AddRange(results.Ways);
+            entities.AddRange(results.Relations);
+
+            foreach (var result in entities)
+                Console.WriteLine(result.ToString() + " " + result.Id);
+
+            Assert.AreEqual(0, entities.Count);
         }
     }
 }

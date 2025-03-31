@@ -47,7 +47,6 @@ namespace OsmToolkit.Finders
         {
             if (string.IsNullOrEmpty(key))
             {
-                FinderLogMessages.LogKeyNullOrEmptyError(_logger, key);
                 throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
             }
                 
@@ -65,7 +64,6 @@ namespace OsmToolkit.Finders
         {
             if (string.IsNullOrEmpty(key))
             {
-                FinderLogMessages.LogKeyNullOrEmptyError(_logger, key);
                 throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
             }
 
@@ -103,6 +101,12 @@ namespace OsmToolkit.Finders
         /// <returns>A <see cref="OsmData"/> with <see cref="OsmEntity"/> instances that are within path distance.</returns>
         public OsmData FindNearByPathDistance(double latitude, double longitude, double distanceMeters)
         {
+            if (Data.Nodes.Count == 0)
+            {
+                FinderLogMessages.LogFindNearByPathDistanceResults(_logger, 0, 0, 0, distanceMeters);
+                return new OsmData(Data.Header, Data.Bounds);
+            }
+
             var nodeDict = Data.Nodes.ToDictionary(node => node.Id);
             
             var graph = new Dictionary<long, List<(long neighborId, double edgeLength)>>();
@@ -127,7 +131,6 @@ namespace OsmToolkit.Finders
                 }
             }
 
-            
             Node startNode = Data.Nodes.OrderBy(node => CoordinatesDistanceMeters(latitude, longitude, node.Latitude, node.Longitude)).First();
 
             // Dijkstra
