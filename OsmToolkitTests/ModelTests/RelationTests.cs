@@ -1,5 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OsmToolkit.Models;
+using OsmToolkit;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,7 +21,7 @@ namespace OsmToolkit.ModelTests
             User user = GetTestUser();
             var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
             List<Member> members = new List<Member>();
-            members.Add(new Member(Models.Enums.ReferenceType.node, 2, "from"));
+            members.Add(new Member(ReferenceType.node, 2, "from"));
 
             // Act
             Relation relation = new Relation(1, true, 1, 1, _testTime, user, tags, members);
@@ -43,7 +43,7 @@ namespace OsmToolkit.ModelTests
             // Arrange
             User user = GetTestUser();
             List<Member> members = new List<Member>();
-            members.Add(new Member(Models.Enums.ReferenceType.node, 2, "from"));
+            members.Add(new Member(ReferenceType.node, 2, "from"));
 
             // Act
             Relation relation = new Relation(1, true, 1, 1, _testTime, user, members);
@@ -92,8 +92,8 @@ namespace OsmToolkit.ModelTests
             // Arrange
             User user = GetTestUser();
             List<Member> members = new List<Member>();
-            members.Add(new Member(Models.Enums.ReferenceType.node, 2, "from"));
-            var member1 = new Member(Models.Enums.ReferenceType.way, 3, "via");
+            members.Add(new Member(ReferenceType.node, 2, "from"));
+            var member1 = new Member(ReferenceType.way, 3, "via");
 
             // Act
             Relation relation = new Relation(1, true, 1, 1, _testTime, user, members);

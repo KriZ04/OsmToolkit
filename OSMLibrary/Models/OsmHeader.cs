@@ -5,7 +5,7 @@ using System.Reflection.PortableExecutable;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Models
+namespace OsmToolkit
 {
     /// <summary>
     /// Represents the header of the OSM-data, describing where it was generated and information about copyright.

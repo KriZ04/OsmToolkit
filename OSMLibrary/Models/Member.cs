@@ -5,9 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using OsmToolkit.Models.Enums;
+using OsmToolkit;
 
-namespace OsmToolkit.Models
+namespace OsmToolkit
 {
     /// <summary>
     /// A <see cref="Member"/> within a <see cref="Relation"/> instance.
