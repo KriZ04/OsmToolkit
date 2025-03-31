@@ -1,4 +1,6 @@
-﻿using OsmToolkit.Models;
+﻿//using Microsoft.Extensions.Logging;
+//using Microsoft.Extensions.Logging.Abstractions;
+using OsmToolkit.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,8 +13,9 @@ namespace OsmToolkit.Finders
     /// <summary>
     /// Used for finding specific <see cref="OsmEntity"/> instances in an <see cref="OsmData"/> instance.
     /// </summary>
-    public class OsmEntityFinder : IOsmFinder<OsmEntity>
+    internal class OsmEntityFinder : IOsmFinder<OsmEntity>
     {
+        // private readonly ILogger<OsmEntityFinder> _logger;
         /// <summary>
         /// <see cref="OsmData"/> for <see cref="OsmEntityFinder"/> to use and search through.
         /// </summary>
