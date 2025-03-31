@@ -88,11 +88,11 @@ namespace OsmToolkit.Finders
         /// <summary>
         /// Finds <see cref="OsmEntity"/> instances from a specified coordinate that are within a specified path distance.
         /// </summary>
-        /// <param name="lat">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
-        /// <param name="lon">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
+        /// <param name="latitude">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
+        /// <param name="longitude">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="distanceMeters">Distance in meters for <see cref="OsmEntityFinder"/> to search within.</param>
         /// <returns>A <see cref="OsmData"/> with <see cref="OsmEntity"/> instances that are within path distance.</returns>
-        public OsmData FindNearByPathDistance(double lat, double lon, double distanceMeters)
+        public OsmData FindNearByPathDistance(double latitude, double longitude, double distanceMeters)
         {
             var nodeDict = Data.Nodes.ToDictionary(node => node.Id);
             
@@ -101,25 +101,25 @@ namespace OsmToolkit.Finders
             {
                 for (int i = 0; i < way.NodeReferenceIds.Count - 1; i++)
                 {
-                    var fromId = way.NodeReferenceIds[i];
-                    var toId = way.NodeReferenceIds[i + 1];
-                    if (nodeDict.TryGetValue(fromId, out Node? fromNode) && nodeDict.TryGetValue(toId, out Node? toNode))
+                    var fromNodeId = way.NodeReferenceIds[i];
+                    var toNodeId = way.NodeReferenceIds[i + 1];
+                    if (nodeDict.TryGetValue(fromNodeId, out Node? fromNode) && nodeDict.TryGetValue(toNodeId, out Node? toNode))
                     {
-                        double distance = HaversineDistanceMeters(fromNode.Latitude, fromNode.Longitude, toNode.Latitude, toNode.Longitude);
+                        double distance = CoordinatesDistanceMeters(fromNode.Latitude, fromNode.Longitude, toNode.Latitude, toNode.Longitude);
 
-                        if (!graph.ContainsKey(fromId))
-                            graph[fromId] = new List<(long, double)>();
-                        if (!graph.ContainsKey(toId))
-                            graph[toId] = new List<(long, double)>();
+                        if (!graph.ContainsKey(fromNodeId))
+                            graph[fromNodeId] = new List<(long, double)>();
+                        if (!graph.ContainsKey(toNodeId))
+                            graph[toNodeId] = new List<(long, double)>();
 
-                        graph[fromId].Add((toId, distance));
-                        graph[toId].Add((fromId, distance));
+                        graph[fromNodeId].Add((toNodeId, distance));
+                        graph[toNodeId].Add((fromNodeId, distance));
                     }
                 }
             }
 
             
-            Node startNode = Data.Nodes.OrderBy(node => HaversineDistanceMeters(lat, lon, node.Latitude, node.Longitude)).First();
+            Node startNode = Data.Nodes.OrderBy(node => CoordinatesDistanceMeters(latitude, longitude, node.Latitude, node.Longitude)).First();
 
             // Dijkstra
             var visited = new HashSet<long>();
@@ -158,17 +158,17 @@ namespace OsmToolkit.Finders
         /// <summary>
         /// Finds <see cref="OsmEntity"/> instances from a specified coordinate that are within a specified radius.
         /// </summary>
-        /// <param name="lat">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
-        /// <param name="lon">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
+        /// <param name="latitude">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
+        /// <param name="longitude">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="radiusMeters">Radius in meters for <see cref="OsmEntityFinder"/> to search within.</param>
         /// <returns>A <see cref="OsmData"/> with <see cref="OsmEntity"/> instances that are within radius.</returns>
-        public OsmData FindNearByRadius(double lat, double lon, double radiusMeters)
+        public OsmData FindNearByRadius(double latitude, double longitude, double radiusMeters)
         {
             HashSet<Node> resultNodes = new HashSet<Node>();
 
             foreach (Node node in Data.Nodes)
             {
-                if (HaversineDistanceMeters(lat, lon, node.Latitude, node.Longitude) <= radiusMeters)
+                if (CoordinatesDistanceMeters(latitude, longitude, node.Latitude, node.Longitude) <= radiusMeters)
                     resultNodes.Add(node);
             }
 
@@ -179,20 +179,20 @@ namespace OsmToolkit.Finders
             return new OsmData(Data.Header, Data.Bounds, resultNodes, waysInRange, relationsInRange);
         }
 
-        private static double HaversineDistanceMeters(double lat1, double lon1, double lat2, double lon2)
+        private static double CoordinatesDistanceMeters(double latitude1, double longitude1, double latitude2, double longitude2)
         {
             const double EARTH_RADIUS = 6371000;
 
             // Degrees to radians
-            double latRadians1 = lat1 * Math.PI / 180;
-            double latRadians2 = lat2 * Math.PI / 180;
-            double latDifference = (lat2 - lat1) * Math.PI / 180;
-            double lonDifference = (lon2 - lon1) * Math.PI / 180;
+            double latitudeRadians1 = latitude1 * Math.PI / 180;
+            double latitudeRadians2 = latitude2 * Math.PI / 180;
+            double latitudeDifference = (latitude2 - latitude1) * Math.PI / 180;
+            double longitudeDifference = (longitude2 - longitude1) * Math.PI / 180;
 
             // Haversine formula
-            double a = Math.Sin(latDifference / 2) * Math.Sin(latDifference / 2) +
-                       Math.Cos(latRadians1) * Math.Cos(latRadians2) *
-                       Math.Sin(lonDifference / 2) * Math.Sin(lonDifference / 2);
+            double a = Math.Sin(latitudeDifference / 2) * Math.Sin(latitudeDifference / 2) +
+                       Math.Cos(latitudeRadians1) * Math.Cos(latitudeRadians2) *
+                       Math.Sin(longitudeDifference / 2) * Math.Sin(longitudeDifference / 2);
             double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
 
             double distance = EARTH_RADIUS * c;
