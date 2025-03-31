@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using OsmToolkit;
+using OsmToolkit.Serialization.Xml.Logging;
 using System;
 using System.Collections.Generic;
 using System.Formats.Asn1;
@@ -33,6 +34,7 @@ namespace OsmToolkit.Serialization.Xml
         {
             using var stringWriter = new StringWriter();
             await SerializeWithWriterAsync(data, stringWriter, cancellationToken);
+            SerializationXmlLogMessage.LogSerializeAsync(_logger, stringWriter);
             return stringWriter.ToString();
         }
         /// <inheritdoc />
@@ -41,12 +43,14 @@ namespace OsmToolkit.Serialization.Xml
             using var fileStream = new FileStream(path, FileMode.Open, FileAccess.Write);
             using var writer = new StreamWriter(fileStream);
             await SerializeWithWriterAsync(data, writer, cancellationToken);
+            SerializationXmlLogMessage.LogSerializeToFileAsync(_logger, path);
         }
         /// <inheritdoc />
         public async Task SerializeToStreamAsync(OsmData data, Stream stream, CancellationToken cancellationToken = default)
         {
             using var writer = new StreamWriter(stream, leaveOpen: true);
             await SerializeWithWriterAsync(data, writer, cancellationToken);
+            SerializationXmlLogMessage.LogSerializeToStreamAsync(_logger);
         }
 
         private async Task SerializeWithWriterAsync(OsmData data, TextWriter writer, CancellationToken cancellationToken)
@@ -68,20 +72,26 @@ namespace OsmToolkit.Serialization.Xml
 
             foreach(var node in data.Nodes)
             {
+                SerializationXmlLogMessage.LogWritingEntityStarted(_logger, ReferenceType.node, node.Id);
                 cancellationToken.ThrowIfCancellationRequested();
                 await WriteNode(node, xmlWriter);
+                SerializationXmlLogMessage.LogWritingEntityFinished(_logger, ReferenceType.node, node.Id);
             }
 
             foreach(var way in data.Ways)
             {
+                SerializationXmlLogMessage.LogWritingEntityStarted(_logger, ReferenceType.way, way.Id);
                 cancellationToken.ThrowIfCancellationRequested();
                 await WriteWay(way, xmlWriter);
+                SerializationXmlLogMessage.LogWritingEntityFinished(_logger, ReferenceType.way, way.Id);
             }
 
             foreach(var relation in data.Relations)
             {
+                SerializationXmlLogMessage.LogWritingEntityStarted(_logger, ReferenceType.relation, relation.Id);
                 cancellationToken.ThrowIfCancellationRequested();
                 await WriteRelation(relation, xmlWriter);
+                SerializationXmlLogMessage.LogWritingEntityFinished(_logger, ReferenceType.relation, relation.Id);
             }
 
 

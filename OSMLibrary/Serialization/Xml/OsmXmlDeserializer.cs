@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging.Abstractions;
 using OsmToolkit;
 using OsmToolkit.Serialization.IO;
+using OsmToolkit.Serialization.Xml.Logging;
 using System;
 using System.Collections.Generic;
 using System.Formats.Asn1;
