@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using OsmToolkit.Finders.Logging;
 using OsmToolkit.Models;
 using System;
 using System.Collections.Generic;
@@ -27,7 +28,7 @@ namespace OsmToolkit.Finders
         /// <param name="data">Data for <see cref="OsmEntityFinder"/> to use and search through.</param>
         /// <param name="logger">An optional logger diagnostic or debug output. If <c>null</c>, a <see cref="NullLogger{OsmEntityFinder}"/> is used.</param>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
-        public OsmEntityFinder(OsmData data, ILogger<OsmEntityFinder>? logger = null) 
+        public OsmEntityFinder(OsmData data, ILogger<OsmEntityFinder>? logger = null)
         {
             if (data == null) 
                 throw new ArgumentNullException(nameof(data), "Data cannot be null, must be defined.");
@@ -45,8 +46,11 @@ namespace OsmToolkit.Finders
         public OsmData FindByTag(string key)
         {
             if (string.IsNullOrEmpty(key))
+            {
+                FinderLogMessages.LogKeyNullOrEmptyError(_logger, key);
                 throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
-
+            }
+                
             return FindByTag(key, null);
         }
 
@@ -60,7 +64,10 @@ namespace OsmToolkit.Finders
         public OsmData FindByTag(string key, string? value = null)
         {
             if (string.IsNullOrEmpty(key))
+            {
+                FinderLogMessages.LogKeyNullOrEmptyError(_logger, key);
                 throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
+            }
 
             List<OsmEntity> entities = new List<OsmEntity>();
             entities.AddRange(Data.Nodes);
@@ -81,6 +88,8 @@ namespace OsmToolkit.Finders
                 }
                     
             }
+
+            FinderLogMessages.LogFindByTagResults(_logger, foundNodes.Count, foundWays.Count, foundRelations.Count, key, value ?? "");
 
             return new OsmData(Data.Header, Data.Bounds, foundNodes, foundWays, foundRelations);
         }
@@ -152,7 +161,10 @@ namespace OsmToolkit.Finders
             var waysInRange = Data.Ways.Where(way => way.NodeReferenceIds.Any(id => nodeIdsInRange.Contains(id)));
             var relationsInRange = Data.Relations.Where(relation => relation.Members.Any(member => nodeIdsInRange.Contains(member.ReferenceId)));
 
-            return new OsmData(Data.Header, Data.Bounds, resultNodes, waysInRange, relationsInRange);
+            var results = new OsmData(Data.Header, Data.Bounds, resultNodes, waysInRange, relationsInRange);
+            FinderLogMessages.LogFindNearByPathDistanceResults(_logger, results.Nodes.Count, results.Ways.Count, results.Relations.Count, distanceMeters);
+
+            return results;
         }
 
         /// <summary>
@@ -175,6 +187,9 @@ namespace OsmToolkit.Finders
             var nodeIdsInRange = new HashSet<long>(resultNodes.Select(node => node.Id));
             var waysInRange = Data.Ways.Where(way => way.NodeReferenceIds.Any(id => nodeIdsInRange.Contains(id)));
             var relationsInRange = Data.Relations.Where(relation => relation.Members.Any(member => nodeIdsInRange.Contains(member.ReferenceId)));
+
+            var results = new OsmData(Data.Header, Data.Bounds, resultNodes, waysInRange, relationsInRange);
+            FinderLogMessages.LogFindNearByRadiusResults(_logger, results.Nodes.Count, results.Ways.Count, results.Relations.Count, radiusMeters);
 
             return new OsmData(Data.Header, Data.Bounds, resultNodes, waysInRange, relationsInRange);
         }
