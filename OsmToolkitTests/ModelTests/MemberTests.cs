@@ -60,7 +60,7 @@ namespace OsmToolkit.ModelTests
         }
 
         [TestMethod()]
-        public void Member_ReferenceIdEqualToZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WhenReferenceIdIsZero_ShouldThrowArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new Member(ReferenceType.node, 0, "from");
@@ -71,7 +71,7 @@ namespace OsmToolkit.ModelTests
 
 
         [TestMethod()]
-        public void Member_ReferenceIdBelowZero_ThrowsArgumentOutOfRangeException()
+        public void Constructor_WhenReferenceIdIsNegative_ThrowsArgumentOutOfRangeException()
         {
             // Arrange & Act
             Action actual = () => new Member(ReferenceType.node, -1, "from");

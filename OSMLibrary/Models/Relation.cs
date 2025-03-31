@@ -33,7 +33,7 @@ namespace OsmToolkit
         /// or if <paramref name="members"/> contain less than one element.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="members"/> is <c>null</c>.</exception>
         public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, IList<Member> members)
-            : this(id, visible, version, changeSet, timestamp, user, tags: null, members) { }
+            : this(id, visible, version, changeSet, timestamp, user, members, tags: null) { }
 
         /// <summary>
         /// Initializes a new <see cref="Relation"/> object with specified tags.
@@ -45,12 +45,12 @@ namespace OsmToolkit
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
-        /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
+        /// <param name="tags"> Optional dictionary containing key-value string pairs used to attach metadata to the <see cref="OsmEntity"/>. If not provided or <c>null</c>, an empty dictionary is used by default. </param>
         /// <param name="members">Collection of the <see cref="Relation"/>'s members.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
         /// or if <paramref name="members"/> contain less than one element.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="members"/> is <c>null</c>.</exception>
-        public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, IList<Member> members)
+        public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, IList<Member> members, Dictionary<string, string>? tags = null)
             : base(id, visible, version, changeSet, timestamp, user, tags)
         {
             if (members is null)

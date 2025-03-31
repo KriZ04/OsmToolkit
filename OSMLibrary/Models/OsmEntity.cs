@@ -54,7 +54,7 @@ namespace OsmToolkit
         /// <param name="version">Current version number of <see cref="OsmEntity"/>, must be of values above 0.</param>
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
-        /// <param name="user">Creator of <see cref="OsmEntity"/>, cannot be <c>null</c>.</param>
+        /// <param name="user">Creator of <see cref="OsmEntity"/>, cannot be <c>empty</c>.</param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
         protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user)
@@ -95,10 +95,10 @@ namespace OsmToolkit
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>, cannot be <c>null</c>.</param>
-        /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
+        /// <param name="tags"> Optional dictionary containing key-value string pairs used to attach metadata to the <see cref="OsmEntity"/>. If not provided or <c>null</c>, an empty dictionary is used by default. </param>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
-        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags)
+        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags = null)
             : this(id, visible, version, changeSet, timestamp, user)
         {
             _tags = tags ?? new Dictionary<string, string>();

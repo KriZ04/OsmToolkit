@@ -21,7 +21,7 @@ namespace OsmToolkit.ModelTests.FactoryTests
             User user = GetTestUser();
             var tags = new Dictionary<string, string> { { "amenity", "restaurant" } };
 
-            var actual = factory.CreateNode(1, true, 1, 1, DateTime.UtcNow, user, tags, 0, 0);
+            var actual = factory.CreateNode(1, true, 1, 1, DateTime.UtcNow, user, 0, 0, tags);
 
             Assert.IsTrue(actual is Node);
         }
@@ -47,7 +47,7 @@ namespace OsmToolkit.ModelTests.FactoryTests
             nodeIdReferences.Add(2);
             nodeIdReferences.Add(3);
 
-            var actual = factory.CreateWay(1, true, 1, 1, DateTime.UtcNow, user, tags, nodeIdReferences);
+            var actual = factory.CreateWay(1, true, 1, 1, DateTime.UtcNow, user, nodeIdReferences, tags);
 
             Assert.IsTrue(actual is Way);
         }
@@ -75,7 +75,7 @@ namespace OsmToolkit.ModelTests.FactoryTests
             List<Member> members = new List<Member>();
             members.Add(new Member(ReferenceType.node, 2, "from"));
 
-            var actual = factory.CreateRelation(1, true, 1, 1, DateTime.UtcNow, user, tags, members);
+            var actual = factory.CreateRelation(1, true, 1, 1, DateTime.UtcNow, user, members, tags);
 
             Assert.IsTrue(actual is Relation);
         }

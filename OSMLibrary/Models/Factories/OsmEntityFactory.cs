@@ -46,16 +46,16 @@ namespace OsmToolkit.Factories
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
-        /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
+        /// <param name="tags"> Optional dictionary containing key-value string pairs used to attach metadata to the <see cref="OsmEntity"/>. If not provided or <c>null</c>, an empty dictionary is used by default. </param>
         /// <param name="latitude">Distance north or south of equator, must be within the range of -90 to 90.</param>
         /// <param name="longitude">Distance east or west of prime meridian, must be within the range of -180 to 180.</param>
         /// <returns>A new instance of <see cref="Node"/> with specified tags.</returns>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
         /// or if <paramref name="latitude"/> is out of the range -90 to 90 or <paramref name="longitude"/> is out of the range -180 to 180.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
-        public Node CreateNode(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags, 
-            double latitude, double longitude)
-            => new Node(id, visible, version, changeSet, timestamp, user, tags, latitude, longitude);
+        public Node CreateNode(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, 
+            double latitude, double longitude, Dictionary<string, string>? tags = null)
+            => new Node(id, visible, version, changeSet, timestamp, user, latitude, longitude, tags);
 
         /// <summary>
         /// Initializes a new <see cref="Way"/> object without specified tags.
@@ -86,15 +86,15 @@ namespace OsmToolkit.Factories
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
-        /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
+        /// <param name="tags"> Optional dictionary containing key-value string pairs used to attach metadata to the <see cref="OsmEntity"/>. If not provided or <c>null</c>, an empty dictionary is used by default. </param>
         /// <param name="nodeReferenceIds">List of reference ids containing the <see cref="Way"/>'s nodes.</param>
         /// <returns>A new instance of <see cref="Way"/> with specified tags.</returns>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
         /// or if <paramref name="nodeReferenceIds"/> contains less than two elements.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="nodeReferenceIds"/> is <c>null</c>.</exception>
-        public Way CreateWay(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags,
-            List<long> nodeReferenceIds)
-            => new Way(id, visible, version, changeSet, timestamp, user, tags, nodeReferenceIds);
+        public Way CreateWay(long id, bool visible, int version, long changeSet, DateTime timestamp, User user,
+            List<long> nodeReferenceIds, Dictionary<string, string>? tags = null)
+            => new Way(id, visible, version, changeSet, timestamp, user, nodeReferenceIds, tags);
 
         /// <summary>
         /// Initializes a new <see cref="Relation"/> object without specified tags.
@@ -125,15 +125,15 @@ namespace OsmToolkit.Factories
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
         /// <param name="user">Creator of <see cref="OsmEntity"/>.</param>
-        /// <param name="tags">Dictionary containing key-value string pairs used to attach metadata to <see cref="OsmEntity"/>, is <c>null</c> by default.</param>
+        /// <param name="tags"> Optional dictionary containing key-value string pairs used to attach metadata to the <see cref="OsmEntity"/>. If not provided or <c>null</c>, an empty dictionary is used by default. </param>
         /// <param name="members">Collection of the <see cref="Relation"/>'s members.</param>
         /// <returns>A new instance of <see cref="Relation"/> with specified tags.</returns>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
         /// or if <paramref name="members"/> contain less than one element.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> or <paramref name="members"/> is <c>null</c>.</exception>
-        public Relation CreateRelation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags,
-            List<Member> members)
-            => new Relation(id, visible, version, changeSet, timestamp, user, tags, members);
+        public Relation CreateRelation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user,
+            List<Member> members, Dictionary<string, string>? tags = null)
+            => new Relation(id, visible, version, changeSet, timestamp, user, members, tags);
 
     }
 }
