@@ -148,8 +148,6 @@ namespace OsmToolkit.Finders
             var relationsInRange = Data.Relations.Where(relation => relation.Members.Any(member => nodeIdsInRange.Contains(member.ReferenceId)));
 
             return new OsmData(Data.Header, Data.Bounds, resultNodes, waysInRange, relationsInRange);
-
-            //return resultNodes.Cast<OsmEntity>().Concat(waysInRange).Concat(relationsInRange);
         }
 
         /// <summary>
@@ -174,8 +172,6 @@ namespace OsmToolkit.Finders
             var relationsInRange = Data.Relations.Where(relation => relation.Members.Any(member => nodeIdsInRange.Contains(member.ReferenceId)));
 
             return new OsmData(Data.Header, Data.Bounds, resultNodes, waysInRange, relationsInRange);
-
-            //return resultNodes.Cast<OsmEntity>().Concat(waysInRange).Concat(relationsInRange);
         }
 
         private static double HaversineDistanceMeters(double lat1, double lon1, double lat2, double lon2)
