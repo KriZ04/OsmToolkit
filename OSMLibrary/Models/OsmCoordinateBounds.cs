@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Models
+namespace OsmToolkit
 {
     /// <summary>
     /// Represents the latitude and longitude bounds for OSM-data.

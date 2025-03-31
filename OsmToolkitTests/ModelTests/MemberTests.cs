@@ -1,6 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OsmToolkit.Models;
-using OsmToolkit.Models.Enums;
+using OsmToolkit;
 using System;
 using System.Collections.Generic;
 using System.Linq;

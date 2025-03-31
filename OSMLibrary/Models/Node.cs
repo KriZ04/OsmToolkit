@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Models
+namespace OsmToolkit
 {
     /// <summary>
     /// Represents a point of interest on earth.

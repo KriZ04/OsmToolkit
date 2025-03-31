@@ -5,7 +5,7 @@ using System.Security.AccessControl;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Models
+namespace OsmToolkit
 {
     /// <summary>
     /// Connection between two or more nodes.
