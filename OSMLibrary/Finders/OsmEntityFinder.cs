@@ -1,5 +1,5 @@
-﻿//using Microsoft.Extensions.Logging;
-//using Microsoft.Extensions.Logging.Abstractions;
+﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using OsmToolkit.Models;
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ namespace OsmToolkit.Finders
     /// </summary>
     internal class OsmEntityFinder : IOsmFinder<OsmEntity>
     {
-        // private readonly ILogger<OsmEntityFinder> _logger;
+        private readonly ILogger<OsmEntityFinder> _logger;
         /// <summary>
         /// <see cref="OsmData"/> for <see cref="OsmEntityFinder"/> to use and search through.
         /// </summary>
@@ -25,13 +25,15 @@ namespace OsmToolkit.Finders
         /// Initializes a new instance of the <see cref="OsmEntityFinder"/> class.
         /// </summary>
         /// <param name="data">Data for <see cref="OsmEntityFinder"/> to use and search through.</param>
+        /// <param name="logger">An optional logger diagnostic or debug output. If <c>null</c>, a <see cref="NullLogger{OsmEntityFinder}"/> is used.</param>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
-        public OsmEntityFinder(OsmData data) 
+        public OsmEntityFinder(OsmData data, ILogger<OsmEntityFinder>? logger = null) 
         {
             if (data == null) 
                 throw new ArgumentNullException(nameof(data), "Data cannot be null, must be defined.");
 
             Data = data;
+            _logger = logger ?? new NullLogger<OsmEntityFinder>();
         }
 
         /// <summary>
