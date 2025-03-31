@@ -1,5 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OsmToolkit.Finders;
+using OsmToolkit;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Reflection;
 using OsmToolkit.Factories;
+using OsmToolkit.Finders;
 
 namespace OsmToolkit.FindersTests
 {

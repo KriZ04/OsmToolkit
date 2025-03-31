@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\OSMLibrary\OsmToolkit.csproj" />
+    <ProjectReference Include="..\OsmToolkit\OsmToolkit.csproj" />
   </ItemGroup>
 
   <ItemGroup>
