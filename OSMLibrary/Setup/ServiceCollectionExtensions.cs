@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Setup
+namespace OsmToolkit
 {
     public static class ServiceCollectionExtensions
     {

@@ -1,5 +1,4 @@
 ﻿using OsmToolkit;
-using OsmToolkit.Models.Enums;
 using OsmToolkit.Serialization;
 using OsmToolkit.Serialization.IO;
 using OsmToolkit.Serialization.Xml;
@@ -10,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
 
-namespace OsmToolkitTests.SerializationTests
+namespace OsmToolkit.Tests.Serialization.Xml
 {
 
     public class FakeFileProvider : IFileProvider

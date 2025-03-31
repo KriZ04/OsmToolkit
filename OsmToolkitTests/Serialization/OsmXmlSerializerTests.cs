@@ -1,9 +1,8 @@
 using OsmToolkit;
-using OsmToolkit.Models;
 using OsmToolkit.Serialization.Xml;
 using System.Threading.Tasks;
 
-namespace OsmToolkitTests.SerializationTests
+namespace OsmToolkit.Tests.Serialization.Xml
 {
     [TestClass]
     public class OsmXmlSerializerTests
@@ -18,8 +17,8 @@ namespace OsmToolkitTests.SerializationTests
 
             var time = new DateTime(2024, 03, 25, 12, 00, 00, DateTimeKind.Utc);
             var user1 = new User(1, "test-user");
-            var member1 = new Member(OsmToolkit.Models.Enums.ReferenceType.node, 678, "");
-            var member2 = new Member(OsmToolkit.Models.Enums.ReferenceType.node, 789, "");
+            var member1 = new Member(ReferenceType.node, 678, "");
+            var member2 = new Member(ReferenceType.node, 789, "");
 
             var header = new OsmHeader(0.6, "test", "OSM", "OSM Attribution", "ODbL");
             var bounds = new OsmCoordinateBounds(10.0, 20.0, 11.0, 21.0);

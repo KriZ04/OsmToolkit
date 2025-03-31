@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using OsmToolkit.Models;
+using OsmToolkit;
 using System;
 using System.Collections.Generic;
 using System.Formats.Asn1;

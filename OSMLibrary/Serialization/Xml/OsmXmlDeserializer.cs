@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using OsmToolkit.Models;
-using OsmToolkit.Models.Enums;
+using OsmToolkit;
 using OsmToolkit.Serialization.IO;
 using System;
 using System.Collections.Generic;
