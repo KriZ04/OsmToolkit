@@ -57,7 +57,7 @@ namespace OsmToolkit.FindersTests
                 new List<long> { node1.Id, node2.Id, node3.Id }, new Dictionary<string, string> { { "highway", "residential" } });
 
             var way2 = factory.CreateWay(110, true, 1, 10, DateTime.UtcNow, user,
-                new List<long> { node3.Id, node3_5.Id}, 
+                new List<long> { node3.Id, node3_5.Id },
                 new Dictionary<string, string> { { "highway", "residential" } });
 
             // Way connecting to far but distant nodes
@@ -250,9 +250,6 @@ namespace OsmToolkit.FindersTests
 
             foreach (var id in unexpectedIds)
                 Assert.IsFalse(entities.Any(e => e.Id == id));
-
-            foreach(var result in entities)
-                Console.WriteLine(result.ToString() + " " + result.Id);
         }
 
         [TestMethod()]
@@ -273,9 +270,6 @@ namespace OsmToolkit.FindersTests
             entities.AddRange(results.Relations);
 
             // Assert
-            foreach (var result in entities)
-                Console.WriteLine(result.ToString() + " " + result.Id);
-
             Assert.AreEqual(0, entities.Count);
         }
 
@@ -286,7 +280,7 @@ namespace OsmToolkit.FindersTests
             OsmEntityFinder finder = new OsmEntityFinder();
 
             // Act
-            double lat = 40.7128, lon = -74.0060, range = 200; 
+            double lat = 40.7128, lon = -74.0060, range = 200;
             Action actual = () => finder.FindNearByPathDistance(null, lat, lon, range);
 
             // Assert
@@ -313,15 +307,12 @@ namespace OsmToolkit.FindersTests
             var unexpectedIds = new[] { 4L, 5L, 6L, 7L, 103L, 202L, 991L, 992L, 993L };
 
             // Assert
-            foreach (var result in entities)
-                Console.WriteLine(result.ToString() + " " + result.Id);
-
             foreach (var id in expectedIds)
                 Assert.IsTrue(entities.Any(e => e.Id == id));
 
             foreach (var id in unexpectedIds)
                 Assert.IsFalse(entities.Any(e => e.Id == id));
-  
+
         }
 
         [TestMethod()]
@@ -342,9 +333,6 @@ namespace OsmToolkit.FindersTests
             entities.AddRange(results.Relations);
 
             // Assert
-            foreach (var result in entities)
-                Console.WriteLine(result.ToString() + " " + result.Id);
-
             Assert.AreEqual(0, entities.Count);
         }
 

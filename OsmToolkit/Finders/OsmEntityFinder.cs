@@ -13,7 +13,7 @@ namespace OsmToolkit.Finders
     /// <summary>
     /// Used for finding specific <see cref="OsmEntity"/> instances in an <see cref="OsmData"/> instance.
     /// </summary>
-    internal class OsmEntityFinder : IOsmFinder<OsmEntity>
+    internal class OsmEntityFinder : IOsmFinder<OsmEntity>, IOsmFinderExtended<OsmEntity>
     {
         private readonly ILogger<OsmEntityFinder> _logger;
 
@@ -27,43 +27,21 @@ namespace OsmToolkit.Finders
         }
 
         /// <summary>
-        /// Finds <see cref="OsmEntity"/> instances that contain a specified tag by only key.
+        /// Finds <see cref="OsmEntity"/> instances that have a specified id.
         /// </summary>
         /// <param name="data">Data for <see cref="OsmEntityFinder"/> to use and search through.</param>
-        /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c> or an empty string.</param>
-        /// <returns>A <see cref="OsmData"/> with <see cref="OsmEntity"/> instances that contain the specified tag.</returns>
+        /// <param name="id">Unique identifier for <see cref="OsmEntity"/>, must be of values above 0.</param>
+        /// <returns>An <see cref="OsmData"/> instance with <see cref="OsmEntity"/> instances that have the specified id.</returns>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
-        /// <exception cref="ArgumentException">Throws if <paramref name="key"/> is <c>null</c> or an empty string.</exception>
-        public OsmData FindByTag(OsmData data, string key)
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/> is less than or equal to 0.</exception>
+        public OsmData FindByOsmId(OsmData data, long id)
         {
             if (data == null)
                 throw new ArgumentNullException(nameof(data), "Data cannot be null, must be defined.");
 
-            if (string.IsNullOrEmpty(key))
+            if (id < 1)
             {
-                throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
-            }
-                
-            return FindByTag(data, key, null);
-        }
-
-        /// <summary>
-        /// Finds <see cref="OsmEntity"/> instances that contain a specified tag by key and value.
-        /// </summary>
-        /// <param name="data">Data for <see cref="OsmEntityFinder"/> to use and search through.</param>
-        /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c> or an empty string.</param>
-        /// <param name="value">The value describing the corresponding metadata, can be <c>null</c>.</param>
-        /// <returns>A <see cref="OsmData"/> with <see cref="OsmEntity"/> instances that contain the specified tag and value.</returns>
-        /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
-        /// <exception cref="ArgumentException">Throws if <paramref name="key"/> is <c>null</c> or an empty string.</exception>
-        public OsmData FindByTag(OsmData data, string key, string? value = null)
-        {
-            if (data == null)
-                throw new ArgumentNullException(nameof(data), "Data cannot be null, must be defined.");
-
-            if (string.IsNullOrEmpty(key))
-            {
-                throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
+                throw new ArgumentOutOfRangeException(nameof(id), $"Id must be greater than 0.");
             }
 
             List<OsmEntity> entities = new List<OsmEntity>();
@@ -77,17 +55,140 @@ namespace OsmToolkit.Finders
 
             foreach (OsmEntity entity in entities)
             {
-                if (entity.Tags.ContainsKey(key) && (value == null || entity.Tags[key] == value))
+                if (entity.Id == id)
                 {
                     if (entity is Node node) foundNodes.Add(node);
                     else if (entity is Way way) foundWays.Add(way);
                     else if (entity is Relation relation) foundRelations.Add(relation);
-                }    
+                }
             }
 
-            FinderLogMessages.LogFindByTagResults(_logger, foundNodes.Count, foundWays.Count, foundRelations.Count, key, value ?? "");
+            return new OsmData(data.Header, data.Bounds, foundNodes, foundWays, foundRelations);
+        }
+
+        /// <summary>
+        /// Finds <see cref="OsmEntity"/> instances that contain a specified tag by only key.
+        /// </summary>
+        /// <param name="data">Data for <see cref="OsmEntityFinder"/> to use and search through.</param>
+        /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c> or an empty string.</param>
+        /// <returns>An <see cref="OsmData"/> instance with <see cref="OsmEntity"/> instances that contain the specified tag.</returns>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentException">Throws if <paramref name="key"/> is <c>null</c> or an empty string.</exception>
+        public OsmData FindByTag(OsmData data, string key)
+        {
+            if (data == null)
+                throw new ArgumentNullException(nameof(data), "Data cannot be null, must be defined.");
+
+            if (string.IsNullOrEmpty(key))
+            {
+                throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
+            }
+
+            return FindByTag(data, key, null);
+        }
+
+        /// <summary>
+        /// Finds <see cref="OsmEntity"/> instances that contain a specified tag by key and value.
+        /// </summary>
+        /// <param name="data">Data for <see cref="OsmEntityFinder"/> to use and search through.</param>
+        /// <param name="key">The key value to access the corresponding metadata, cannot be <c>null</c> or an empty string.</param>
+        /// <param name="value">The value describing the corresponding metadata, can be <c>null</c>.</param>
+        /// <returns>An <see cref="OsmData"/> instance with <see cref="OsmEntity"/> instances that contain the specified tag and value.</returns>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
+        /// <exception cref="ArgumentException">Throws if <paramref name="key"/> is <c>null</c> or an empty string.</exception>
+        public OsmData FindByTag(OsmData data, string key, string? value = null)
+        {
+            if (data == null)
+                throw new ArgumentNullException(nameof(data), "Data cannot be null, must be defined.");
+
+            if (string.IsNullOrEmpty(key))
+            {
+                throw new ArgumentException($"{key} cannot be null or empty string.", nameof(key));
+            }
+
+            Dictionary<string, string?> tags = new Dictionary<string, string?>();
+            tags.Add(key, value ?? String.Empty);
+
+            OsmData foundData = FindByTags(data, tags);
+
+            FinderLogMessages.LogFindByTagResults(_logger, foundData.Nodes.Count, foundData.Ways.Count, foundData.Relations.Count, key, value ?? "");
+
+            return foundData;
+        }
+
+        /// <summary>
+        /// Finds <see cref="OsmEntity"/> instances that contain the specified tags in a dictionary with key-value string pairs.
+        /// </summary>
+        /// <param name="data">Data for <see cref="OsmEntityFinder"/> to use and search through.</param>
+        /// <param name="tags">Dictionary containing key-value string pairs describing the metadata of the <see cref="OsmEntity"/> instances.</param>
+        /// <returns>An <see cref="OsmData"/> instance with <see cref="OsmEntity"/> instances that contain the specified tags and values.</returns>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> or <paramref name="tags"/> is <c>null</c>.</exception>
+        public OsmData FindByTags(OsmData data, Dictionary<string, string> tags)
+        {
+            if (data == null)
+                throw new ArgumentNullException(nameof(data), "Data cannot be null, must be defined.");
+
+            if (tags == null)
+                throw new ArgumentNullException(nameof(tags), "Tags cannot be null, must be defined.");
+
+            List<OsmEntity> entities = new List<OsmEntity>();
+            entities.AddRange(data.Nodes);
+            entities.AddRange(data.Ways);
+            entities.AddRange(data.Relations);
+
+            List<Node> foundNodes = new List<Node>();
+            List<Way> foundWays = new List<Way>();
+            List<Relation> foundRelations = new List<Relation>();
+
+            foreach (OsmEntity entity in entities)
+            {
+                bool isNotFound = false;
+                foreach (string key in tags.Keys)
+                {
+                    if (!entity.Tags.ContainsKey(key) || (tags[key] != String.Empty && entity.Tags[key] != tags[key]))
+                    {
+                        isNotFound = true;
+                        break;
+                    }
+                }
+
+                if (!isNotFound)
+                {
+                    if (entity is Node node) foundNodes.Add(node);
+                    else if (entity is Way way) foundWays.Add(way);
+                    else if (entity is Relation relation) foundRelations.Add(relation);
+                }
+            }
 
             return new OsmData(data.Header, data.Bounds, foundNodes, foundWays, foundRelations);
+        }
+
+        /// <summary>
+        /// Finds the nearest possible <see cref="Node"/> instance from a specified coordinate.
+        /// </summary>
+        /// <param name="data">Data for <see cref="OsmEntityFinder"/> to use and search through.</param>
+        /// <param name="latitude">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
+        /// <param name="longitude">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
+        /// <returns>An <see cref="OsmData"/> instance with the nearest possible <see cref="Node"/> instance.</returns>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
+        public OsmData FindNearest(OsmData data, double latitude, double longitude)
+        {
+            if (data == null)
+                throw new ArgumentNullException(nameof(data), "Data cannot be null, must be defined.");
+
+            List<Node> foundNodes = new List<Node>();
+
+            foreach (Node node in data.Nodes)
+            {
+                if (foundNodes.Count == 0)
+                    foundNodes.Add(node);
+                else if (CoordinatesDistanceMeters(latitude, longitude, node.Latitude, node.Longitude) < CoordinatesDistanceMeters(latitude, longitude, foundNodes[0].Latitude, foundNodes[0].Longitude))
+                    foundNodes[0] = node;
+            }
+
+            FinderLogMessages.LogFindNearest(_logger, foundNodes.Count, 0, 0, latitude, longitude);
+
+            return new OsmData(data.Header, data.Bounds, foundNodes, new List<Way>(), new List<Relation>());
         }
 
         /// <summary>
@@ -97,7 +198,7 @@ namespace OsmToolkit.Finders
         /// <param name="latitude">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="longitude">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="distanceMeters">Distance in meters for <see cref="OsmEntityFinder"/> to search within.</param>
-        /// <returns>A <see cref="OsmData"/> with <see cref="OsmEntity"/> instances that are within path distance.</returns>
+        /// <returns>An <see cref="OsmData"/> instance with <see cref="OsmEntity"/> instances that are within path distance.</returns>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
         public OsmData FindNearByPathDistance(OsmData data, double latitude, double longitude, double distanceMeters)
         {
@@ -111,7 +212,7 @@ namespace OsmToolkit.Finders
             }
 
             var nodeDict = data.Nodes.ToDictionary(node => node.Id);
-            
+
             var graph = new Dictionary<long, List<(long neighborId, double edgeLength)>>();
             foreach (var way in data.Ways)
             {
@@ -149,7 +250,7 @@ namespace OsmToolkit.Finders
                 var (currentId, currentDistance) = queue.Dequeue();
                 resultNodes.Add(nodeDict[currentId]);
 
-                if (!graph.ContainsKey(currentId)) 
+                if (!graph.ContainsKey(currentId))
                     continue;
 
                 foreach (var (neighborId, edgeDistance) in graph[currentId])
@@ -180,7 +281,7 @@ namespace OsmToolkit.Finders
         /// <param name="latitude">Latitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="longitude">Longitude for <see cref="OsmEntityFinder"/> to search from.</param>
         /// <param name="radiusMeters">Radius in meters for <see cref="OsmEntityFinder"/> to search within.</param>
-        /// <returns>A <see cref="OsmData"/> with <see cref="OsmEntity"/> instances that are within radius.</returns>
+        /// <returns>An <see cref="OsmData"/> instance with <see cref="OsmEntity"/> instances that are within radius.</returns>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
         public OsmData FindNearByRadius(OsmData data, double latitude, double longitude, double radiusMeters)
         {
