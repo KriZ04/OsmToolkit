@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection.PortableExecutable;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace OsmToolkit
@@ -15,22 +16,27 @@ namespace OsmToolkit
         /// <summary>
         /// Current version number of the OSM schema.
         /// </summary>
+        [JsonPropertyName("version"), JsonPropertyOrder(0)]
         public double Version { get; }
         /// <summary>
         /// Describes the generator used to create the OSM-data.
         /// </summary>
+        [JsonPropertyName("generator"), JsonPropertyOrder(1)]
         public string Generator { get; }
         /// <summary>
         /// Describes the copyright owners of the OSM-data.
         /// </summary>
+        [JsonPropertyName("copyright"), JsonPropertyOrder(2)]
         public string Copyright { get; }
         /// <summary>
         /// Contains an URL to the copyright owners' copyright page.
         /// </summary>
+        [JsonPropertyName("attribution"), JsonPropertyOrder(3)]
         public string AttributionUrl { get; }
         /// <summary>
         /// Contains an URL to the copyright owners' license of use.
         /// </summary>5
+        [JsonPropertyName("license"), JsonPropertyOrder(4)]
         public string LicenseUrl { get; }
 
         /// <summary>

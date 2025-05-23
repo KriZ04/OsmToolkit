@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace OsmToolkit
@@ -14,18 +15,22 @@ namespace OsmToolkit
         /// <summary>
         /// Minimum distance north or south of equator, within the range of -90 to 90.
         /// </summary>
+        [JsonPropertyName("minlat"), JsonPropertyOrder(0)]
         public double MinimumLatitude { get; }
         /// <summary>
         /// Minimum distance east or west of prime meridian, within the range of -180 to 180.
         /// </summary>
+        [JsonPropertyName("minlon"), JsonPropertyOrder(1)]
         public double MinimumLongitude { get; }
         /// <summary>
         /// Maximum distance north or south of equator, within the range of -90 to 90.
         /// </summary>
+        [JsonPropertyName("maxlat"), JsonPropertyOrder(2)]
         public double MaximumLatitude { get; }
         /// <summary>
         /// Maximum distance east or west of prime meridian, within the range of -180 to 180.
         /// </summary>
+        [JsonPropertyName("maxlon"), JsonPropertyOrder(3)]
         public double MaximumLongitude { get; }
 
         /// <summary>

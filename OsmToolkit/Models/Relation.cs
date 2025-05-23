@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
@@ -16,6 +17,7 @@ namespace OsmToolkit
         /// <summary>
         /// List of the <see cref="Relation"/> instance's members.
         /// </summary>
+        [JsonPropertyName("members"), JsonPropertyOrder(6)]
         public IList<Member> Members => _members;
 
         /// <summary>

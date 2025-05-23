@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
@@ -17,32 +18,39 @@ namespace OsmToolkit
         /// <summary>
         /// A read-only dictionary of key-value string pairs representing metadata for <see cref="OsmEntity"/>.
         /// </summary>
+        [JsonPropertyName("tags"), JsonPropertyOrder(8)]
         public IReadOnlyDictionary<string, string> Tags => _tags;
 
         /// <summary>
         /// Unique identifier for <see cref="OsmEntity"/>.
         /// </summary>
+        [JsonPropertyName("id"), JsonPropertyOrder(0)]
         public long Id { get; }
         /// <summary>
         /// Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
         /// <c>true</c> if it is still part of the active map data, or <c>false</c> if otherwise.
         /// </summary>
+        [JsonPropertyName("visible"), JsonPropertyOrder(1)]
         public bool Visible { get; set; }
         /// <summary>
         /// Current version number of <see cref="OsmEntity"/>.
         /// </summary>
+        [JsonPropertyName("version"), JsonPropertyOrder(2)]
         public int Version { get; set; }
         /// <summary>
         /// Id of the set of changes the <see cref="OsmEntity"/> was last modified in.
         /// </summary>
+        [JsonPropertyName("changeset"), JsonPropertyOrder(3)]
         public long ChangeSet { get; set; }
         /// <summary>
         /// Last time <see cref="OsmEntity"/> was changed.
         /// </summary>
+        [JsonPropertyName("timestamp"), JsonPropertyOrder(4)]
         public DateTime Timestamp { get; set; }
         /// <summary>
         /// Creator of <see cref="OsmEntity"/>.
         /// </summary>
+        [JsonPropertyName("user"), JsonPropertyOrder(5)]
         public User User { get; set; }
 
         /// <summary>

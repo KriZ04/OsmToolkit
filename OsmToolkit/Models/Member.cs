@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using OsmToolkit;
@@ -17,14 +18,17 @@ namespace OsmToolkit
         /// <summary>
         /// The specified <see cref="OsmEntity"/> type.
         /// </summary>
+        [JsonPropertyName("type"), JsonPropertyOrder(0)]
         public ReferenceType Type { get; set; }
         /// <summary>
         /// A reference to the id of the <see cref="OsmEntity"/> instance.
         /// </summary>
+        [JsonPropertyName("ref"), JsonPropertyOrder(1)]
         public long ReferenceId { get; }
         /// <summary>
         /// The specified <see cref="Member"/> role for a <see cref="Relation"/>.
         /// </summary>
+        [JsonPropertyName("role"), JsonPropertyOrder(2)]
         public string Role { get; set; }
 
         /// <summary>

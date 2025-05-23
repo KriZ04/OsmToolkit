@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.AccessControl;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace OsmToolkit
@@ -16,6 +17,7 @@ namespace OsmToolkit
         /// <summary>
         /// A read-only list of reference ids containing the <see cref="Way"/>'s nodes.
         /// </summary>
+        [JsonPropertyName("nodeRefs"), JsonPropertyOrder(6)]
         public IReadOnlyList<long> NodeReferenceIds => _nodeReferenceIds;
 
         /// <summary>

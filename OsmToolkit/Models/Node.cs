@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace OsmToolkit
@@ -15,10 +16,12 @@ namespace OsmToolkit
         /// <summary>
         /// Distance north or south of equator, within the range of -90 to 90.
         /// </summary>
+        [JsonPropertyName("lat"), JsonPropertyOrder(6)]
         public double Latitude { get; }
         /// <summary>
         /// Distance east or west of prime meridian, within the range of -180 to 180.
         /// </summary>
+        [JsonPropertyName("lon"), JsonPropertyOrder(7)]
         public double Longitude { get; }
 
         /// <summary>
@@ -39,6 +42,7 @@ namespace OsmToolkit
         public Node(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, double latitude, double longitude)
             : this(id, visible, version, changeSet, timestamp, user, latitude, longitude, tags: null) { }
 
+        [JsonConstructor]
         /// <summary>
         /// Initializes a new <see cref="Node"/> object with specified tags.
         /// </summary>

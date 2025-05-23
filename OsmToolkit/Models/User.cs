@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace OsmToolkit
@@ -14,10 +15,12 @@ namespace OsmToolkit
         /// <summary>
         /// Unique identifier for <see cref="User"/>.
         /// </summary>
+        [JsonPropertyName("id"), JsonPropertyOrder(0)]
         public long Id { get; }
         /// <summary>
         /// Name of the <see cref="User"/>.
         /// </summary>
+        [JsonPropertyName("name"), JsonPropertyOrder(1)]
         public string Name { get; set; }
 
         /// <summary>

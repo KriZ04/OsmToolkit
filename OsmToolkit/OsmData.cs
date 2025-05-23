@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 
 namespace OsmToolkit
@@ -15,22 +16,27 @@ namespace OsmToolkit
         /// <summary>
         /// <see cref="OsmHeader"/> describing header details for the OSM-data.
         /// </summary>
+        [JsonPropertyName("header"), JsonPropertyOrder(0)]
         public OsmHeader Header { get; set;  }
         /// <summary>
         /// <see cref="OsmCoordinateBounds"/> set for the OSM-data.
         /// </summary>
+        [JsonPropertyName("bounds"), JsonPropertyOrder(1)]
         public OsmCoordinateBounds Bounds { get; }
         /// <summary>
         /// List of registered <see cref="Node"/> instances.
         /// </summary>
+        [JsonPropertyName("nodes"), JsonPropertyOrder(2)]
         public IList<Node> Nodes { get; private set; } = new List<Node>();
         /// <summary>
         /// List of registered <see cref="Way"/> instances.
         /// </summary>
+        [JsonPropertyName("ways"), JsonPropertyOrder(3)]
         public IList<Way> Ways { get; private set; } = new List<Way>();
         /// <summary>
         /// List of registered <see cref="Relation"/> instances.
         /// </summary>
+        [JsonPropertyName("relations"), JsonPropertyOrder(4)]
         public IList<Relation> Relations { get; private set; } = new List<Relation>();
 
         /// <summary>
@@ -66,6 +72,24 @@ namespace OsmToolkit
             Nodes = nodes?.ToList() ?? new List<Node>();
             Ways = ways?.ToList() ?? new List<Way>();
             Relations = relations?.ToList() ?? new List<Relation>();
+        }
+        /// <summary>
+        /// Sorts all OSM entities by their unique identifiers (Id) to ensure consistent serialization order.
+        /// </summary>
+        public void SortOsmData()
+        {
+            if (Nodes.Count > 1)
+            {
+                Nodes = Nodes.OrderBy(n => n.Id).ToList();
+            }
+            if (Ways.Count > 1)
+            {
+                Ways = Ways.OrderBy(w => w.Id).ToList();
+            }
+            if (Relations.Count > 1)
+            {
+                Relations = Relations.OrderBy(r => r.Id).ToList();
+            }
         }
     }
 }
