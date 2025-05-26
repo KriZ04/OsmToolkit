@@ -10,7 +10,7 @@ namespace OsmToolkit.Finders
     /// Used for finding specific <see cref="OsmEntity"/> instances in an <see cref="OsmData"/> instance.
     /// </summary>
 #pragma warning disable CS0618 // IOsmFinder is obsolete, but still publically needed.
-    internal class OsmEntityFinder : IOsmFinder<OsmEntity>, IOsmFinderV2<OsmEntity>
+    internal class OsmEntityFinder : IOsmFinder<OsmEntity>, IOsmFinderV2<OsmEntity>, IOsmValueFinder<OsmEntity>, INearestNodesFinder<OsmEntity>, IWithinDistanceFinder<OsmEntity>, IShortestPathFinder<OsmEntity>
 #pragma warning restore CS0618
     {
         private readonly ILogger<OsmEntityFinder> _logger;
@@ -381,7 +381,7 @@ namespace OsmToolkit.Finders
                 distanceSortedNodes.Add((node, CalculateCoordinatesToMeters(latitude, longitude, node.Latitude, node.Longitude)));
             }
 
-            distanceSortedNodes = distanceSortedNodes.OrderBy(v => v.distance).ToList();
+            distanceSortedNodes.Sort((a, b) => a.distance.CompareTo(b.distance));
 
             for (int i = 0; distanceSortedNodes.Count > i; i++)
             {

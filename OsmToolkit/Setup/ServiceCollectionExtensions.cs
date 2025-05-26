@@ -15,6 +15,11 @@ namespace OsmToolkit
             services.TryAddTransient<IOsmFinder<OsmEntity>, OsmEntityFinder>();
 #pragma warning restore CS0618
             services.TryAddTransient<IOsmFinderV2<OsmEntity>, OsmEntityFinder>();
+            services.TryAddTransient<IOsmValueFinder<OsmEntity>, OsmEntityFinder>();
+            services.TryAddTransient<INearestNodesFinder<OsmEntity>, OsmEntityFinder>();
+            services.TryAddTransient<IWithinDistanceFinder<OsmEntity>, OsmEntityFinder>();
+            services.TryAddTransient<IShortestPathFinder<OsmEntity>, OsmEntityFinder>();
+
             return services;
         }
     }

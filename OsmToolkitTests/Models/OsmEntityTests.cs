@@ -95,68 +95,6 @@ namespace OsmToolkit.Tests.Models
         }
 
         [TestMethod()]
-        public void Constructor_WithVersionEqualToZero_ShouldThrowArgumentOutOfRangeException()
-        {
-            // Arrange
-            User user = GetTestUser();
-
-            // Act
-            Action actual = () => new TestOsmEntity(1, true, 0, 1, _testTime, user);
-
-            // Assert
-            Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
-        }
-
-        [TestMethod()]
-        public void Constructor_WithVersionBelowZero_ShouldThrowArgumentOutOfRangeException()
-        {
-            // Arrange
-            User user = GetTestUser();
-
-            // Act
-            Action actual = () => new TestOsmEntity(1, true, -1, 1, _testTime, user);
-
-            // Assert
-            Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
-        }
-
-        [TestMethod()]
-        public void Constructor_WithChangeSetEqualToZero_ShouldThrowArgumentOutOfRangeException()
-        {
-            // Arrange
-            User user = GetTestUser();
-
-            // Act
-            Action actual = () => new TestOsmEntity(1, true, 1, 0, _testTime, user);
-
-            // Assert
-            Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
-        }
-
-        [TestMethod()]
-        public void Constructor_WithChangeSetBelowZero_ShouldThrowArgumentOutOfRangeException()
-        {
-            // Arrange
-            User user = GetTestUser();
-
-            // Act
-            Action actual = () => new TestOsmEntity(1, true, 1, -1, _testTime, user);
-
-            // Assert
-            Assert.ThrowsException<ArgumentOutOfRangeException>(actual);
-        }
-
-        [TestMethod()]
-        public void Constructor_WithUserIsNull_ShouldThrowArgumentNullException()
-        {
-            // Arrange & Act
-            Action actual = () => new TestOsmEntity(1, true, 1, 1, _testTime, null!);
-
-            // Assert
-            Assert.ThrowsException<ArgumentNullException>(actual);
-        }
-
-        [TestMethod()]
         public void AddTag_ValidKeyAndValue_ShouldAddTag()
         {
             // Arrange

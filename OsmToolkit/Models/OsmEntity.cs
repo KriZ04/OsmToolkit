@@ -30,27 +30,49 @@ namespace OsmToolkit
         /// <c>true</c> if it is still part of the active map data, or <c>false</c> if otherwise.
         /// </summary>
         [JsonPropertyName("visible"), JsonPropertyOrder(1)]
-        public bool Visible { get; set; }
+        public bool Visible { get; set; } = true;
         /// <summary>
         /// Current version number of <see cref="OsmEntity"/>.
         /// </summary>
         [JsonPropertyName("version"), JsonPropertyOrder(2)]
-        public int Version { get; set; }
+        public int Version { get; set; } = -1;
         /// <summary>
         /// Id of the set of changes the <see cref="OsmEntity"/> was last modified in.
         /// </summary>
         [JsonPropertyName("changeset"), JsonPropertyOrder(3)]
-        public long ChangeSet { get; set; }
+        public long ChangeSet { get; set; } = -1;
         /// <summary>
         /// Last time <see cref="OsmEntity"/> was changed.
         /// </summary>
         [JsonPropertyName("timestamp"), JsonPropertyOrder(4)]
-        public DateTime Timestamp { get; set; }
+        public DateTime Timestamp { get; set; } = DateTime.Now;
         /// <summary>
         /// Creator of <see cref="OsmEntity"/>.
         /// </summary>
         [JsonPropertyName("user"), JsonPropertyOrder(5)]
-        public User User { get; set; }
+        public User? User { get; set; } = null;
+
+        /// <summary>
+        /// Initializes a new default <see cref="OsmEntity"/> object with just a specified id.
+        /// </summary>
+        /// <param name="id">Unique identifier for <see cref="OsmEntity"/>, must be of values above 0.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/> is less than or equal to 0.</exception>
+        protected OsmEntity(long id) 
+        {
+            if (id < 1)
+            {
+                throw new ArgumentOutOfRangeException(nameof(id), $"Id must be greater than 0.");
+            }
+            Id = id;
+        }
+
+        /// <summary>
+        /// Intiliazes a new default <see cref="OsmEntity"/> object with just a specifed id and tags.
+        /// </summary>
+        /// <param name="id">Unique identifier for <see cref="OsmEntity"/>, must be of values above 0.</param>
+        /// <param name="tags">Optional dictionary containing key-value string pairs used to attach metadata to the <see cref="OsmEntity"/>. If not provided or <c>null</c>, an empty dictionary is used by default.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/> is less than or equal to 0.</exception>
+        protected OsmEntity(long id, Dictionary<string, string>? tags = null) : this(id, true, -1, -1, DateTime.Now, null, tags) { }
 
         /// <summary>
         /// Initializes a new <see cref="OsmEntity"/> object with no tags.
@@ -58,38 +80,16 @@ namespace OsmToolkit
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>, must be of values above 0.</param>
         /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active,
         /// <c>true</c> if it is still part of the active map data, or <c>false</c> if otherwise.</param>
-        /// <param name="version">Current version number of <see cref="OsmEntity"/>, must be of values above 0.</param>
-        /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
+        /// <param name="version">Current version number of <see cref="OsmEntity"/>.</param>
+        /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
-        /// <param name="user">Creator of <see cref="OsmEntity"/>, cannot be <c>empty</c>.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
-        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user)
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/> is less than or equal to 0.</exception>
+        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp) : this(id)
         {
-            if (id < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(id), $"Id must be greater than 0.");
-            }
-            if (version < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(version), $"Version must be greater than 0.");
-            }
-            if (changeSet < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(changeSet), $"ChangeSet must be greater than 0.");
-            }
-            if (user is null)
-            {
-                throw new ArgumentNullException(nameof(user), $"User cannot be null, must be defined.");
-            }
-
-            Id = id;
             Visible = visible;
             Version = version;
             ChangeSet = changeSet;
             Timestamp = timestamp;
-            User = user;
-            _tags = new Dictionary<string, string>();
         }
 
         /// <summary>
@@ -98,16 +98,16 @@ namespace OsmToolkit
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>, must be of values above 0.</param>
         /// <param name="visible">Indicates whether the <see cref="OsmEntity"/> is currently visible or active.
         /// <c>true</c> if it is still part of the active map data, or <c>false</c> if otherwise.</param>
-        /// <param name="version">Current version number of <see cref="OsmEntity"/>, must be of values above 0.</param>
-        /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in, must be of values above 0.</param>
+        /// <param name="version">Current version number of <see cref="OsmEntity"/>.</param>
+        /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
-        /// <param name="user">Creator of <see cref="OsmEntity"/>, cannot be <c>null</c>.</param>
-        /// <param name="tags"> Optional dictionary containing key-value string pairs used to attach metadata to the <see cref="OsmEntity"/>. If not provided or <c>null</c>, an empty dictionary is used by default. </param>
-        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0.</exception>
-        /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
-        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, Dictionary<string, string>? tags = null)
-            : this(id, visible, version, changeSet, timestamp, user)
+        /// <param name="user">Creator of <see cref="OsmEntity"/>, can be <c>null</c>.</param>
+        /// <param name="tags">Optional dictionary containing key-value string pairs used to attach metadata to the <see cref="OsmEntity"/>. If not provided or <c>null</c>, an empty dictionary is used by default.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/> is less than or equal to 0.</exception>
+        protected OsmEntity(long id, bool visible, int version, long changeSet, DateTime timestamp, User? user = null, Dictionary<string, string>? tags = null)
+            : this(id, visible, version, changeSet, timestamp)
         {
+            User = user;
             _tags = tags ?? new Dictionary<string, string>();
         }
 

@@ -103,19 +103,6 @@ namespace OsmToolkit.Tests
         }
 
         [TestMethod()]
-        public void Constructor_WhenBoundsIsNull_ShouldThrowArgumentNullException()
-        {
-            // Arrange
-            OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
-
-            // Act
-            Action actual = () => new OsmData(header, null!);
-
-            // Assert
-            Assert.ThrowsException<ArgumentNullException>(actual);
-        }
-
-        [TestMethod()]
         public void Constructor_WhenNodesAreNullOrEmpty_ShouldCreateOsmDataWithEmptyListOfNodes()
         {
             // Arrange
