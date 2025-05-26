@@ -4,12 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Models.Dto
+namespace OsmToolkit.Serialization.Json.Dto
 {
     internal class NodeDto
     {
+        public string? Type { get; set; }
         public long Id { get; set; }
-        public bool Visible { get; set; }
+        public bool Visible { get; set; } = true;
         public int Version { get; set; }
         public long ChangeSet { get; set; }
         public DateTime Timestamp { get; set; }

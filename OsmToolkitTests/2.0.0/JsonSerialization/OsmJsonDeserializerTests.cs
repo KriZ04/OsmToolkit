@@ -8,13 +8,16 @@ namespace OsmToolkitTests._2._0._0.OsmJsonDeserializerTests
     [TestClass]
     public class OsmJsonDeserializerTests
     {
-        private string _tempFilePath = string.Empty;
+        private string _tempFilePathJson = string.Empty;
+        private string _tempFilePathOverpass = string.Empty;
         private string _jsonString = string.Empty;
+        private string _overpassString = string.Empty;
 
         [TestInitialize]
         public void Setup()
         {
-            _tempFilePath = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json");
+            _tempFilePathJson = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json");
+            _tempFilePathOverpass = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json");
 
             var osmContent = """
             {
@@ -52,19 +55,98 @@ namespace OsmToolkitTests._2._0._0.OsmJsonDeserializerTests
               ]
             }
             """;
+            var overpassJson = """
+            {
+              "version": 0.6,
+              "generator": "TestGenerator",
+              "elements": [
+                {
+                  "type": "node",
+                  "id": 1,
+                  "lat": 59.91,
+                  "lon": 10.75,
+                  "tags": {
+                    "name": "Node A",
+                    "highway": "bus_stop"
+                  }
+                },
+                {
+                  "type": "node",
+                  "id": 2,
+                  "lat": 59.92,
+                  "lon": 10.76,
+                  "tags": {
+                    "name": "Node B",
+                    "amenity": "cafe"
+                  }
+                },
+                {
+                  "type": "way",
+                  "id": 100,
+                  "nodes": [1, 2],
+                  "tags": {
+                    "highway": "residential",
+                    "name": "Way 1"
+                  }
+                },
+                {
+                  "type": "way",
+                  "id": 101,
+                  "nodes": [2, 1],
+                  "tags": {
+                    "highway": "secondary",
+                    "name": "Way 2"
+                  }
+                },
+                {
+                  "type": "relation",
+                  "id": 1000,
+                  "members": [
+                    { "type": "way", "ref": 100, "role": "outer" },
+                    { "type": "way", "ref": 101, "role": "inner" }
+                  ],
+                  "tags": {
+                    "type": "multipolygon",
+                    "name": "Relasjon A"
+                  }
+                },
+                {
+                  "type": "relation",
+                  "id": 1001,
+                  "members": [
+                    { "type": "node", "ref": 1, "role": "label" },
+                    { "type": "node", "ref": 2, "role": "admin_centre" }
+                  ],
+                  "tags": {
+                    "type": "boundary",
+                    "admin_level": "8",
+                    "name": "Relasjon B"
+                  }
+                }
+              ]
+            }
+            """;
+
 
             _jsonString = osmContent;
+            _overpassString = overpassJson;
+            
 
-            File.WriteAllText(_tempFilePath, osmContent, Encoding.UTF8);
+            File.WriteAllText(_tempFilePathJson, osmContent, Encoding.UTF8);
+            File.WriteAllText(_tempFilePathOverpass, overpassJson, Encoding.UTF8);
 
         }
 
         [TestCleanup]
         public void Cleanup()
         {
-            if (File.Exists(_tempFilePath))
+            if (File.Exists(_tempFilePathJson))
             {
-                File.Delete(_tempFilePath);
+                File.Delete(_tempFilePathJson);
+            }
+            if (File.Exists(_tempFilePathOverpass))
+            {
+                File.Delete(_tempFilePathOverpass);
             }
         }
 
@@ -181,7 +263,7 @@ namespace OsmToolkitTests._2._0._0.OsmJsonDeserializerTests
             Assert.IsNotNull(result);
 
             Assert.AreEqual(0.6, result.Header.Version);
-            Assert.AreEqual(10, result.Bounds.MinimumLatitude);
+            Assert.AreEqual(10, result.Bounds!.MinimumLatitude);
             Assert.AreEqual(1, node1.Id);
             Assert.AreEqual("name", node1.Tags.First().Key);
             Assert.AreEqual("Node A", node1.Tags.First().Value);
@@ -720,13 +802,107 @@ namespace OsmToolkitTests._2._0._0.OsmJsonDeserializerTests
             await Assert.ThrowsExceptionAsync<ArgumentOutOfRangeException>(async () => await deserializer.DeserializeAsync(json));
         }
 
+        [TestMethod]
+        public async Task DeserializeAsync_WhenValidOverpassJsonPrivided_ShouldCreateOsmDataCorrectly()
+        {
+            // Arrange
+            var overpassJson = """
+            {
+              "version": 0.6,
+              "generator": "TestGenerator",
+              "elements": [
+                {
+                  "type": "node",
+                  "id": 1,
+                  "lat": 59.91,
+                  "lon": 10.75,
+                  "tags": {
+                    "name": "Node A",
+                    "highway": "bus_stop"
+                  }
+                },
+                {
+                  "type": "node",
+                  "id": 2,
+                  "lat": 59.92,
+                  "lon": 10.76,
+                  "tags": {
+                    "name": "Node B",
+                    "amenity": "cafe"
+                  }
+                },
+                {
+                  "type": "way",
+                  "id": 100,
+                  "nodes": [1, 2],
+                  "tags": {
+                    "highway": "residential",
+                    "name": "Way 1"
+                  }
+                },
+                {
+                  "type": "way",
+                  "id": 101,
+                  "nodes": [2, 1],
+                  "tags": {
+                    "highway": "secondary",
+                    "name": "Way 2"
+                  }
+                },
+                {
+                  "type": "relation",
+                  "id": 1000,
+                  "members": [
+                    { "type": "way", "ref": 100, "role": "outer" },
+                    { "type": "way", "ref": 101, "role": "inner" }
+                  ],
+                  "tags": {
+                    "type": "multipolygon",
+                    "name": "Relasjon A"
+                  }
+                },
+                {
+                  "type": "relation",
+                  "id": 1001,
+                  "members": [
+                    { "type": "node", "ref": 1, "role": "label" },
+                    { "type": "node", "ref": 2, "role": "admin_centre" }
+                  ],
+                  "tags": {
+                    "type": "boundary",
+                    "admin_level": "8",
+                    "name": "Relasjon B"
+                  }
+                }
+              ]
+            }
+            """;
+
+            OsmJsonDeserializer deserializer = new();
+
+            // Act
+
+            var result = await deserializer.DeserializeAsync(overpassJson);
+
+            // Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(0.6, result.Header.Version);
+            Assert.AreEqual(1, result.Nodes[0].Id);
+            Assert.AreEqual(2, result.Nodes[1].Id);
+            Assert.AreEqual("highway", result.Ways[0].Tags.First().Key);
+            Assert.AreEqual("residential", result.Ways[0].Tags.First().Value);
+            Assert.AreEqual(1000, result.Relations[0].Id);
+            Assert.AreEqual(1001, result.Relations[1].Id);
+
+        }
+
 
         // DeserializeFromFileAsync
         [TestMethod]
         public async Task DeserializeFromFileAsync_WhenFileExist_ShouldCreateCorrectly()
         {
             // Arrange
-            var file = _tempFilePath;
+            var file = _tempFilePathJson;
 
             OsmJsonDeserializer deserializer = new OsmJsonDeserializer();
 
@@ -741,6 +917,30 @@ namespace OsmToolkitTests._2._0._0.OsmJsonDeserializerTests
             Assert.AreEqual("OSM", result.Header.Copyright);
             Assert.AreEqual("OSM", result.Header.AttributionUrl);
             Assert.AreEqual("ODbL", result.Header.LicenseUrl);
+        }
+
+        [TestMethod]
+        public async Task DeserializeFromFileAsync_WhenFileExistWithOverpassJson_ShouldCreateCorrectly()
+        {
+            // Arrange
+            var file = _tempFilePathOverpass;
+
+            OsmJsonDeserializer deserializer = new OsmJsonDeserializer();
+
+            // Act
+            var result = await deserializer.DeserializeFromFileAsync(file);
+
+            // Assert
+            Assert.IsNotNull(result);
+
+            Assert.AreEqual(0.6, result.Header.Version);
+            Assert.AreEqual("TestGenerator", result.Header.Generator);
+            Assert.AreEqual(1, result.Nodes[0].Id);
+            Assert.AreEqual(2, result.Nodes[1].Id);
+            Assert.AreEqual("highway", result.Ways[0].Tags.First().Key);
+            Assert.AreEqual("residential", result.Ways[0].Tags.First().Value);
+            Assert.AreEqual(1000, result.Relations[0].Id);
+            Assert.AreEqual(1001, result.Relations[1].Id);
         }
 
         [TestMethod]
@@ -788,6 +988,31 @@ namespace OsmToolkitTests._2._0._0.OsmJsonDeserializerTests
             Assert.AreEqual("OSM", result.Header.Copyright);
             Assert.AreEqual("OSM", result.Header.AttributionUrl);
             Assert.AreEqual("ODbL", result.Header.LicenseUrl);
+        }
+
+        [TestMethod]
+        public async Task DeserializeFromStreamAsync_WithValidOverpassJsonStream_ShouldReturnOsmData()
+        {
+            // Arrange
+            var bytes = Encoding.UTF8.GetBytes(_overpassString);
+            using var stream = new MemoryStream(bytes);
+
+            var deserializer = new OsmJsonDeserializer();
+
+            // Act
+            var result = await deserializer.DeserializeFromStreamAsync(stream);
+
+            // Assert
+            Assert.IsNotNull(result);
+
+            Assert.AreEqual(0.6, result.Header.Version);
+            Assert.AreEqual("TestGenerator", result.Header.Generator);
+            Assert.AreEqual(1, result.Nodes[0].Id);
+            Assert.AreEqual(2, result.Nodes[1].Id);
+            Assert.AreEqual("highway", result.Ways[0].Tags.First().Key);
+            Assert.AreEqual("residential", result.Ways[0].Tags.First().Value);
+            Assert.AreEqual(1000, result.Relations[0].Id);
+            Assert.AreEqual(1001, result.Relations[1].Id);
         }
 
     }

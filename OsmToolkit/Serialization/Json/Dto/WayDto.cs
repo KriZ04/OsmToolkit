@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OsmToolkit.Models.Dto
+namespace OsmToolkit.Serialization.Json.Dto
 {
     internal class WayDto
     {

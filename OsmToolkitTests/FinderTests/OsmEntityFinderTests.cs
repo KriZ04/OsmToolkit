@@ -233,7 +233,7 @@ namespace OsmToolkit.FindersTests
 
             // Act
             double lat = 40.7128, lon = -74.0060, range = 200;
-            var results = finder.FindNearByRadius(_osmData!, lat, lon, range);
+            var results = finder.FindNearByPathDistance(_osmData!, lat, lon, range);
 
             List<OsmEntity> entities = new List<OsmEntity>();
             entities.AddRange(results.Nodes);

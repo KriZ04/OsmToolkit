@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using OsmToolkit.Finders;
+using OsmToolkit.Serialization.Json;
 using OsmToolkit.Serialization.Xml;
 
 namespace OsmToolkit
@@ -11,6 +12,8 @@ namespace OsmToolkit
         {
             services.TryAddTransient<IOsmXmlSerializer, OsmXmlSerializer>();
             services.TryAddTransient<IOsmXmlDeserializer, OsmXmlDeserializer>();
+            services.TryAddTransient<IOsmJsonDeserializer, OsmJsonDeserializer>();
+            services.TryAddTransient<IOsmJsonSerializer, OsmJsonSerializer>();
 #pragma warning disable CS0618 // IOsmFinder is obsolete, but still publically needed.
             services.TryAddTransient<IOsmFinder<OsmEntity>, OsmEntityFinder>();
 #pragma warning restore CS0618

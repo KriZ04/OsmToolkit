@@ -1,7 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using OsmToolkit.Models.Dto;
+using OsmToolkit.Serialization.Json;
 using OsmToolkit.Serialization.IO;
+using OsmToolkit.Serialization.Json.Dto;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,9 +43,9 @@ namespace OsmToolkit.Serialization.Json
         {
             var fileExtension = path.Split('.').Last();
 
-            if (fileExtension != "osm" && fileExtension != "json")
+            if (fileExtension != "json")
             {
-                throw new ArgumentException($"{fileExtension} is invalid file format, must be 'osm' or 'json'.", nameof(fileExtension));
+                throw new ArgumentException($"{fileExtension} is invalid file format, must be'json'.", nameof(fileExtension));
             }
 
             await using var stream = await _fileProvider.OpenReadAsync(path, cancellationToken);
@@ -64,10 +65,27 @@ namespace OsmToolkit.Serialization.Json
                 Converters = { new JsonStringEnumConverter() }
             };
 
-            var dto = await JsonSerializer.DeserializeAsync<OsmDataDto>(stream, options, cancellationToken)
-                ?? throw new InvalidDataException("Failed to deserialize JSON data.");
+            using var probe = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+            bool isOverpass = probe.RootElement.TryGetProperty("elements", out _);
 
-            return dto.ToDomain();
+            stream.Position = 0;
+
+            if (isOverpass)
+            {
+                var overpass = await JsonSerializer.DeserializeAsync<OverpassJsonDto>(stream, options, cancellationToken)
+                    ?? throw new InvalidDataException("Failed to deserialize Overpass JSON.");
+                return OsmDataDto.FromOverpassJson(overpass);
+            }
+            else
+            {
+                var dto = await JsonSerializer.DeserializeAsync<OsmDataDto>(stream, options, cancellationToken)
+                    ?? throw new InvalidDataException("Failed to deserialize JSON data.");
+
+                return dto.FromJson();
+            }
+                
+
+            
         }
     }
 }
