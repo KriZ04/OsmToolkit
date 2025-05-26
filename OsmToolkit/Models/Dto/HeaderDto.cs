@@ -9,9 +9,9 @@ namespace OsmToolkit.Models.Dto
     internal class HeaderDto
     {
         public double Version { get; set; }
-        public string Generator { get; set; }
-        public string Copyright { get; set; }
-        public string Attribution { get; set; }
-        public string License { get; set; }
+        public string Generator { get; set; } = string.Empty;
+        public string Copyright { get; set; } = string.Empty;
+        public string Attribution { get; set; } = string.Empty;
+        public string License { get; set; } = string.Empty;
     }
 }

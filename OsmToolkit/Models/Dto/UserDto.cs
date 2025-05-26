@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Linq;
 
 namespace OsmToolkit.Models.Dto
 {
@@ -10,5 +11,10 @@ namespace OsmToolkit.Models.Dto
     {
         public long Id { get; set; }
         public string Name { get; set; } = string.Empty;
+
+        public User ToDomain()
+        {
+            return new User(Id, Name);
+        }
     }
 }

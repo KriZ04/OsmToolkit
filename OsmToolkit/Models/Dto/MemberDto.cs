@@ -11,5 +11,10 @@ namespace OsmToolkit.Models.Dto
         public ReferenceType Type { get; set; }
         public long Ref { get; set; }
         public string? Role { get; set; }
+
+        public Member ToDomain()
+        {
+            return new Member(Type, Ref, Role);
+        }
     }
 }

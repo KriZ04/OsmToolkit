@@ -18,5 +18,15 @@ namespace OsmToolkit.Models.Dto
         public double Lon { get; set; }
         public Dictionary<string, string>? Tags { get; set; }
 
+        public Node ToDomain()
+        {
+            if (User is null)
+            {
+                throw new ArgumentNullException(nameof(User), "User cannot be null, must be defined.");
+            }
+
+            return new Node(Id, Visible, Version, ChangeSet, Timestamp, User.ToDomain(), Lat, Lon, Tags);
+        }
+
     }
 }

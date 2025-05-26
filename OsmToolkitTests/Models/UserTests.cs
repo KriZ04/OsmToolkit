@@ -46,7 +46,7 @@ namespace OsmToolkit.Tests.Models
         public void Constructor_WhenNameIsNull_ShouldThrowArgumentException()
         {
             // Arrange & Act
-            Action actual = () => new User(1, null);
+            Action actual = () => new User(1, null!);
 
             // Assert
             Assert.ThrowsException<ArgumentException>(actual);

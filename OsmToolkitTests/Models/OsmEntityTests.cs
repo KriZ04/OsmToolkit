@@ -150,7 +150,7 @@ namespace OsmToolkit.Tests.Models
         public void Constructor_WithUserIsNull_ShouldThrowArgumentNullException()
         {
             // Arrange & Act
-            Action actual = () => new TestOsmEntity(1, true, 1, 1, _testTime, null);
+            Action actual = () => new TestOsmEntity(1, true, 1, 1, _testTime, null!);
 
             // Assert
             Assert.ThrowsException<ArgumentNullException>(actual);
@@ -194,7 +194,7 @@ namespace OsmToolkit.Tests.Models
             TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user, tags);
 
             // Act
-            osmEntity.AddTag("amenity2", null);
+            osmEntity.AddTag("amenity2", null!);
 
             // Assert
             Assert.AreEqual(osmEntity.Tags["amenity2"], string.Empty);
@@ -223,7 +223,7 @@ namespace OsmToolkit.Tests.Models
             TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user);
 
             // Act
-            Action actual = () => osmEntity.AddTag(null, "restaurant");
+            Action actual = () => osmEntity.AddTag(null!, "restaurant");
 
             // Assert
             Assert.ThrowsException<ArgumentException>(actual);

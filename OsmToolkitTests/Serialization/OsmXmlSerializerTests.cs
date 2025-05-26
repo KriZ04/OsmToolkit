@@ -8,7 +8,7 @@ namespace OsmToolkit.Tests.Serialization.Xml
     [TestClass]
     public class OsmXmlSerializerTests
     {
-        private OsmData _data;
+        private OsmData? _data;
         private string _tempFilePath = string.Empty;
 
         [TestInitialize]
@@ -50,7 +50,7 @@ namespace OsmToolkit.Tests.Serialization.Xml
             var serialize = new OsmXmlSerializer();
 
             // Act
-            var content = await serialize.SerializeAsync(_data);
+            var content = await serialize.SerializeAsync(_data!);
 
             // Arrange
             Assert.IsTrue(content.Contains("<osm"));
@@ -66,7 +66,7 @@ namespace OsmToolkit.Tests.Serialization.Xml
             var file = _tempFilePath;
 
             // Act
-            await serialize.SerializeToFileAsync(_data, file);
+            await serialize.SerializeToFileAsync(_data!, file);
             var content = await File.ReadAllTextAsync(_tempFilePath);
 
             // Assert
@@ -88,7 +88,7 @@ namespace OsmToolkit.Tests.Serialization.Xml
             using var memoryStream = new MemoryStream();
 
             // Act
-            await serialize.SerializeToStreamAsync(_data, memoryStream);
+            await serialize.SerializeToStreamAsync(_data!, memoryStream);
 
             // Assert
             memoryStream.Position = 0;

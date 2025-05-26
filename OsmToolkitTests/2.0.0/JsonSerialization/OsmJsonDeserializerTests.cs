@@ -68,7 +68,7 @@ namespace OsmToolkitTests._2._0._0.OsmJsonDeserializerTests
             }
         }
 
-        // Testing for json string
+        // DeserializeAsync
         [TestMethod]
         public async Task DeserializeAsync_WhenValidOsmJsonProvided_ShouldCreateOsmDataCorrectly()
         {
@@ -424,9 +424,306 @@ namespace OsmToolkitTests._2._0._0.OsmJsonDeserializerTests
             await Assert.ThrowsExceptionAsync<ArgumentOutOfRangeException>(async () => await deserializer.DeserializeAsync(json));
         }
 
-        // Testing from json file
         [TestMethod]
-        public async Task DeserializeFromFileAsync_WhenFileExist_ShouldCreateCorrecly()
+        public async Task DeserializeAsync_WhenUserIsNullInNode_ShouldThrowArgumentNullException()
+        {
+            // Arrange
+            const string json = """
+            {
+              "header": {
+                "version": 0.6,
+                "generator": "TestGen",
+                "copyright": "OSM",
+                "attribution": "OSM",
+                "license": "ODbL"
+              },
+              "bounds": {
+                "minlat": 10,
+                "minlon": 20,
+                "maxlat": 20,
+                "maxlon": 30
+              },
+              "nodes": [
+                {
+                  "id": 1,
+                  "visible": true,
+                  "version": 1,
+                  "changeset": 100,
+                  "timestamp": "2023-01-01T12:00:00Z",
+                  "lat": 11,
+                  "lon": 21,
+                  "tags": {
+                    "name": "Node A",
+                    "amenity": "bench"
+                  }
+                }
+              ],
+              "ways": [
+                {
+                  "id": 3,
+                  "visible": true,
+                  "version": 1,
+                  "changeset": 100,
+                  "timestamp": "2023-01-01T12:05:00Z",
+                  "user": {
+                    "id": 42,
+                    "name": "osm_user"
+                  },
+                  "nodeRefs": [1, 2],
+                  "tags": {
+                    "highway": "footway"
+                  }
+                }
+              ],
+              "relations": [
+                {
+                  "id": 4,
+                  "visible": true,
+                  "version": 1,
+                  "changeset": 100,
+                  "timestamp": "2023-01-01T12:10:00Z",
+                  "user": {
+                    "id": 42,
+                    "name": "osm_user"
+                  },
+                  "members": [
+                    {
+                      "type": "way",
+                      "ref": 2,
+                      "role": "outer"
+                    }
+                  ],
+                  "tags": {
+                    "type": "multipolygon"
+                  }
+                }
+              ]
+            }
+            """;
+
+            OsmJsonDeserializer deserializer = new();
+
+            // Act && Assert
+            await Assert.ThrowsExceptionAsync<ArgumentNullException>(async () => await deserializer.DeserializeAsync(json));
+        }
+
+        [TestMethod]
+        public async Task DeserializeAsync_WhenUserIsNullInWay_ShouldThrowArgumentNullException()
+        {
+            // Arrange
+            const string json = """
+            {
+              "header": {
+                "version": 0.6,
+                "generator": "TestGen",
+                "copyright": "OSM",
+                "attribution": "OSM",
+                "license": "ODbL"
+              },
+              "bounds": {
+                "minlat": 10,
+                "minlon": 20,
+                "maxlat": 20,
+                "maxlon": 30
+              },
+              "nodes": [
+                {
+                  "id": 1,
+                  "visible": true,
+                  "version": 1,
+                  "changeset": 100,
+                  "timestamp": "2023-01-01T12:00:00Z",
+                  "user": {
+                    "id": 42,
+                    "name": "osm_user"
+                  },
+                  "lat": 11,
+                  "lon": 21,
+                  "tags": {
+                    "name": "Node A",
+                    "amenity": "bench"
+                  }
+                }
+              ],
+              "ways": [
+                {
+                  "id": 3,
+                  "visible": true,
+                  "version": 1,
+                  "changeset": 100,
+                  "timestamp": "2023-01-01T12:05:00Z",
+                  "nodeRefs": [1, 2],
+                  "tags": {
+                    "highway": "footway"
+                  }
+                }
+              ],
+              "relations": [
+                {
+                  "id": 4,
+                  "visible": true,
+                  "version": 1,
+                  "changeset": 100,
+                  "timestamp": "2023-01-01T12:10:00Z",
+                  "user": {
+                    "id": 42,
+                    "name": "osm_user"
+                  },
+                  "members": [
+                    {
+                      "type": "way",
+                      "ref": 2,
+                      "role": "outer"
+                    }
+                  ],
+                  "tags": {
+                    "type": "multipolygon"
+                  }
+                }
+              ]
+            }
+            """;
+
+            OsmJsonDeserializer deserializer = new();
+
+            // Act && Assert
+            await Assert.ThrowsExceptionAsync<ArgumentNullException>(async () => await deserializer.DeserializeAsync(json));
+        }
+
+        [TestMethod]
+        public async Task DeserializeAsync_WhenUserIsNullInRelation_ShouldThrowArgumentNullException()
+        {
+            // Arrange
+            const string json = """
+            {
+              "header": {
+                "version": 0.6,
+                "generator": "TestGen",
+                "copyright": "OSM",
+                "attribution": "OSM",
+                "license": "ODbL"
+              },
+              "bounds": {
+                "minlat": 10,
+                "minlon": 20,
+                "maxlat": 20,
+                "maxlon": 30
+              },
+              "nodes": [
+                {
+                  "id": 1,
+                  "visible": true,
+                  "version": 1,
+                  "changeset": 100,
+                  "timestamp": "2023-01-01T12:00:00Z",
+                  "user": {
+                    "id": 42,
+                    "name": "osm_user"
+                  },
+                  "lat": 11,
+                  "lon": 21,
+                  "tags": {
+                    "name": "Node A",
+                    "amenity": "bench"
+                  }
+                }
+              ],
+              "ways": [
+                {
+                  "id": 3,
+                  "visible": true,
+                  "version": 1,
+                  "changeset": 100,
+                  "timestamp": "2023-01-01T12:05:00Z",
+                  "user": {
+                    "id": 42,
+                    "name": "osm_user"
+                  },
+                  "nodeRefs": [1, 2],
+                  "tags": {
+                    "highway": "footway"
+                  }
+                }
+              ],
+              "relations": [
+                {
+                  "id": 4,
+                  "visible": true,
+                  "version": 1,
+                  "changeset": 100,
+                  "timestamp": "2023-01-01T12:10:00Z",
+                  "members": [
+                    {
+                      "type": "way",
+                      "ref": 2,
+                      "role": "outer"
+                    }
+                  ],
+                  "tags": {
+                    "type": "multipolygon"
+                  }
+                }
+              ]
+            }
+            """;
+
+            OsmJsonDeserializer deserializer = new();
+
+            // Act && Assert
+            await Assert.ThrowsExceptionAsync<ArgumentNullException>(async () => await deserializer.DeserializeAsync(json));
+        }
+
+        [TestMethod]
+        public async Task DeserializeAsync_WhenUserHaveInvalidId_ShouldThrowArgumentOutOfRangeException()
+        {
+            // Arrange
+            const string json = """
+            {
+              "header": {
+                "version": 0.6,
+                "generator": "TestGen",
+                "copyright": "OSM",
+                "attribution": "OSM",
+                "license": "ODbL"
+              },
+              "bounds": {
+                "minlat": 10,
+                "minlon": 20,
+                "maxlat": 20,
+                "maxlon": 30
+              },
+              "nodes": [
+                {
+                  "id": 1,
+                  "visible": true,
+                  "version": 1,
+                  "changeset": 100,
+                  "timestamp": "2023-01-01T12:00:00Z",
+                  "user": {
+                    "id": 0,
+                    "name": "osm_user"
+                  },
+                  "lat": 11,
+                  "lon": 21,
+                  "tags": {
+                    "name": "Node A",
+                    "amenity": "bench"
+                  }
+                }
+              ]
+            }
+            """;
+
+            OsmJsonDeserializer deserializer = new();
+
+            // Act && Assert
+            await Assert.ThrowsExceptionAsync<ArgumentOutOfRangeException>(async () => await deserializer.DeserializeAsync(json));
+        }
+
+
+        // DeserializeFromFileAsync
+        [TestMethod]
+        public async Task DeserializeFromFileAsync_WhenFileExist_ShouldCreateCorrectly()
         {
             // Arrange
             var file = _tempFilePath;
@@ -470,7 +767,7 @@ namespace OsmToolkitTests._2._0._0.OsmJsonDeserializerTests
             await Assert.ThrowsExceptionAsync<ArgumentException>(async () => await deserializer.DeserializeFromFileAsync(nonExistingPath));
         }
 
-        // Test for stream json
+        // DeserializeFromStreamAsync
         [TestMethod]
         public async Task DeserializeFromStreamAsync_WithValidJsonStream_ShouldReturnOsmData()
         {

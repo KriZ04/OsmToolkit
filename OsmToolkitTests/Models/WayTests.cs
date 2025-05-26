@@ -67,7 +67,7 @@ namespace OsmToolkit.Tests.Models
             User user = GetTestUser();
 
             // Act
-            Action actual = () => new Way(1, true, 1, 1, _testTime, user, null);
+            Action actual = () => new Way(1, true, 1, 1, _testTime, user, null!);
 
             // Assert
             Assert.ThrowsException<ArgumentNullException>(actual);

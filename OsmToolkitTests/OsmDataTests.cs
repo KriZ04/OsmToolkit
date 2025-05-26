@@ -96,7 +96,7 @@ namespace OsmToolkit.Tests
             OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 0, 1, 1);
 
             // Act
-            Action actual = () => new OsmData(null, bounds);
+            Action actual = () => new OsmData(null!, bounds);
 
             // Assert
             Assert.ThrowsException<ArgumentNullException>(actual);
@@ -109,7 +109,7 @@ namespace OsmToolkit.Tests
             OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
 
             // Act
-            Action actual = () => new OsmData(header, null);
+            Action actual = () => new OsmData(header, null!);
 
             // Assert
             Assert.ThrowsException<ArgumentNullException>(actual);
@@ -201,7 +201,7 @@ namespace OsmToolkit.Tests
             OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
             OsmCoordinateBounds bounds = new OsmCoordinateBounds(10, 10, 20, 20);
             var user = GetTestUser();
-            var relation = new Relation(1, true, 1, 1, _testTime, user, _members);
+            var relation = new Relation(1, true, 1, 1, _testTime, user, _members!);
 
             // Act
             var osmData = new OsmData(header, bounds, _nodes, _ways, null);
