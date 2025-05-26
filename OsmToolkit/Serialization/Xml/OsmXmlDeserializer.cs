@@ -112,10 +112,6 @@ namespace OsmToolkit.Serialization.Xml
             {
                 throw new InvalidOperationException("<osm> header element not found.");
             }
-            if (bounds is null)
-            {
-                throw new InvalidOperationException("<bounds> element not found.");
-            }
 
 
             return new OsmData(header, bounds, nodes, ways, relations);
@@ -240,26 +236,24 @@ namespace OsmToolkit.Serialization.Xml
         private static (long id, bool visible, int version, long changeset, DateTime timestamp, User user) ParseCommonEntityValues(XmlReader xmlReader)
         {
             var id = ParseRequiredAttribute<long>(xmlReader, "id");
-            var visible = true;
-            //try 
-            //{
-            //    visible = ParseRequiredAttribute<bool>(xmlReader, "visible");
-            //}   
-            //catch (InvalidDataException ex)
-            //{
-            //    visible = true;
-            //}
+            if(id == -1)
+                throw new InvalidDataException($"Missing or invalid 'id' attribute in <{xmlReader.Name}>.");
+            var visible = ParseRequiredAttribute<bool>(xmlReader, "visible");
             var version = ParseRequiredAttribute<int>(xmlReader, "version");
             long changeset = ParseRequiredAttribute<long>(xmlReader, "changeset");
             
             var timestamp = ParseRequiredAttribute<DateTime>(xmlReader, "timestamp");
 
-            var userName = xmlReader.GetAttribute("user") ?? throw new InvalidDataException($"Missing 'user' attribute in <{xmlReader.Name}>");
-            long uid = ParseRequiredAttribute<long>(xmlReader, "uid");
-            
-            User user = new User(uid, userName);
+            var userName = xmlReader.GetAttribute("user") ?? null;
+            long uid = -1;
+            if(userName != null)
+                uid = ParseRequiredAttribute<long>(xmlReader, "uid");
 
-            return (id, visible, version, changeset, timestamp, user);
+            User? user = null;
+            if (userName != null && uid != -1)
+                user = new User(uid, userName);
+
+            return (id, visible, version, changeset, timestamp, user!);
 
         }
         private static KeyValuePair<string, string> ParseTag(XmlReader xmlReader)
@@ -285,6 +279,8 @@ namespace OsmToolkit.Serialization.Xml
         private static OsmHeader ParseOsmHeader(XmlReader xmlReader)
         {
             var version = ParseRequiredAttribute<double>(xmlReader, "version");
+            if (version == -1)
+                throw new InvalidDataException($"Missing or invalid 'version' attribute in <{xmlReader.Name}>.");
 
             var generator = xmlReader.GetAttribute("generator");
             var copyright = xmlReader.GetAttribute("copyright");
@@ -317,35 +313,35 @@ namespace OsmToolkit.Serialization.Xml
             var raw = xmlReader.GetAttribute(attributeName);
             var nodeName = xmlReader.Name;
 
-            if (string.IsNullOrWhiteSpace(raw))
-                throw new InvalidDataException($"Missing or invalid '{attributeName}' attribute in <{nodeName}>.");
+            //if (string.IsNullOrWhiteSpace(raw))
+            //    throw new InvalidDataException($"Missing or invalid '{attributeName}' attribute in <{nodeName}>.");
 
             return ParseValue<T>(raw, attributeName, nodeName);
 
         }
-        private static T ParseValue<T>(string raw, string attributeName, string nodeName)
+        private static T ParseValue<T>(string? raw, string attributeName, string nodeName)
         {
             try
             {
                 if (typeof(T) == typeof(int))
-                    return (T)(object)int.Parse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture);
+                    return (T)(object)(string.IsNullOrEmpty(raw) ? -1 : int.Parse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture));
 
                 if (typeof(T) == typeof(long))
-                    return (T)(object)long.Parse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture);
+                    return (T)(object)(string.IsNullOrEmpty(raw) ? -1 : long.Parse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture));
 
                 if (typeof(T) == typeof(bool))
-                    return (T)(object)bool.Parse(raw);
+                    return (T)(object)(string.IsNullOrEmpty(raw) ? true : bool.Parse(raw));
 
                 if (typeof(T) == typeof(decimal))
-                    return (T)(object)decimal.Parse(raw, NumberStyles.Float, CultureInfo.InvariantCulture);
+                    return (T)(object)(string.IsNullOrEmpty(raw) ? -1 : decimal.Parse(raw, NumberStyles.Float, CultureInfo.InvariantCulture));
 
                 if (typeof(T) == typeof(double))
-                    return (T)(object)double.Parse(raw, NumberStyles.Float, CultureInfo.InvariantCulture);
+                    return (T)(object)(string.IsNullOrEmpty(raw) ? -1 : double.Parse(raw, NumberStyles.Float, CultureInfo.InvariantCulture));
 
                 if (typeof(T) == typeof(DateTime))
-                    return (T)(object)DateTime.Parse(raw, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind);
+                    return (T)(object)(string.IsNullOrEmpty(raw) ? DateTime.UtcNow : DateTime.Parse(raw, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind));
                 if (typeof(T) == typeof(ReferenceType))
-                    return (T)(object)Enum.Parse<ReferenceType>(raw, true);
+                    return (T)(object)Enum.Parse<ReferenceType>(raw!, true);
                     
 
                 throw new NotSupportedException($"Type '{typeof(T).Name}' is not supported.");

@@ -33,7 +33,7 @@ namespace OsmToolkit.Tests.Models
             Assert.AreEqual(1, way.Version);
             Assert.AreEqual(1, way.ChangeSet);
             Assert.AreEqual(_testTime, way.Timestamp);
-            Assert.AreEqual("username", way.User.Name);
+            Assert.AreEqual("username", way.User!.Name);
             Assert.AreEqual(1, way.User.Id);
             Assert.AreEqual(1, way.NodeReferenceIds.First());
             Assert.AreEqual(2, way.NodeReferenceIds.Last());

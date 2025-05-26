@@ -4,6 +4,7 @@ using OsmToolkit.Serialization.IO;
 using OsmToolkit.Serialization.Xml;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -92,7 +93,7 @@ namespace OsmToolkit.Tests.Serialization.Xml
             Assert.AreEqual("OSM Attribution", result.Header.AttributionUrl);
             Assert.AreEqual("ODbL", result.Header.LicenseUrl);
 
-            Assert.AreEqual(10.0, result.Bounds.MinimumLatitude);
+            Assert.AreEqual(10.0, result.Bounds!.MinimumLatitude);
             Assert.AreEqual(20.0, result.Bounds.MinimumLongitude);
             Assert.AreEqual(11.0, result.Bounds.MaximumLatitude);
             Assert.AreEqual(21.0, result.Bounds.MaximumLongitude);
@@ -100,7 +101,7 @@ namespace OsmToolkit.Tests.Serialization.Xml
         }
 
         [TestMethod]
-        public async Task DeseralizeAsync_WhenOsmHeaderHasInvalidVersion_ShouldThrowInvalidDataOperation()
+        public async Task DeseralizeAsync_WhenOsmHeaderHasInvalidVersion_ShouldThrowInvalidDataError()
         {
             // Arrange
             const string xml = """
@@ -112,7 +113,8 @@ namespace OsmToolkit.Tests.Serialization.Xml
             OsmXmlDeserializer deserializer = new();
 
             // Act & Assert
-            await Assert.ThrowsExceptionAsync<InvalidDataException>(async () => await deserializer.DeserializeAsync(xml));
+            await Assert.ThrowsExceptionAsync<InvalidDataException>(() =>
+                deserializer.DeserializeAsync(xml));
 
         }
 
@@ -172,7 +174,7 @@ namespace OsmToolkit.Tests.Serialization.Xml
             
             // Assert
             Assert.AreEqual(12345, relation.Id);
-            Assert.AreEqual(54321, relation.User.Id);
+            Assert.AreEqual(54321, relation.User!.Id);
 
             Assert.AreEqual(ReferenceType.relation, members.First().Type);
             Assert.AreEqual(678, members.First().ReferenceId);
@@ -210,7 +212,7 @@ namespace OsmToolkit.Tests.Serialization.Xml
 
             // Assert
             Assert.AreEqual(12345, node.Id);
-            Assert.AreEqual(54321, node.User.Id);
+            Assert.AreEqual(54321, node.User!.Id);
             Assert.AreEqual(10.1234567, node.Latitude);
             Assert.AreEqual(20.7654321, node.Longitude);
             Assert.AreEqual(time, node.Timestamp);
@@ -328,7 +330,7 @@ namespace OsmToolkit.Tests.Serialization.Xml
          }
 
         [TestMethod]
-        public async Task DeserializeAsync_WhenBoundIsMissing_ShouldThrowInvalidOperationException()
+        public async Task DeserializeAsync_WhenBoundIsMissing_BoundsShouldBeNull()
         {
             // Arrange
             var xml = """
@@ -341,13 +343,16 @@ namespace OsmToolkit.Tests.Serialization.Xml
 
             OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
 
-            // Act & Assert
-            await Assert.ThrowsExceptionAsync<InvalidOperationException>(async () => await deserializer.DeserializeAsync(xml));
+            // Act
+            OsmData data = await deserializer.DeserializeAsync(xml);
+
+            // Assert
+            Assert.IsNull(data.Bounds);
 
         }
 
         [TestMethod]
-        public async Task DeserializeAsync_WhenUserIsMissing_ShouldThrowInvalidDataException()
+        public async Task DeserializeAsync_WhenUserIsMissing_UserShouldBeNull()
         {
             // Arrange
             var xml = """
@@ -360,13 +365,16 @@ namespace OsmToolkit.Tests.Serialization.Xml
 
             OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
 
-            // Act & Assert
-            await Assert.ThrowsExceptionAsync<InvalidDataException>(async () => await deserializer.DeserializeAsync(xml));
+            // Act
+            OsmData data = await deserializer.DeserializeAsync(xml);
+
+            // Assert
+            Assert.IsNull(data.Nodes.First().User);
 
         }
 
         [TestMethod]
-        public async Task DeserializeAsync_WhenUserIdIsMissing_ShouldThrowInvalidDataException()
+        public async Task DeserializeAsync_WhenUserIdIsMissing_UserShouldBeNull()
         {
             // Arrange
             var xml = """
@@ -379,8 +387,11 @@ namespace OsmToolkit.Tests.Serialization.Xml
 
             OsmXmlDeserializer deserializer = new OsmXmlDeserializer();
 
-            // Act & Assert
-            await Assert.ThrowsExceptionAsync<InvalidDataException>(async () => await deserializer.DeserializeAsync(xml));
+            // Act
+            OsmData data = await deserializer.DeserializeAsync(xml);
+
+            // Assert
+            Assert.IsNull(data.Nodes.First().User);
         }
 
         // Tests to DeserialzeFromFileAsync

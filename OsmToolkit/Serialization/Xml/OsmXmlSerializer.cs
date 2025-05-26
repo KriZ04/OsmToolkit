@@ -46,7 +46,8 @@ namespace OsmToolkit.Serialization.Xml
 
         private async Task SerializeWithWriterAsync(OsmData data, TextWriter writer, CancellationToken cancellationToken)
         {
-            data = SortOsmData(data);
+
+            data.SortOsmData();
             var settings = new XmlWriterSettings
             {
                 Indent = true,
@@ -59,7 +60,9 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteStartDocumentAsync();
 
             await WriteOsmHeader(data, xmlWriter);
-            await WriteOsmFileBounds(data, xmlWriter);
+
+            if(data.Bounds != null)
+                await WriteOsmFileBounds(data, xmlWriter);
 
             foreach(var node in data.Nodes)
             {
@@ -92,15 +95,6 @@ namespace OsmToolkit.Serialization.Xml
             await writer.FlushAsync();
         }
 
-        private OsmData SortOsmData(OsmData data)
-        {
-            data.Ways.OrderBy(x => x.Id);
-            data.Relations.OrderBy(x => x.Id);
-            data.Nodes.OrderBy(x => x.Id);
-
-            return data;
-        }
-
         private static async Task WriteOsmHeader(OsmData data, XmlWriter xmlWriter)
         {
             await xmlWriter.WriteStartElementAsync(null, "osm", null);
@@ -113,10 +107,10 @@ namespace OsmToolkit.Serialization.Xml
         private static async Task WriteOsmFileBounds(OsmData data, XmlWriter xmlWriter)
         {
             await xmlWriter.WriteStartElementAsync(null, "bounds", null);
-            await xmlWriter.WriteAttributeStringAsync(null, "minlat", null, data.Bounds.MinimumLatitude.ToString(CultureInfo.InvariantCulture));
-            await xmlWriter.WriteAttributeStringAsync(null, "minlon", null, data.Bounds.MaximumLatitude.ToString(CultureInfo.InvariantCulture));
-            await xmlWriter.WriteAttributeStringAsync(null, "maxlat", null, data.Bounds.MinimumLongitude.ToString(CultureInfo.InvariantCulture));
-            await xmlWriter.WriteAttributeStringAsync(null, "maxlon", null, data.Bounds.MaximumLongitude.ToString(CultureInfo.InvariantCulture));
+            await xmlWriter.WriteAttributeStringAsync(null, "minlat", null, data.Bounds!.MinimumLatitude.ToString(CultureInfo.InvariantCulture));
+            await xmlWriter.WriteAttributeStringAsync(null, "minlon", null, data.Bounds!.MaximumLatitude.ToString(CultureInfo.InvariantCulture));
+            await xmlWriter.WriteAttributeStringAsync(null, "maxlat", null, data.Bounds!.MinimumLongitude.ToString(CultureInfo.InvariantCulture));
+            await xmlWriter.WriteAttributeStringAsync(null, "maxlon", null, data.Bounds!.MaximumLongitude.ToString(CultureInfo.InvariantCulture));
             await xmlWriter.WriteEndElementAsync();
         }
         private static async Task WriteNode(Node node, XmlWriter xmlWriter)
@@ -124,11 +118,16 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteStartElementAsync(null, "node", null);
             await xmlWriter.WriteAttributeStringAsync(null, "id", null, node.Id.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "visible", null, node.Visible.ToString().ToLowerInvariant());
-            await xmlWriter.WriteAttributeStringAsync(null, "version", null, node.Version.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, node.ChangeSet.ToString());
+            if(node.Version != -1)
+                await xmlWriter.WriteAttributeStringAsync(null, "version", null, node.Version.ToString());
+            if(node.ChangeSet != -1)
+                await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, node.ChangeSet.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, node.Timestamp.ToString("yyyy-MM-ddTHH:mm:ssZ"));
-            await xmlWriter.WriteAttributeStringAsync(null, "user", null, node.User.Name.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "uid", null, node.User.Id.ToString());
+            if (node.User != null)
+            {
+                await xmlWriter.WriteAttributeStringAsync(null, "user", null, node.User.Name.ToString());
+                await xmlWriter.WriteAttributeStringAsync(null, "uid", null, node.User.Id.ToString());
+            }
             await xmlWriter.WriteAttributeStringAsync(null, "lat", null, node.Latitude.ToString(CultureInfo.InvariantCulture));
             await xmlWriter.WriteAttributeStringAsync(null, "lon", null, node.Longitude.ToString(CultureInfo.InvariantCulture));
 
@@ -150,11 +149,16 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteStartElementAsync(null, "way", null);
             await xmlWriter.WriteAttributeStringAsync(null, "id", null, way.Id.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "visible", null, way.Visible.ToString().ToLowerInvariant());
-            await xmlWriter.WriteAttributeStringAsync(null, "version", null, way.Version.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, way.ChangeSet.ToString());
+            if(way.Version != -1)
+                await xmlWriter.WriteAttributeStringAsync(null, "version", null, way.Version.ToString());
+            if(way.ChangeSet != -1)
+                await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, way.ChangeSet.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, way.Timestamp.ToString("yyyy-MM-ddTHH:mm:ssZ"));
-            await xmlWriter.WriteAttributeStringAsync(null, "user", null, way.User.Name.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "uid", null, way.User.Id.ToString());
+            if (way.User != null)
+            {
+                await xmlWriter.WriteAttributeStringAsync(null, "user", null, way.User.Name.ToString());
+                await xmlWriter.WriteAttributeStringAsync(null, "uid", null, way.User.Id.ToString());
+            }
 
             foreach (var nodeIdRef in way.NodeReferenceIds)
             {
@@ -176,11 +180,16 @@ namespace OsmToolkit.Serialization.Xml
             await xmlWriter.WriteStartElementAsync(null, "relation", null);
             await xmlWriter.WriteAttributeStringAsync(null, "id", null, relation.Id.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "visible", null, relation.Visible.ToString().ToLowerInvariant());
-            await xmlWriter.WriteAttributeStringAsync(null, "version", null, relation.Version.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, relation.ChangeSet.ToString());
+            if(relation.Version != -1)
+                await xmlWriter.WriteAttributeStringAsync(null, "version", null, relation.Version.ToString());
+            if(relation.ChangeSet != -1)
+                await xmlWriter.WriteAttributeStringAsync(null, "changeset", null, relation.ChangeSet.ToString());
             await xmlWriter.WriteAttributeStringAsync(null, "timestamp", null, relation.Timestamp.ToString("yyyy-MM-ddTHH:mm:ssZ"));
-            await xmlWriter.WriteAttributeStringAsync(null, "user", null, relation.User.Name.ToString());
-            await xmlWriter.WriteAttributeStringAsync(null, "uid", null, relation.User.Id.ToString());
+            if (relation.User != null)
+            {
+                await xmlWriter.WriteAttributeStringAsync(null, "user", null, relation.User.Name.ToString());
+                await xmlWriter.WriteAttributeStringAsync(null, "uid", null, relation.User.Id.ToString());
+            }
 
             foreach(var member in relation.Members)
             {
