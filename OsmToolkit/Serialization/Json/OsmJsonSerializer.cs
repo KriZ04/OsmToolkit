@@ -1,16 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using OsmToolkit.Serialization.Json.Logging;
-using OsmToolkit.Serialization.Xml;
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.IO;
-using System.Linq;
-using System.Text;
+using OsmToolkit.Serialization.Logging;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Threading.Tasks;
 
 namespace OsmToolkit.Serialization.Json
 {
@@ -43,12 +35,12 @@ namespace OsmToolkit.Serialization.Json
 
                 string jsonString = JsonSerializer.Serialize(data, options);
 
-                SerializationJsonLogMessage.LogSerializeAsync(_logger);
+                SerializationLogMessages.LogSerializeAsync(_logger, jsonString);
                 return Task.FromResult(jsonString);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Failed to serialize OSM data to JSON.");
+                SerializationLogMessages.LogUnexpectedSerializationError(_logger, ex.Message);
                 throw;
             }
         }
@@ -61,11 +53,11 @@ namespace OsmToolkit.Serialization.Json
 
                 await using var stream = new FileStream(path, FileMode.Create, FileAccess.Write);
                 await SerializeToStreamAsync(data, stream, cancellationToken);
-                SerializationJsonLogMessage.LogSerializeToFileAsync(_logger, path);
+                SerializationLogMessages.LogSerializeToFileAsync(_logger, path);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Failed to serialize OSM data to file: {path}", ex);
+                SerializationLogMessages.LogUnexpectedSerializationError(_logger, ex.Message);
                 throw;
             }
         }
@@ -82,11 +74,11 @@ namespace OsmToolkit.Serialization.Json
                 };
 
                 await JsonSerializer.SerializeAsync(stream, data, options, cancellationToken);
-                SerializationJsonLogMessage.LogSerializeToStreamAsync(_logger);
+                SerializationLogMessages.LogSerializeToStreamAsync(_logger);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Failed to serialize OSM data to stream.");
+                SerializationLogMessages.LogUnexpectedSerializationError(_logger, ex.Message);
                 throw;
             }
         }

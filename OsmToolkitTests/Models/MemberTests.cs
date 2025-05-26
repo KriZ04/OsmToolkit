@@ -1,12 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OsmToolkit;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OsmToolkit.Tests.Models
+﻿namespace OsmToolkit.Tests.Models
 {
     [TestClass()]
     public class MemberTests
@@ -21,8 +13,8 @@ namespace OsmToolkit.Tests.Models
             // Assert
 
             Assert.AreEqual(ReferenceType.node, member.Type);
-            Assert.AreEqual(member.ReferenceId, 1);
-            Assert.AreEqual(member.Role, "from");
+            Assert.AreEqual(1, member.ReferenceId);
+            Assert.AreEqual("from", member.Role);
         }
      
 
@@ -34,8 +26,8 @@ namespace OsmToolkit.Tests.Models
 
             // Assert
             Assert.AreEqual(ReferenceType.node, member.Type);
-            Assert.AreEqual(member.ReferenceId, 1);
-            Assert.AreEqual(member.Role, string.Empty);
+            Assert.AreEqual(1, member.ReferenceId);
+            Assert.AreEqual(string.Empty, member.Role);
         }
 
         [TestMethod()]
@@ -56,8 +48,8 @@ namespace OsmToolkit.Tests.Models
 
             // Assert
             Assert.AreEqual(ReferenceType.node, member.Type);
-            Assert.AreEqual(member.ReferenceId, 1);
-            Assert.AreEqual(member.Role, string.Empty);
+            Assert.AreEqual(1, member.ReferenceId);
+            Assert.AreEqual(string.Empty, member.Role);
         }
 
         [TestMethod()]

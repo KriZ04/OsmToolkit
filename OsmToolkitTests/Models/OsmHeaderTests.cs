@@ -1,12 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OsmToolkit;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OsmToolkit.Tests.Models
+﻿namespace OsmToolkit.Tests.Models
 {
     [TestClass()]
     public class OsmHeaderTests
@@ -18,11 +10,11 @@ namespace OsmToolkit.Tests.Models
             OsmHeader header = new OsmHeader(0.4, "test-generator", "test-copyright", "http://test_attr.org", "http://test_license.org");
 
             // Assert
-            Assert.AreEqual(header.Version, 0.4);
-            Assert.AreEqual(header.Generator, "test-generator");
-            Assert.AreEqual(header.Copyright, "test-copyright");
-            Assert.AreEqual(header.AttributionUrl, "http://test_attr.org");
-            Assert.AreEqual(header.LicenseUrl, "http://test_license.org");
+            Assert.AreEqual(0.4, header.Version);
+            Assert.AreEqual("test-generator", header.Generator);
+            Assert.AreEqual("test-copyright", header.Copyright);
+            Assert.AreEqual("http://test_attr.org", header.AttributionUrl);
+            Assert.AreEqual("http://test_license.org", header.LicenseUrl);
         }
         
 

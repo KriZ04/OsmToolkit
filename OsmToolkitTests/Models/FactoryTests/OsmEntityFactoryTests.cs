@@ -1,11 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OsmToolkit;
-using OsmToolkit.Factories;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using OsmToolkit.Factories;
 
 namespace OsmToolkit.ModelTests.FactoryTests
 {

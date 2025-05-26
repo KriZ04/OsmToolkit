@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OsmToolkit.Serialization.Json
+﻿namespace OsmToolkit.Serialization.Json
 {
+    /// <summary>
+    /// Represents a serializer that parses <see cref="OsmData"/> objects into OSM Json.
+    /// </summary>
     public interface IOsmJsonSerializer : IOsmSerializer
     {
     }

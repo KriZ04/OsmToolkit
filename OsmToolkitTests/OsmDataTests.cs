@@ -1,13 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OsmToolkit;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.PortableExecutable;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OsmToolkit.Tests
+﻿namespace OsmToolkit.Tests
 {
     [TestClass()]
     public class OsmDataTests

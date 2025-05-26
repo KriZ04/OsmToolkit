@@ -1,6 +1,5 @@
 using OsmToolkit;
 using OsmToolkit.Serialization.Json;
-using OsmToolkit.Serialization.Xml;
 using System.Text;
 
 namespace OsmToolkitTests._2._0._0.OsmJsonDeserializerTests

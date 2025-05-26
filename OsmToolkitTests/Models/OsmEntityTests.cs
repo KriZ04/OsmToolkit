@@ -1,12 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OsmToolkit;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OsmToolkit.Tests.Models
+﻿namespace OsmToolkit.Tests.Models
 {
     public class TestOsmEntity : OsmEntity
     {
@@ -31,13 +23,13 @@ namespace OsmToolkit.Tests.Models
             TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user, tags);
 
             // Assert
-            Assert.AreEqual(osmEntity.Id, 1);
-            Assert.AreEqual(osmEntity.Visible, true);
-            Assert.AreEqual(osmEntity.Version, 1);
-            Assert.AreEqual(osmEntity.ChangeSet, 1);
-            Assert.AreEqual(osmEntity.Timestamp, _testTime);
-            Assert.AreEqual(osmEntity.User, user);
-            Assert.AreEqual(osmEntity.Tags["amenity"], "restaurant");
+            Assert.AreEqual(1, osmEntity.Id);
+            Assert.AreEqual(true, osmEntity.Visible);
+            Assert.AreEqual(1, osmEntity.Version);
+            Assert.AreEqual(1, osmEntity.ChangeSet);
+            Assert.AreEqual(_testTime, osmEntity.Timestamp);
+            Assert.AreEqual(user, osmEntity.User);
+            Assert.AreEqual("restaurant", osmEntity.Tags["amenity"]);
         }
 
         [TestMethod()]
@@ -50,7 +42,7 @@ namespace OsmToolkit.Tests.Models
             TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user, null);
 
             // Assert
-            Assert.AreEqual(osmEntity.Id, 1);
+            Assert.AreEqual(1, osmEntity.Id);
             Assert.IsNotNull(osmEntity.Tags);
         }
 
@@ -64,7 +56,7 @@ namespace OsmToolkit.Tests.Models
             TestOsmEntity osmEntity = new TestOsmEntity(1, true, 1, 1, _testTime, user);
 
             // Assert
-            Assert.AreEqual(osmEntity.Id, 1);
+            Assert.AreEqual(1, osmEntity.Id);
             Assert.IsNotNull(osmEntity.Tags);
         }
 
@@ -120,7 +112,7 @@ namespace OsmToolkit.Tests.Models
             osmEntity.AddTag("amenity", "bar");
 
             // Assert
-            Assert.AreEqual(osmEntity.Tags["amenity"], "bar");
+            Assert.AreEqual("bar", osmEntity.Tags["amenity"]);
         }
 
         [TestMethod()]

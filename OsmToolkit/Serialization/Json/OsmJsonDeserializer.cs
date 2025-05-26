@@ -1,16 +1,11 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using OsmToolkit.Serialization.Json;
 using OsmToolkit.Serialization.IO;
 using OsmToolkit.Serialization.Json.Dto;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using System.Threading.Tasks;
+using OsmToolkit.Serialization.Logging;
 
 namespace OsmToolkit.Serialization.Json
 {
@@ -74,14 +69,18 @@ namespace OsmToolkit.Serialization.Json
             {
                 var overpass = await JsonSerializer.DeserializeAsync<OverpassJsonDto>(stream, options, cancellationToken)
                     ?? throw new InvalidDataException("Failed to deserialize Overpass JSON.");
-                return OsmDataDto.FromOverpassJson(overpass);
+                var resultData = OsmDataDto.FromOverpassJson(overpass);
+                SerializationLogMessages.LogDeserializeAsync(_logger, resultData.Nodes.Count, resultData.Ways.Count, resultData.Relations.Count);
+                return resultData;
             }
             else
             {
                 var dto = await JsonSerializer.DeserializeAsync<OsmDataDto>(stream, options, cancellationToken)
                     ?? throw new InvalidDataException("Failed to deserialize JSON data.");
 
-                return dto.FromJson();
+                var resultData = dto.FromJson();
+                SerializationLogMessages.LogDeserializeAsync(_logger, resultData.Nodes.Count, resultData.Ways.Count, resultData.Relations.Count);
+                return resultData;
             }
                 
 

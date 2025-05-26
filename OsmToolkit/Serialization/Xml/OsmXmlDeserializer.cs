@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using OsmToolkit.Serialization.IO;
+using OsmToolkit.Serialization.Logging;
+using OsmToolkit.Serialization.Xml.Logging;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Xml;
@@ -89,18 +91,21 @@ namespace OsmToolkit.Serialization.Xml
                             cancellationToken.ThrowIfCancellationRequested();
                             var node = await ParseNodeAsync(xmlReader, cancellationToken);
                             nodes.Add(node);
+                            SerializationXmlLogMessages.LogParsedEntity(_logger, ReferenceType.node, node.Id);
                             break;
 
                         case "way":
                             cancellationToken.ThrowIfCancellationRequested();
                             var way = await ParseWayAsync(xmlReader, cancellationToken);
                             ways.Add(way);
+                            SerializationXmlLogMessages.LogParsedEntity(_logger, ReferenceType.way, way.Id);
                             break;
 
                         case "relation":
                             cancellationToken.ThrowIfCancellationRequested();
                             var relation = await ParseRelationAsync(xmlReader, cancellationToken);
                             relations.Add(relation);
+                            SerializationXmlLogMessages.LogParsedEntity(_logger, ReferenceType.relation, relation.Id);
                             break;
                         default:
                             break;
@@ -113,7 +118,7 @@ namespace OsmToolkit.Serialization.Xml
                 throw new InvalidOperationException("<osm> header element not found.");
             }
 
-
+            SerializationLogMessages.LogDeserializeAsync(_logger, nodes.Count, ways.Count, relations.Count);
             return new OsmData(header, bounds, nodes, ways, relations);
         }
 

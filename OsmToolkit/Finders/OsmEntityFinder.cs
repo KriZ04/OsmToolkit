@@ -30,10 +30,10 @@ namespace OsmToolkit.Finders
         /// </summary>
         /// <param name="data">Data for <see cref="OsmEntityFinder"/> to use and search through.</param>
         /// <param name="id">Unique identifier for <see cref="OsmEntity"/>, must be of values above 0.</param>
-        /// <returns>An <see cref="OsmData"/> instance with <see cref="OsmEntity"/> instances that have the specified id.</returns>
+        /// <returns>An <see cref="OsmEntity"/> instance that have the specified id if found, otherwise <c>null</c>.</returns>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/> is less than or equal to 0.</exception>
-        public OsmData FindByOsmId(OsmData data, long id)
+        public OsmEntity? FindByOsmId(OsmData data, long id)
         {
             if (data == null)
                 throw new ArgumentNullException(nameof(data), "Data cannot be null, must be defined.");
@@ -52,6 +52,8 @@ namespace OsmToolkit.Finders
             List<Way> foundWays = new List<Way>();
             List<Relation> foundRelations = new List<Relation>();
 
+            OsmEntity result;
+
             foreach (OsmEntity entity in entities)
             {
                 if (entity.Id == id)
@@ -59,6 +61,8 @@ namespace OsmToolkit.Finders
                     if (entity is Node node) foundNodes.Add(node);
                     else if (entity is Way way) foundWays.Add(way);
                     else if (entity is Relation relation) foundRelations.Add(relation);
+
+                    result = entity;
                 }
             }
 
@@ -66,8 +70,14 @@ namespace OsmToolkit.Finders
 
             EntityLoggingHelper.LogSummaries(_logger, foundNodes, foundWays, foundRelations);
 
-
-            return new OsmData(data.Header, data.Bounds, foundNodes, foundWays, foundRelations);
+            if (foundNodes.Count > 0)
+                return foundNodes.First();
+            else if (foundWays.Count > 0)
+                return foundWays.First();
+            else if (foundRelations.Count > 0)
+                return foundRelations.First();
+            else
+                return null;
         }
 
         /// <summary>
@@ -360,7 +370,7 @@ namespace OsmToolkit.Finders
                 throw new ArgumentNullException(nameof(data), "Data cannot be null, must be defined.");
 
             if (limit <= 0)
-                throw new ArgumentOutOfRangeException(nameof(limit), "Limit cannot be lower or equal to zero, must be greater.");
+                throw new ArgumentOutOfRangeException(nameof(limit), "Limit cannot be lower or equal to zero.");
 
             if (tags != null)
             {
@@ -370,15 +380,13 @@ namespace OsmToolkit.Finders
 
             HashSet<Node> resultNodes = new HashSet<Node>(limit);
 
-            if (limit > data.Nodes.Count)
-                limit = data.Nodes.Count;
-
-
             List<(Node node, double distance)> distanceSortedNodes = new();
 
             foreach (Node node in data.Nodes)
             {
-                distanceSortedNodes.Add((node, CalculateCoordinatesToMeters(latitude, longitude, node.Latitude, node.Longitude)));
+                var distance = CalculateCoordinatesToMeters(latitude, longitude, node.Latitude, node.Longitude);
+                distanceSortedNodes.Add((node, distance));
+                FinderLogMessages.LogDistanceOfNodesToTarget(_logger, node.Id, distance);
             }
 
             distanceSortedNodes.Sort((a, b) => a.distance.CompareTo(b.distance));
@@ -395,6 +403,8 @@ namespace OsmToolkit.Finders
                 }
             }
 
+            string result = string.Join(", ", resultNodes.Select(n => $"{n.Id}: ({n.Latitude}, {n.Longitude})"));
+            FinderLogMessages.LogFindNearbyNodesResult(_logger, resultNodes.Count, latitude, longitude, result);
             return resultNodes.ToList();
         }
 
@@ -442,7 +452,8 @@ namespace OsmToolkit.Finders
             var (waysInRange, relationsInRange) = GatherNodeRelatedEntities(data, resultNodes);
 
             var results = new OsmData(data.Header, data.Bounds, resultNodes, waysInRange, relationsInRange);
-            FinderLogMessages.LogFindNearByRadiusResults(_logger, results.Nodes.Count, results.Ways.Count, results.Relations.Count, radiusMeters);
+            FinderLogMessages.LogFindNearByRadiusResults(_logger, latitude, longitude, radiusMeters, results.Nodes.Count, results.Ways.Count, results.Relations.Count);
+            EntityLoggingHelper.LogSummariesTagless(_logger, results);
 
             return results;
         }
@@ -466,7 +477,7 @@ namespace OsmToolkit.Finders
 
             if (data.Nodes.Count == 0)
             {
-                FinderLogMessages.LogFindNearByPathDistanceResults(_logger, 0, 0, 0, distanceMeters);
+                FinderLogMessages.LogFindNearByPathDistanceResults(_logger, distanceMeters, node.Latitude, node.Longitude, 0, 0, 0);
                 return new OsmData(data.Header, data.Bounds);
             }
 
@@ -489,7 +500,7 @@ namespace OsmToolkit.Finders
 
             if (data.Nodes.Count == 0)
             {
-                FinderLogMessages.LogFindNearByPathDistanceResults(_logger, 0, 0, 0, distanceMeters);
+                FinderLogMessages.LogFindNearByPathDistanceResults(_logger, distanceMeters, latitude, longitude, 0, 0, 0);
                 return new OsmData(data.Header, data.Bounds);
             }
 
@@ -504,7 +515,8 @@ namespace OsmToolkit.Finders
             var (waysInRange, relationsInRange) = GatherNodeRelatedEntities(data, resultNodes);
 
             var results = new OsmData(data.Header, data.Bounds, resultNodes, waysInRange, relationsInRange);
-            FinderLogMessages.LogFindNearByPathDistanceResults(_logger, results.Nodes.Count, results.Ways.Count, results.Relations.Count, distanceMeters);
+            FinderLogMessages.LogFindNearByPathDistanceResults(_logger, latitude, longitude, distanceMeters, results.Nodes.Count, results.Ways.Count, results.Relations.Count);
+            EntityLoggingHelper.LogSummariesTagless(_logger, results);
 
             return results;
         }
@@ -572,14 +584,21 @@ namespace OsmToolkit.Finders
         /// <exception cref="ArgumentNullException">Throws if <paramref name="data"/> is <c>null</c>.</exception>
         public OsmPath FindShortestPath(OsmData data, double startLatitude, double startLongitude, double targetLatitude, double targetLongitude, PathOptions pathOptions)
         {
+            if (pathOptions == null)
+            {
+                pathOptions = new PathOptions();
+            }
+
             if (data == null)
                 throw new ArgumentNullException(nameof(data), "Data cannot be null, must be defined.");
 
             if (data.Nodes.Count == 0)
             {
-                // Logger here
+                FinderLogMessages.LogFindShortestPathResult(_logger, startLatitude, startLongitude, targetLatitude, targetLongitude, pathOptions.AvoidMotorway, pathOptions.Mode, 0, 0, 0, 0, 0, 0);
                 return new OsmPath(new OsmData(data.Header, data.Bounds), 0, null, null, "No valid path could be found.");
             }
+
+            
 
             GraphBuilderResult graphBuilderResult = BuildGraph(data, pathOptions);
 
@@ -595,6 +614,10 @@ namespace OsmToolkit.Finders
                 return new OsmPath(new OsmData(data.Header, data.Bounds), 0, null, null, "No valid path could be found.");
 
             var (pathNodes, pathWays, pathRelations) = GatherPathRelatedEntities(data, pathNodeIds, graphBuilderResult);
+
+
+            FinderLogMessages.LogFindShortestPathResult(_logger, startLatitude, startLongitude, targetLatitude, targetLongitude, pathOptions.AvoidMotorway, pathOptions.Mode, pathNodes.Count, pathWays.Count, pathRelations.Count, totalDistance, startNode.Id, targetNode.Id);
+            EntityLoggingHelper.LogSummariesTagless(_logger, pathNodes, pathWays, pathRelations);
 
             return new OsmPath(new OsmData(data.Header, data.Bounds, pathNodes, pathWays, pathRelations), totalDistance, startNode, targetNode);
         }
@@ -667,7 +690,7 @@ namespace OsmToolkit.Finders
             return (waysInRange, relationsInRange);
         }
 
-        private (List<Node>, HashSet<Way>, IEnumerable<Relation>) GatherPathRelatedEntities(OsmData data, List<long> pathNodeIds, GraphBuilderResult graphBuilderResult)
+        private (List<Node>, List<Way>, List<Relation>) GatherPathRelatedEntities(OsmData data, List<long> pathNodeIds, GraphBuilderResult graphBuilderResult)
         {
             var nodeDictionary = graphBuilderResult.NodeDictionary;
             var waySegments = graphBuilderResult.WaySegments;
@@ -691,7 +714,7 @@ namespace OsmToolkit.Finders
                     pathWayIds.Contains(member.ReferenceId)
                 ));
 
-            return (pathNodes, pathWays, pathRelations);
+            return (pathNodes, pathWays.ToList(), pathRelations.ToList());
         }
 
         private HashSet<Node> CalculateNodesByPathDistance(GraphBuilderResult graphBuilderResult, Node startNode, double distanceMeters)
@@ -835,7 +858,7 @@ namespace OsmToolkit.Finders
                         AddEdge(graph, fromNodeId, toNodeId, distance);
                         waySegments[(fromNodeId, toNodeId)] = way;
 
-                        if (!way.IsOneWay() || (pathOptions != null && (pathOptions.Mode == TravelMode.Foot)))
+                        if (!way.IsOneWay() || (pathOptions != null && (pathOptions.Mode == TravelMode.Foot || pathOptions.Mode == TravelMode.Any)))
                         {
                             AddEdge(graph, toNodeId, fromNodeId, distance);
                             waySegments[(toNodeId, fromNodeId)] = way;
@@ -856,7 +879,7 @@ namespace OsmToolkit.Finders
                 way.AddTag("oneway", "yes");
 
             if (pathOptions == null)
-                return true; //throw new ArgumentNullException(nameof(pathOptions), "PathOptions cannot be null, must be defined.");
+                return true; 
 
             if (!way.HasAnyTagKey(["highway"]) 
                 || (pathOptions.AvoidMotorway && way.HasAnyTagValue(["motorway", "trunk", "motorway_link", "trunk_link"]))

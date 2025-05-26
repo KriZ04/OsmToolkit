@@ -1,12 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OsmToolkit;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OsmToolkit.Tests.Models
+﻿namespace OsmToolkit.Tests.Models
 {
     [TestClass()]
     public class NodeTests
@@ -25,15 +17,15 @@ namespace OsmToolkit.Tests.Models
             Node node = new Node(1, true, 1, 1, dateTime, user, 0, 0, tags);
 
             // Assert
-            Assert.AreEqual(node.Id, 1);
-            Assert.AreEqual(node.Visible, true);
-            Assert.AreEqual(node.Version, 1);
-            Assert.AreEqual(node.ChangeSet, 1);
-            Assert.AreEqual(node.Timestamp, dateTime);
-            Assert.AreEqual(node.User, user);
-            Assert.AreEqual(node.Tags["amenity"], "restaurant");
-            Assert.AreEqual(node.Latitude, 0);
-            Assert.AreEqual(node.Longitude, 0);
+            Assert.AreEqual(1, node.Id);
+            Assert.AreEqual(true, node.Visible);
+            Assert.AreEqual(1, node.Version);
+            Assert.AreEqual(1, node.ChangeSet);
+            Assert.AreEqual(dateTime, node.Timestamp);
+            Assert.AreEqual(user, node.User);
+            Assert.AreEqual("restaurant", node.Tags["amenity"]);
+            Assert.AreEqual(0, node.Latitude);
+            Assert.AreEqual(0, node.Longitude);
         }
 
         [TestMethod()]
@@ -47,14 +39,14 @@ namespace OsmToolkit.Tests.Models
             Node node = new Node(1, true, 1, 1, dateTime, user, 0, 0);
 
             // Assert
-            Assert.AreEqual(node.Id, 1);
-            Assert.AreEqual(node.Visible, true);
-            Assert.AreEqual(node.Version, 1);
-            Assert.AreEqual(node.ChangeSet, 1);
-            Assert.AreEqual(node.Timestamp, dateTime);
-            Assert.AreEqual(node.User, user);
-            Assert.AreEqual(node.Latitude, 0);
-            Assert.AreEqual(node.Longitude, 0);
+            Assert.AreEqual(1, node.Id);
+            Assert.AreEqual(true, node.Visible);
+            Assert.AreEqual(1, node.Version);
+            Assert.AreEqual(1, node.ChangeSet);
+            Assert.AreEqual(dateTime, node.Timestamp);
+            Assert.AreEqual(user, node.User);
+            Assert.AreEqual(0, node.Latitude);
+            Assert.AreEqual(0, node.Longitude);
             Assert.IsNotNull(node.Tags);
 
         }

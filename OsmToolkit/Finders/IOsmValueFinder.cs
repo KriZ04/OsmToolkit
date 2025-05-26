@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OsmToolkit.Finders
+﻿namespace OsmToolkit.Finders
 {
     /// <summary>
     /// Defines finder methods for finding <see cref="OsmEntity"/> instances by <c>tag</c> data.
@@ -17,8 +11,8 @@ namespace OsmToolkit.Finders
         /// </summary>
         /// <param name="data">Data for <see cref="IOsmValueFinder{T}"/> to use and search through.</param>
         /// <param name="id">Unique identifier for <typeparamref name="T"/>, must be of values above 0.</param>
-        /// <returns>An <see cref="OsmData"/> instance with <typeparamref name="T"/> instances that have the specified id.</returns>
-        OsmData FindByOsmId(OsmData data, long id);
+        /// <returns>An <see cref="OsmEntity"/> instance that have the specified id if found, otherwise <c>null</c>.</returns>
+        T? FindByOsmId(OsmData data, long id);
 
         /// <summary>
         /// Finds <typeparamref name="T"/> instances that contain a specified tag by only key.

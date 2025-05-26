@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OsmToolkit.Finders
+﻿namespace OsmToolkit.Finders
 {
     /// <summary>
     /// Defines finder methods for finding the <c>shortest</c> possible path.

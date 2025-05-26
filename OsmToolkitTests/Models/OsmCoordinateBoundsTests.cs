@@ -1,12 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using OsmToolkit;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OsmToolkit.Tests.Models
+﻿namespace OsmToolkit.Tests.Models
 {
     [TestClass()]
     public class OsmCoordinateBoundsTests
@@ -18,10 +10,10 @@ namespace OsmToolkit.Tests.Models
             OsmCoordinateBounds bounds = new OsmCoordinateBounds(0, 0, 1, 1);
 
             // Assert
-            Assert.AreEqual(bounds.MinimumLatitude, 0);
-            Assert.AreEqual(bounds.MinimumLongitude, 0);
-            Assert.AreEqual(bounds.MaximumLatitude, 1);
-            Assert.AreEqual(bounds.MaximumLongitude, 1);
+            Assert.AreEqual(0, bounds.MinimumLatitude);
+            Assert.AreEqual(0, bounds.MinimumLongitude);
+            Assert.AreEqual(1, bounds.MaximumLatitude);
+            Assert.AreEqual(1, bounds.MaximumLongitude);
         }
 
         [TestMethod()]

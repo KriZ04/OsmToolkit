@@ -1,15 +1,16 @@
 # OsmToolkit
 
-**OsmToolkit** is a lightweight and extensible .NET library for reading, writing, and filtering geographic data from [OpenStreetMap (OSM)](https://www.openstreetmap.org/). It provides a user-friendly API for working with `.osm` XML files, and supports operations on nodes, ways, and relations through the internal `OsmData` model.
+**OsmToolkit** is a .NET library for reading, writing, and filtering geographic data from [OpenStreetMap (OSM)](https://www.openstreetmap.org/). It provides an API for working with `.osm` XML and Json files, and supports operations on nodes, ways, and relations through the internal `OsmData` model.
 
+## ⚠️Warning!⚠️
+Deserializing and using large files will require lots of RAM. We did some testing deserializing the entirity of Norway and it successfully deserialized after 144 minutes, using all of our 32GB of RAM and a lot of the side exchange ram. It is possible, but very slow (estimating 200,000,000 nodes, 12,000,000 ways and 750,000 relations.), will attempt to optimize in the future if possible.
+Using it for smaller files works just fine.
 
-## Getting Started
+## Getting started
 
-### 1. Install via NuGet
+### 1. Install manually using provided NuGet
 
-```bash
-dotnet add package OsmToolkit
-```
+- Add the OsmToolkit.dll file as a referance in Visual Studio.
 
 ### 2. Register in your DI container
 
@@ -17,8 +18,9 @@ dotnet add package OsmToolkit
 var services = new ServiceCollection();
 services.AddOsmToolkit();
 ```
+## Quick example usage
 
-### 3. Deserialize a `.osm` file
+### Deserialize a `.osm` file
 
 ```csharp
 var provider = services.BuildServiceProvider();
@@ -27,7 +29,7 @@ var deserializer = provider.GetRequiredService<IOsmXmlDeserializer>();
 var data = await deserializer.DeserializeFromFileAsync("map.osm");
 ```
 
-### 4. Filter entities by tag
+### Filter entities by tag
 
 ```csharp
 var finder = provider.GetRequiredService<IOsmFinder<OsmEntity>>();
@@ -39,7 +41,7 @@ foreach (var node in result.Nodes)
 }
 ```
 
-### 5. Serialize the modified data back to file
+### Serialize the modified data back to file
 
 ```csharp
 var serializer = provider.GetRequiredService<IOsmXmlSerializer>();
@@ -48,42 +50,26 @@ await serializer.SerializeToFileAsync(data, "output.osm");
 
 ---
 
-## Requirements
-
-- [.NET 8 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
-- The following package is installed automatically:
-  - `Microsoft.Extensions.Logging.Abstractions`
-
----
-
 ## Library Structure
 
-- `Models` — Core data structures: `Node`, `Way`, `Relation`, `OsmEntity`, etc.
-- `Serialization` — Interfaces and classes for XML serialization/deserialization
-- `Finders` — Filter logic for querying entities based on tags and coordinates
+`OsmToolkit` — Core data structures: `Node`, `Way`, `Relation`, `OsmEntity`, etc.
+- `.Serialization` — Interfaces and classes for Json and XML serialization/deserialization.
+- `.Finders` — Filter logic for querying entities based on tags, coordinates and distance. (The filters on some of the methods like FindShortestPath are based on norwegian laws.).
 
 ---
 
 ## Example Use Cases
 
-- Import and analyze `.osm` map data
+- Import and analyze OSM map data
 - Extract all roads, buildings, or amenities in a region
 - Preprocess map data for GIS applications
 - Convert filtered OSM content to other formats (e.g., GeoJSON — planned)
 
 ---
 
-## Logging
+## Logging 
 
 OsmToolkit uses structured logging via `ILogger<T>`. If a logger is injected into the serializer or deserializer, internal operations and errors will be logged automatically. If no logger is provided, a `NullLogger` is used to ensure stable operation.
-
-Example log output:
-
-```plaintext
-[Information] Saved OSM data successfully to 'output.osm'.
-[Trace] Started writing Node with ID: '12345'
-[Trace] Successfully written Node with ID: '12345'
-```
 
 ---
 
@@ -100,4 +86,4 @@ This library was developed by Group 8 as part of the course "Rammeverk og .NET" 
 
 ## Documentation
 
-For detailed API documentation, usage examples and architecture diagrams, see the [full PDF documentation](./docs/OSM_prosjekt.pdf).
+For detailed API documentation, usage examples and architecture diagrams, see the full PDF documentation.

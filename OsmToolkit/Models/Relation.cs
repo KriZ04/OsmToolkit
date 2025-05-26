@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
-using System.Xml.Linq;
+﻿using System.Text.Json.Serialization;
 namespace OsmToolkit
 {
     /// <summary>
@@ -41,16 +35,7 @@ namespace OsmToolkit
         public Relation(long id, IList<Member> members, Dictionary<string, string>? tags = null)
             : base(id, tags)
         {
-            if (members is null)
-            {
-                throw new ArgumentNullException(nameof(members), $"Members cannot be null.");
-            }
-            if (members.Count < 1)
-            {
-                throw new ArgumentOutOfRangeException(nameof(members), $"Members must have at least one element.");
-            }
-
-            _members.AddRange(members);
+            ValidationCheck(members);
         }
 
         /// <summary>
@@ -87,6 +72,10 @@ namespace OsmToolkit
         /// <exception cref="ArgumentNullException">Throws if <paramref name="members"/> is <c>null</c>.</exception>
         public Relation(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, IList<Member> members, Dictionary<string, string>? tags = null)
             : base(id, visible, version, changeSet, timestamp, user, tags)
+        {
+            ValidationCheck(members);
+        }
+        private void ValidationCheck(IList<Member> members)
         {
             if (members is null)
             {

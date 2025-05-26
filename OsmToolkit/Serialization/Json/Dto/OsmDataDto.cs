@@ -15,17 +15,6 @@ namespace OsmToolkit.Serialization.Json.Dto
         public List<WayDto> Ways { get; set; } = new();
         public List<RelationDto> Relations { get; set; } = new();
 
-
-        //public OsmData ToDomain()
-        //{
-        //    if (?.Any() == true)
-        //    {
-        //        return ParseFromOverpass();
-        //    }
-
-        //    return ParseFromJson();
-        //}
-
         public OsmData FromJson()
         {
             var header = new OsmHeader(

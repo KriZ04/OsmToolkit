@@ -1,8 +1,5 @@
-using Microsoft.Extensions.Logging.Abstractions;
 using OsmToolkit;
 using OsmToolkit.Serialization.Json;
-using OsmToolkit.Serialization.Xml;
-using System.Text.Json;
 
 namespace OsmToolkitTests._2._0._0.OsmJsonSerializerTests
 {

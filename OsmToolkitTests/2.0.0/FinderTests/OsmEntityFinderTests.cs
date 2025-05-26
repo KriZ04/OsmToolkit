@@ -1,13 +1,6 @@
 ﻿using OsmToolkit;
 using OsmToolkit.Factories;
 using OsmToolkit.Finders;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics.Metrics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
 
 namespace OsmToolkitTests._2._0._0.FinderTests
 {
@@ -115,86 +108,77 @@ namespace OsmToolkitTests._2._0._0.FinderTests
         }
 
         [TestMethod()]
-        public void FindByOsmId_WhenValidId_ShouldReturnOsmData()
+        public void FindByOsmId_WhenValidId_ShouldReturnOsmEntity()
         {
             // Arrange
             OsmEntityFinder finder = new OsmEntityFinder();
 
             // Act
-            var results = finder.FindByOsmId(_osmData!, 1);
+            var result = finder.FindByOsmId(_osmData!, 1);
 
             // Assert
-            Assert.IsTrue(results is not null);
-            Assert.IsTrue(results is OsmData);
+            Assert.IsTrue(result is not null);
+            Assert.IsTrue(result is OsmEntity);
         }
 
         [TestMethod()]
-        public void FindByOsmId_WhenIdIsOne_ShouldReturnExpectedResults()
+        public void FindByOsmId_WhenIdIsOfANode_ShouldReturnNodeId()
         {
             // Arrange
             OsmEntityFinder finder = new OsmEntityFinder();
+            var nodeId = _osmData!.Nodes.First().Id;
 
             // Act
-            var results = finder.FindByOsmId(_osmData!, 1);
-
-            var expectedIds = new[] { 1L };
-
-            List<OsmEntity> entities = new List<OsmEntity>();
-            entities.AddRange(results.Nodes);
-            entities.AddRange(results.Ways);
-            entities.AddRange(results.Relations);
+            OsmEntity? result = finder.FindByOsmId(_osmData!, nodeId);
 
             // Assert
-            Assert.AreEqual(1, entities.Count);
-
-            foreach (var id in expectedIds)
-                Assert.IsTrue(entities.Any(e => e.Id == id));
+            Assert.IsNotNull(result);
+            Assert.AreEqual(nodeId, result.Id);
         }
 
         [TestMethod()]
-        public void FindByOsmId_WhenIdIsHundredOne_ShouldReturnExpectedResults()
+        public void FindByOsmId_WhenIdIsOfAWay_ShouldReturnWayId()
         {
             // Arrange
             OsmEntityFinder finder = new OsmEntityFinder();
+            var wayId = _osmData!.Ways.First().Id;
 
             // Act
-            var results = finder.FindByOsmId(_osmData!, 101);
-
-            var expectedIds = new[] { 101L };
-
-            List<OsmEntity> entities = new List<OsmEntity>();
-            entities.AddRange(results.Nodes);
-            entities.AddRange(results.Ways);
-            entities.AddRange(results.Relations);
+            OsmEntity? result = finder.FindByOsmId(_osmData!, wayId);
 
             // Assert
-            Assert.AreEqual(1, entities.Count);
-
-            foreach (var id in expectedIds)
-                Assert.IsTrue(entities.Any(e => e.Id == id));
+            Assert.IsNotNull(result);
+            Assert.AreEqual(wayId, result.Id);
         }
 
         [TestMethod()]
-        public void FindByOsmId_WhenIdIsTwoHundredOne_ShouldReturnExpectedResults()
+        public void FindByOsmId_WhenIdIsOfARelation_ShouldReturnRelationId()
         {
             // Arrange
             OsmEntityFinder finder = new OsmEntityFinder();
+            var relationId = _osmData!.Relations.First().Id;
 
             // Act
-            var results = finder.FindByOsmId(_osmData!, 201);
 
-            var expectedIds = new[] { 201L };
-
-            List<OsmEntity> entities = new List<OsmEntity>();
-            entities.AddRange(results.Nodes);
-            entities.AddRange(results.Ways);
-            entities.AddRange(results.Relations);
+            OsmEntity? result = finder.FindByOsmId(_osmData!, relationId);
 
             // Assert
-            Assert.AreEqual(1, entities.Count);
+            Assert.IsNotNull(result);
+            Assert.AreEqual(relationId, result.Id);
+        }
 
-            foreach (var id in expectedIds)
-                Assert.IsTrue(entities.Any(e => e.Id == id));
+        [TestMethod()]
+        public void FindByOsmId_WhenIdIsNotInData_ShouldReturnRelationId()
+        {
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder();
+            var entityId = 1000;
+
+            // Act
+            OsmEntity? result = finder.FindByOsmId(_osmData!, entityId);
+
+            // Assert
+            Assert.IsNull(result);
         }
 
         [TestMethod()]
@@ -1570,7 +1554,7 @@ namespace OsmToolkitTests._2._0._0.FinderTests
             var results = finder.FindShortestPath(new OsmData(header, bounds, nodes, ways, null), _osmData!.Nodes[0], _osmData!.Nodes[1], pathOptions);
 
             // Assert
-            Assert.AreEqual(4, results.Data.Nodes.Count);
+            Assert.AreEqual(3, results.Data.Nodes.Count);
             Assert.AreEqual(1, results.Data.Ways.Count);
         }
 
@@ -1598,7 +1582,7 @@ namespace OsmToolkitTests._2._0._0.FinderTests
             var results = finder.FindShortestPath(new OsmData(header, bounds, nodes, ways, null), _osmData!.Nodes[0], _osmData!.Nodes[1], null!);
 
             // Assert
-            Assert.AreEqual(3, results.Data.Nodes.Count);
+            Assert.AreEqual(2, results.Data.Nodes.Count);
             Assert.AreEqual(1, results.Data.Ways.Count);
             Assert.IsTrue(results.Data.Ways[0].Tags.ContainsKey("oneway"));
             Assert.AreEqual("yes", results.Data.Ways[0].Tags["oneway"]);

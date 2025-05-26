@@ -1,7 +1,4 @@
-using Microsoft.Extensions.Logging;
-using OsmToolkit;
 using OsmToolkit.Serialization.Xml;
-using System.Threading.Tasks;
 
 namespace OsmToolkit.Tests.Serialization.Xml
 {
