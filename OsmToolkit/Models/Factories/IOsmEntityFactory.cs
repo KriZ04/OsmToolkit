@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OsmToolkit.Factories
+﻿namespace OsmToolkit.Factories
 {
     /// <summary>
     /// Defines factory methods for creating instances of <see cref="OsmEntity"/>, such as <see cref="Node"/>, <see cref="Way"/> and <see cref="Relation"/>.

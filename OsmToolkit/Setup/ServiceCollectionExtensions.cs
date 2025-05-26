@@ -2,11 +2,6 @@
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using OsmToolkit.Finders;
 using OsmToolkit.Serialization.Xml;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OsmToolkit
 {
@@ -16,7 +11,10 @@ namespace OsmToolkit
         {
             services.TryAddTransient<IOsmXmlSerializer, OsmXmlSerializer>();
             services.TryAddTransient<IOsmXmlDeserializer, OsmXmlDeserializer>();
+#pragma warning disable CS0618 // IOsmFinder is obsolete, but still publically needed.
             services.TryAddTransient<IOsmFinder<OsmEntity>, OsmEntityFinder>();
+#pragma warning restore CS0618
+            services.TryAddTransient<IOsmFinderV2<OsmEntity>, OsmEntityFinder>();
             return services;
         }
     }

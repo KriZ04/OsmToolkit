@@ -5,7 +5,6 @@ using System.Linq;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
-
 namespace OsmToolkit
 {
     /// <summary>
@@ -73,6 +72,52 @@ namespace OsmToolkit
 
             Latitude = latitude;
             Longitude = longitude;
+        }
+
+        /// <summary>
+        /// Checks if <see cref="Node"/> is part of a <see cref="Way"/> instance.
+        /// </summary>
+        /// <param name="way"><see cref="Way"/> instance to check if <see cref="Node"/> is part of.</param>
+        /// <returns><c>true</c> if <see cref="Node"/> is part of <paramref name="way"/>. Otherwise, <c>false</c>.</returns>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="way"/> is <c>null</c>.</exception>
+        public bool IsPartOf(Way way)
+        {
+            if (way == null)
+                throw new ArgumentNullException(nameof(way), "Way cannot be null, must be defined.");
+
+            return way.NodeReferenceIds.Contains(Id);
+        }
+
+        /// <summary>
+        /// Checks if <see cref="Node"/> is part of a <see cref="Relation"/> instance.
+        /// </summary>
+        /// <param name="relation"><see cref="Relation"/> to check if <see cref="Node"/> is part of.</param>
+        /// <returns><c>true</c> if <see cref="Node"/> is part of <paramref name="relation"/>. Otherwise, <c>false</c>.</returns>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="relation"/> is <c>null</c>.</exception>
+        public bool IsPartOf(Relation relation)
+        {
+            if (relation == null)
+                throw new ArgumentNullException(nameof(relation), "Relation cannot be null, must be defined.");
+
+            return relation.Members.Any(member => member.ReferenceId == Id);
+        }
+
+        /// <summary>
+        /// Checks if <see cref="Node"/> is part of both a <see cref="Way"/> instance and a <see cref="Relation"/> instance.
+        /// </summary>
+        /// <param name="way"><see cref="Way"/> to check if <see cref="Node"/> is part of.</param>
+        /// <param name="relation"><see cref="Relation"/> to check if <see cref="Node"/> is part of.</param>
+        /// <returns><c>true</c> if <see cref="Node"/> is part of <paramref name="way"/> and <paramref name="relation"/>. Otherwise, <c>false</c>.</returns>
+        /// <exception cref="ArgumentNullException">Throws if <paramref name="way"/> or <paramref name="relation"/> is <c>null</c>.</exception>
+        public bool IsPartOf(Way way, Relation relation)
+        {
+            if (way == null)
+                throw new ArgumentNullException(nameof(way), "Way cannot be null, must be defined.");
+
+            if (relation == null)
+                throw new ArgumentNullException(nameof(relation), "Relation cannot be null, must be defined.");
+
+            return IsPartOf(way) && IsPartOf(relation);
         }
     }
 }

@@ -57,7 +57,7 @@ namespace OsmToolkit.FindersTests
                 new List<long> { node1.Id, node2.Id, node3.Id }, new Dictionary<string, string> { { "highway", "residential" } });
 
             var way2 = factory.CreateWay(110, true, 1, 10, DateTime.UtcNow, user,
-                new List<long> { node3.Id, node3_5.Id}, 
+                new List<long> { node3.Id, node3_5.Id },
                 new Dictionary<string, string> { { "highway", "residential" } });
 
             // Way connecting to far but distant nodes
@@ -226,6 +226,69 @@ namespace OsmToolkit.FindersTests
         }
 
         [TestMethod()]
+        public void FindNearByRadius_ValidArguments_ShouldReturnExpectedResults()
+        {
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder();
+
+            // Act
+            double lat = 40.7128, lon = -74.0060, range = 200;
+            var results = finder.FindNearByRadius(_osmData!, lat, lon, range);
+
+            List<OsmEntity> entities = new List<OsmEntity>();
+            entities.AddRange(results.Nodes);
+            entities.AddRange(results.Ways);
+            entities.AddRange(results.Relations);
+
+            var expectedIds = new[] { 1L, 2L, 3L, 10L, 101L, 110L };
+
+            var unexpectedIds = new[] { 4L, 5L, 6L, 7L, 103L, 202L, 991L, 992L, 993L };
+
+            // Assert
+            foreach (var id in expectedIds)
+                Assert.IsTrue(entities.Any(e => e.Id == id));
+
+            foreach (var id in unexpectedIds)
+                Assert.IsFalse(entities.Any(e => e.Id == id));
+
+        }
+
+        [TestMethod()]
+        public void FindNearByRadius_ValidArgumentsWithNoEntities_ShouldReturnExpectedResults()
+        {
+            // Arrange
+            var header = new OsmHeader(0.6, "UnitTestGen", "OSM Testers", "https://osm.test/copyright", "https://osm.test/license");
+            var bounds = new OsmCoordinateBounds(40.0, -76.0, 42.0, -73.0);
+            OsmEntityFinder finder = new OsmEntityFinder();
+
+            // Act
+            double lat = 40.7128, lon = -74.0060, range = 200;
+            var results = finder.FindNearByRadius(new OsmData(header, bounds), lat, lon, range);
+
+            List<OsmEntity> entities = new List<OsmEntity>();
+            entities.AddRange(results.Nodes);
+            entities.AddRange(results.Ways);
+            entities.AddRange(results.Relations);
+
+            // Assert
+            Assert.AreEqual(0, entities.Count);
+        }
+
+        [TestMethod()]
+        public void FindNearByRadius_WhenDataIsNull_ShouldThrowArgumentNullException()
+        {
+            // Arrange
+            OsmEntityFinder finder = new OsmEntityFinder();
+
+            // Act
+            double lat = 40.7128, lon = -74.0060, range = 200;
+            Action actual = () => finder.FindNearByRadius(null!, lat, lon, range);
+
+            // Assert
+            Assert.ThrowsException<ArgumentNullException>(actual);
+        }
+
+        [TestMethod()]
         public void FindNearByPathDistance_ValidArguments_ShouldReturnExpectedResults()
         {
             // Arrange
@@ -250,9 +313,6 @@ namespace OsmToolkit.FindersTests
 
             foreach (var id in unexpectedIds)
                 Assert.IsFalse(entities.Any(e => e.Id == id));
-
-            foreach(var result in entities)
-                Console.WriteLine(result.ToString() + " " + result.Id);
         }
 
         [TestMethod()]
@@ -273,90 +333,18 @@ namespace OsmToolkit.FindersTests
             entities.AddRange(results.Relations);
 
             // Assert
-            foreach (var result in entities)
-                Console.WriteLine(result.ToString() + " " + result.Id);
-
             Assert.AreEqual(0, entities.Count);
         }
 
         [TestMethod()]
-        public void FindNearByPathDistance_WhenDataIsNullWithValidLatitudeLongitudeAndDistance_ShouldThrowArgumentNullException()
+        public void FindNearByPathDistance_WhenDataIsNull_ShouldThrowArgumentNullException()
         {
             // Arrange
             OsmEntityFinder finder = new OsmEntityFinder();
 
             // Act
-            double lat = 40.7128, lon = -74.0060, range = 200; 
+            double lat = 40.7128, lon = -74.0060, range = 200;
             Action actual = () => finder.FindNearByPathDistance(null!, lat, lon, range);
-
-            // Assert
-            Assert.ThrowsException<ArgumentNullException>(actual);
-        }
-
-        [TestMethod()]
-        public void FindNearByRadius_ValidArguments_ShouldReturnExpectedResults()
-        {
-            // Arrange
-            OsmEntityFinder finder = new OsmEntityFinder();
-
-            // Act
-            double lat = 40.7128, lon = -74.0060, range = 200;
-            var results = finder.FindNearByRadius(_osmData!, lat, lon, range);
-
-            List<OsmEntity> entities = new List<OsmEntity>();
-            entities.AddRange(results.Nodes);
-            entities.AddRange(results.Ways);
-            entities.AddRange(results.Relations);
-
-            var expectedIds = new[] { 1L, 2L, 3L, 10L, 101L, 110L };
-
-            var unexpectedIds = new[] { 4L, 5L, 6L, 7L, 103L, 202L, 991L, 992L, 993L };
-
-            // Assert
-            foreach (var result in entities)
-                Console.WriteLine(result.ToString() + " " + result.Id);
-
-            foreach (var id in expectedIds)
-                Assert.IsTrue(entities.Any(e => e.Id == id));
-
-            foreach (var id in unexpectedIds)
-                Assert.IsFalse(entities.Any(e => e.Id == id));
-  
-        }
-
-        [TestMethod()]
-        public void FindNearByRadius_ValidArgumentsWithNoEntities_ShouldReturnExpectedResults()
-        {
-            // Arrange
-            var header = new OsmHeader(0.6, "UnitTestGen", "OSM Testers", "https://osm.test/copyright", "https://osm.test/license");
-            var bounds = new OsmCoordinateBounds(40.0, -76.0, 42.0, -73.0);
-            OsmEntityFinder finder = new OsmEntityFinder();
-
-            // Act
-            double lat = 40.7128, lon = -74.0060, range = 200;
-            var results = finder.FindNearByRadius(new OsmData(header, bounds), lat, lon, range);
-
-            List<OsmEntity> entities = new List<OsmEntity>();
-            entities.AddRange(results.Nodes);
-            entities.AddRange(results.Ways);
-            entities.AddRange(results.Relations);
-
-            // Assert
-            foreach (var result in entities)
-                Console.WriteLine(result.ToString() + " " + result.Id);
-
-            Assert.AreEqual(0, entities.Count);
-        }
-
-        [TestMethod()]
-        public void FindNearByRadius_WhenDataIsNullWithValidLatitudeLongitudeAndRadius_ShouldThrowArgumentNullException()
-        {
-            // Arrange
-            OsmEntityFinder finder = new OsmEntityFinder();
-
-            // Act
-            double lat = 40.7128, lon = -74.0060, range = 200;
-            Action actual = () => finder.FindNearByRadius(null!, lat, lon, range);
 
             // Assert
             Assert.ThrowsException<ArgumentNullException>(actual);

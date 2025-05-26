@@ -1,5 +1,4 @@
-﻿
-namespace OsmToolkit.Serialization.IO
+﻿namespace OsmToolkit.Serialization.IO
 {
     /// <summary>
     /// Default implementation of <see cref="IFileProvider"/> that opens local files for asynchronous reading.

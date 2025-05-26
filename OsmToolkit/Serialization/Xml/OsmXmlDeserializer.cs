@@ -1,20 +1,9 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using OsmToolkit;
 using OsmToolkit.Serialization.IO;
-using OsmToolkit.Serialization.Xml.Logging;
-using System;
-using System.Collections.Generic;
-using System.Formats.Asn1;
 using System.Globalization;
-using System.Linq;
-using System.Reflection.PortableExecutable;
 using System.Runtime.CompilerServices;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Xml;
-using System.Xml.Linq;
 
 [assembly: InternalsVisibleTo("OsmToolkitTests")]
 
@@ -112,6 +101,8 @@ namespace OsmToolkit.Serialization.Xml
                             cancellationToken.ThrowIfCancellationRequested();
                             var relation = await ParseRelationAsync(xmlReader, cancellationToken);
                             relations.Add(relation);
+                            break;
+                        default:
                             break;
                     }
                 }
@@ -249,14 +240,23 @@ namespace OsmToolkit.Serialization.Xml
         private static (long id, bool visible, int version, long changeset, DateTime timestamp, User user) ParseCommonEntityValues(XmlReader xmlReader)
         {
             var id = ParseRequiredAttribute<long>(xmlReader, "id");
-            var visible = ParseRequiredAttribute<bool>(xmlReader, "visible");
+            var visible = true;
+            //try 
+            //{
+            //    visible = ParseRequiredAttribute<bool>(xmlReader, "visible");
+            //}   
+            //catch (InvalidDataException ex)
+            //{
+            //    visible = true;
+            //}
             var version = ParseRequiredAttribute<int>(xmlReader, "version");
-            var changeset = ParseRequiredAttribute<long>(xmlReader, "changeset");
+            long changeset = ParseRequiredAttribute<long>(xmlReader, "changeset");
+            
             var timestamp = ParseRequiredAttribute<DateTime>(xmlReader, "timestamp");
 
             var userName = xmlReader.GetAttribute("user") ?? throw new InvalidDataException($"Missing 'user' attribute in <{xmlReader.Name}>");
-
             long uid = ParseRequiredAttribute<long>(xmlReader, "uid");
+            
             User user = new User(uid, userName);
 
             return (id, visible, version, changeset, timestamp, user);

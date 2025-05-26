@@ -5,7 +5,6 @@ using System.Security.AccessControl;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
-
 namespace OsmToolkit
 {
     /// <summary>
@@ -65,6 +64,15 @@ namespace OsmToolkit
             }
 
             _nodeReferenceIds = nodeReferenceIds;
+        }
+
+        /// <summary>
+        /// Checks if the <see cref="Way"/> is a oneway or not.
+        /// </summary>
+        /// <returns><c>true</c>, if it is a oneway. Otherwise; <c>false</c>.</returns>
+        public bool IsOneWay()
+        {
+            return this.HasAnyTag(new Dictionary<string, string> { { "oneway", "yes" } });
         }
     }
 }

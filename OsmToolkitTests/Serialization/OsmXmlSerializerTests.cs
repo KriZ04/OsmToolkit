@@ -97,7 +97,6 @@ namespace OsmToolkit.Tests.Serialization.Xml
 
             Assert.IsTrue(xml.Contains("<node"));
             Assert.IsTrue(xml.Contains("""</node>"""));
-            Console.WriteLine(xml);
             Assert.IsTrue(xml.Contains("""<osm version="0.6" generator="test" copyright="OSM" attribution="OSM Attribution" license="ODbL">"""));
             Assert.IsTrue(xml.Contains("""
   <node id="12345" visible="true" version="4" changeset="567" timestamp="2024-03-25T12:00:00Z" user="test-user" uid="1" lat="10.1234567" lon="20.7654321">

@@ -1,17 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using OsmToolkit;
 using OsmToolkit.Serialization.Xml.Logging;
-using System;
-using System.Collections.Generic;
-using System.Formats.Asn1;
 using System.Globalization;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
 using System.Xml;
-using System.Xml.Linq;
 
 namespace OsmToolkit.Serialization.Xml
 {
@@ -55,7 +46,7 @@ namespace OsmToolkit.Serialization.Xml
 
         private async Task SerializeWithWriterAsync(OsmData data, TextWriter writer, CancellationToken cancellationToken)
         {
-            //data = SortOsmData(data);
+            data = SortOsmData(data);
             var settings = new XmlWriterSettings
             {
                 Indent = true,
@@ -100,6 +91,16 @@ namespace OsmToolkit.Serialization.Xml
 
             await writer.FlushAsync();
         }
+
+        private OsmData SortOsmData(OsmData data)
+        {
+            data.Ways.OrderBy(x => x.Id);
+            data.Relations.OrderBy(x => x.Id);
+            data.Nodes.OrderBy(x => x.Id);
+
+            return data;
+        }
+
         private static async Task WriteOsmHeader(OsmData data, XmlWriter xmlWriter)
         {
             await xmlWriter.WriteStartElementAsync(null, "osm", null);
