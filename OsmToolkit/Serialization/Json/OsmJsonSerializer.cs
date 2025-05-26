@@ -9,7 +9,7 @@ namespace OsmToolkit.Serialization.Json
     /// <summary>
     /// Provides functionality for serializing <see cref="OsmData"/> objects to OSM-compatible JSON format.
     /// </summary>
-    public class OsmJsonSerializer : IOsmJsonSerializer
+    internal class OsmJsonSerializer : IOsmJsonSerializer
     {
         private readonly ILogger<OsmJsonSerializer> _logger;
         /// <summary>
