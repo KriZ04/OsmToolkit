@@ -5,7 +5,7 @@
     /// This interface replaces <see cref="IOsmFinder{T}"/> and provides additional features.
     /// </summary>
     /// <typeparam name="T">Type of <see cref="OsmEntity"/> instances to find.</typeparam>
-    public interface IOsmFinderV2<T> : IOsmValueFinder<T>, INearestNodesFinder<T>, IWithinDistanceFinder<T>, IShortestPathFinder<T>  where T : OsmEntity 
+    public interface IOsmFinderV2<T> : IOsmValueFinder<T>, INearestNodesFinder, IWithinDistanceFinder<T>, IShortestPathFinder  where T : OsmEntity 
     { 
     
     }

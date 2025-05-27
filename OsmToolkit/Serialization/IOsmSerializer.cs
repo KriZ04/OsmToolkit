@@ -18,7 +18,6 @@
         /// <param name="data">The OSM data to serialize.</param>
         /// <param name="path">The path to the file to write to.</param>
         /// <param name="cancellationToken">A cancellation token that can be used to cancel the operation.</param>
-        /// <exception cref=""></exception>
         Task SerializeToFileAsync(OsmData data, string path, CancellationToken cancellationToken = default);
         /// <summary>
         /// Asynchronously serializes the given <see cref="OsmData"/> object and writes the data source to the provided stream.

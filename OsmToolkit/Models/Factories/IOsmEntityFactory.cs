@@ -49,7 +49,7 @@
         /// <param name="version">Current version number of <see cref="OsmEntity"/>.</param>
         /// <param name="changeSet">The id of the set of changes the <see cref="OsmEntity"/> was modified in.</param>
         /// <param name="timestamp">Last time <see cref="OsmEntity"/> was changed.</param>
-        /// <param name="user">Creator of <see cref="OsmEntity"/, can be <c>null</c>..</param>
+        /// <param name="user">Creator of <see cref="OsmEntity"/>, can be <c>null</c>..</param>
         /// <param name="tags"> Optional dictionary containing key-value string pairs used to attach metadata to the <see cref="OsmEntity"/>. If not provided or <c>null</c>, an empty dictionary is used by default. </param>
         /// <param name="latitude">Distance north or south of equator, must be within the range of -90 to 90.</param>
         /// <param name="longitude">Distance east or west of prime meridian, must be within the range of -180 to 180.</param>

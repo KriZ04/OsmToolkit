@@ -9,7 +9,7 @@ namespace OsmToolkit.Serialization.Json.Dto
     internal class OsmJsonElementDto
     {
         public string Type { get; set; } = string.Empty;
-        public int Id { get; set; }
+        public long Id { get; set; }
         public double? Lat { get; set; }
         public double? Lon { get; set; }
         public List<long>? Nodes { get; set; }

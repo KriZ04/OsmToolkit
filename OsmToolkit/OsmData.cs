@@ -58,9 +58,25 @@ namespace OsmToolkit
             : this(header)
         {
             Bounds = bounds;
-            Nodes = nodes?.ToList() ?? new List<Node>();
-            Ways = ways?.ToList() ?? new List<Way>();
-            Relations = relations?.ToList() ?? new List<Relation>();
+
+            var seenNodeIds = new HashSet<long>();
+            Nodes = nodes?
+                .Where(n => seenNodeIds.Add(n.Id))
+                .ToList() ?? new List<Node>();
+
+            var seenWayIds = new HashSet<long>();
+            Ways = ways?
+                .Where(w => seenWayIds.Add(w.Id))
+                .ToList() ?? new List<Way>();
+
+            var seenRelationIds = new HashSet<long>();
+            Relations = relations?
+                .Where(r => seenRelationIds.Add(r.Id))
+                .ToList() ?? new List<Relation>();
+
+            //Nodes = nodes?.ToList() ?? new List<Node>();
+            //Ways = ways?.ToList() ?? new List<Way>();
+            //Relations = relations?.ToList() ?? new List<Relation>();
         }
         /// <summary>
         /// Sorts all OSM entities by their unique identifiers (Id) to ensure consistent serialization order.
@@ -80,5 +96,7 @@ namespace OsmToolkit
                 Relations = Relations.OrderBy(r => r.Id).ToList();
             }
         }
+
+
     }
 }

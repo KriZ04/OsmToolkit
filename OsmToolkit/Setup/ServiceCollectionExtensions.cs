@@ -6,8 +6,16 @@ using OsmToolkit.Serialization.Xml;
 
 namespace OsmToolkit
 {
+    /// <summary>
+    /// 
+    /// </summary>
     public static class ServiceCollectionExtensions
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="services"></param>
+        /// <returns></returns>
         public static IServiceCollection AddOsmToolkit(this IServiceCollection services)
         {
             services.TryAddTransient<IOsmXmlSerializer, OsmXmlSerializer>();
@@ -19,9 +27,9 @@ namespace OsmToolkit
 #pragma warning restore CS0618
             services.TryAddTransient<IOsmFinderV2<OsmEntity>, OsmEntityFinder>();
             services.TryAddTransient<IOsmValueFinder<OsmEntity>, OsmEntityFinder>();
-            services.TryAddTransient<INearestNodesFinder<OsmEntity>, OsmEntityFinder>();
+            services.TryAddTransient<INearestNodesFinder, OsmEntityFinder>();
             services.TryAddTransient<IWithinDistanceFinder<OsmEntity>, OsmEntityFinder>();
-            services.TryAddTransient<IShortestPathFinder<OsmEntity>, OsmEntityFinder>();
+            services.TryAddTransient<IShortestPathFinder, OsmEntityFinder>();
 
             return services;
         }

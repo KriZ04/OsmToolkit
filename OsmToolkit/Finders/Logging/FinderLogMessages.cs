@@ -32,7 +32,7 @@ namespace OsmToolkit.Finders.Logging
         [LoggerMessage(LogLevel.Trace, Message = "Filtered by tags: [{Tags}]. Remaining nodes: {RemainingNodeCount}")]
         internal static partial void LogTagFilterResults(ILogger logger, string tags, int remainingNodeCount);
 
-        [LoggerMessage(LogLevel.Trace, Message = "Node {Id} is {Distance} from target.")]
+        [LoggerMessage(LogLevel.Trace, Message = "Node {Id} is {Distance} meters from target.")]
         internal static partial void LogDistanceOfNodesToTarget(ILogger logger, long id, double distance);
 
         [LoggerMessage(LogLevel.Debug, Message = "FindNearbyNodes() result: {Count} nearest nodes to ({Lat}, {Lon}): {Result}.")]

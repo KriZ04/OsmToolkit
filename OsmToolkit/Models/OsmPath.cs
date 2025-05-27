@@ -52,6 +52,7 @@
         /// </summary>
         /// <param name="data">Data containing <see cref="OsmEntity"/> instances making up <see cref="OsmPath"/>.</param>
         /// <param name="totalDistance">Total distance of <see cref="OsmPath"/> in meters.</param>
+        /// <param name="description">Optional description for additional information or messages.</param>
         public OsmPath(OsmData data, double totalDistance, string? description = null) : this(data, totalDistance)
         {
             Description = description;

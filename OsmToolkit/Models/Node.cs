@@ -69,8 +69,6 @@ namespace OsmToolkit
         /// or if <paramref name="latitude"/> is out of the range -90 to 90 or <paramref name="longitude"/> is out of the range -180 to 180.</exception>
         public Node(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, double latitude, double longitude)
             : this(id, visible, version, changeSet, timestamp, user, latitude, longitude, tags: null) { }
-
-        [JsonConstructor]
         /// <summary>
         /// Initializes a new <see cref="Node"/> object with specified tags.
         /// </summary>
@@ -87,6 +85,7 @@ namespace OsmToolkit
         /// <exception cref="ArgumentOutOfRangeException">Throws if <paramref name="id"/>, <paramref name="version"/> or <paramref name="changeSet"/> is less than or equal to 0,
         /// or if <paramref name="latitude"/> is out of the range -90 to 90 or <paramref name="longitude"/> is out of the range -180 to 180.</exception>
         /// <exception cref="ArgumentNullException">Throws if <paramref name="user"/> is <c>null</c>.</exception>
+        [JsonConstructor]
         public Node(long id, bool visible, int version, long changeSet, DateTime timestamp, User user, double latitude, double longitude, Dictionary<string, string>? tags = null) 
             : base(id, visible, version, changeSet, timestamp, user, tags)
         {

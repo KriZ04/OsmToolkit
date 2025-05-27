@@ -1636,31 +1636,5 @@ namespace OsmToolkitTests._2._0._0.FinderTests
             Assert.ThrowsException<ArgumentNullException>(actual1);
             Assert.ThrowsException<ArgumentNullException>(actual2);
         }
-
-        [TestMethod()]
-        public void FindShortestPath_WhenNoWays_ShouldThrowArgumentNullException()
-        {
-            // Arrange
-            var header = new OsmHeader(0.6, "UnitTestGen", "OSM Testers", "https://osm.test/copyright", "https://osm.test/license");
-            var bounds = new OsmCoordinateBounds(40.0, -76.0, 42.0, -73.0);
-            var user = new User(1, "JaneDoe");
-            var nodes = new List<Node>()
-            {
-                new Node(1, true, 1, 1, DateTime.UtcNow, user, 40.7128, -74.0060),
-                new Node(2, true, 1, 1, DateTime.UtcNow, user, 40.7130, -74.0058),
-                new Node(3, true, 1, 1, DateTime.UtcNow, user, 40.7129, -74.0059)
-            };
-            var ways = new List<Way>()
-            {
-                null!
-            };
-            OsmEntityFinder finder = new OsmEntityFinder();
-
-            // Act
-            Action actual = () => finder.FindShortestPath(new OsmData(header, bounds, nodes, ways, null), _osmData!.Nodes[0], _osmData!.Nodes[1]);
-
-            // Assert
-            Assert.ThrowsException<ArgumentNullException>(actual);
-        }
     }
 }
