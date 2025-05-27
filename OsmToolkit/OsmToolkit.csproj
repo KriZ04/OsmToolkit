@@ -8,7 +8,7 @@
 	
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 	<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-	<Version>2.0.5</Version>
+	<Version>2.0.0</Version>
 	<Authors>Group 8</Authors>
 	<Company>Hiof</Company>
 	<PackageId>OsmToolkit</PackageId>
